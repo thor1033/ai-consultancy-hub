@@ -100,6 +100,26 @@ check("a PM connection labelled above internal is not read from outside", /\(awa
 check("no tool here writes to the PM tool", !/execute\("pm_(update|create|add)_/.test(src) && /readPm\(tool: "pm_list_tasks" \| "pm_list_projects"/.test(src));
 check("meetings show only what the caller may decide, unless an admin", /agentId: secretary\.id, \.\.\.\(admin \? \{\} : \{ visibleTo: principal\.id \}\)/.test(src));
 check("a confidential run\'s arguments and result stay in the hub", /args: mayLeave\(p\.runSensitivity\) \? p\.args : null/.test(src) && /result: mayLeave\(p\.runSensitivity\) \? p\.result : null/.test(src));
+// What the database really hands over: postgres.js reads timestamptz into a
+// Date, whatever the row type says. The tool threw "b.at.localeCompare is not
+// a function" on every call with real rows.
+let fromDb;
+try {
+  fromDb = meetingsFrom([
+    held({ id: "d1", runId: "older", runAt: new Date("2026-11-07T10:00:00Z"), createdAt: new Date("2026-11-07T10:05:00Z") }),
+    held({ id: "d2", runId: "newer", runAt: new Date("2026-11-17T19:00:00Z"), createdAt: new Date("2026-11-17T19:05:00Z") }),
+    // Without a run time, the earliest proposal dates it — by time, not by the Date's "Wed Nov 18" text.
+    held({ id: "d3", runId: null, runAt: null, createdAt: new Date("2026-11-11T09:00:00Z") }),
+    held({ id: "d4", runId: null, runAt: null, createdAt: new Date("2026-11-04T09:00:00Z") }),
+  ]);
+} catch (err) {
+  fromDb = err;
+}
+check(
+  "rows with Date timestamps, as the database gives them, are sorted newest first and dated as ISO strings",
+  Array.isArray(fromDb) && fromDb.map((m) => m.run).join() === "newer,d3,older,d4" && fromDb[0].at === "2026-11-17T19:00:00.000Z",
+  Array.isArray(fromDb) ? fromDb.map((m) => `${m.run}@${m.at}`).join(" ") : String(fromDb),
+);
 check("the meeting view never returns a run\'s prompt", !/runPrompt/.test(src));
 check("schedules use the page's rules, not a copy", /createScheduleFor\(principal\.id/.test(src) && /scheduleChangeableBy\(principal\.id/.test(src));
 check("an agent's own credential cannot own a schedule", /principal\.agentId\) return text\(/.test(src));
