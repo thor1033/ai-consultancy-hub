@@ -20,7 +20,7 @@ import { retrieveChunks, chunksToContext } from "@ai-hub/rag";
 import { authorize, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
 import { runSession, isKnownServer } from "@/lib/runSession";
 import { type ModelId } from "@ai-hub/agent";
-import { fillTemplate } from "@/lib/skillPrompt";
+import { skillRunPrompt } from "@/lib/meetingFollowup";
 import { loadHubConnections } from "@/lib/connections";
 
 /*
@@ -308,7 +308,9 @@ export async function runSkillForPrincipal(input: {
     return { kind: "error", message: `"${skill.agentName}" is disabled, so its skills cannot run.` };
   }
 
-  const filled = fillTemplate(skill.promptTemplate, skill.parameters ?? [], input.args ?? {});
+  // The meeting follow-up gets the hub's record of what it has handled, not a
+  // memory it could never write (lib/meetingFollowup.ts).
+  const filled = await skillRunPrompt(skill, input.args ?? {});
   if ("error" in filled) return { kind: "error", message: filled.error };
 
   return runAgentForPrincipal({

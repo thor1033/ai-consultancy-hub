@@ -52,14 +52,27 @@ literal arguments to be sent, so what a reviewer approves is byte-for-byte what
 gets sent, and nothing is re-derived at apply time.
 
 The second path is the clock. `meeting-followup` runs every hour, finds the
-transcripts that finished at least 45 minutes ago and are not yet in its
-ledger, reads each one in full, grounds against the board, and proposes
+transcripts that finished at least 45 minutes ago and that the hub has no
+record of, reads each one in full, grounds against the board, and proposes
 through the tools — `pm_update_task`, `pm_create_task`, one `pm_add_note` for
 the manual and unresolved items, `teams_notes_save` for the meeting note — each
-call held with its evidence in the task or the note. It records what it handled
-in its `followed-up-transcripts` memory so the next hour never proposes the
-same change twice, and an hour with nothing to do costs one `teams_meetings_list`
-call and no model work beyond saying so.
+call held with its evidence in the task or the note. An hour with nothing to do
+costs one `teams_meetings_list` call and no model work beyond saying so.
+
+**What has been followed up is the hub's record, not the agent's memory.** A
+meeting counts as handled once a run has proposed its meeting note
+(`teams_notes_save` carrying its transcriptId), whatever the founders decide
+about it. `skillRunPrompt` (apps/web/src/lib/meetingFollowup.ts) adds that list
+to every follow-up run's prompt, and fills a blank look-back with 72 hours, so
+a weekend, a deploy or a failed hour is caught up without proposing anything
+twice. It used to be a `followed-up-transcripts` memory the run wrote itself;
+that write comes after reading Teams, so it was always held for approval
+(docs/data-protection-review.md, F10) and the record never moved — each hour in
+the window proposed the same meeting again, and one the clock missed by more
+than the old 3-hour look-back was never followed up. The record is added after
+the skill's prompt, so it holds for a prompt edited on the skill's page too. If
+the record cannot be read, the run is refused rather than proposing everything
+again. `verify:meeting-followup` checks it.
 
 ```
 Teams transcript ──▶ meeting-followup (hourly) ──▶ proposals on /approvals ──▶ a founder approves
@@ -69,7 +82,9 @@ Teams transcript ──▶ meeting-followup (hourly) ──▶ proposals on /app
 **Setting the clock.** `/agents` → Secretary → Schedules → New: the skill
 *Meeting follow-up*, both arguments blank, **every 60 minutes**. It runs as
 whoever sets it up. "Run now, as you" is the way to test it on the last
-meeting before leaving it to the clock. What it needs on the deployment:
+meeting before leaving it to the clock. To catch up on older meetings, run it
+by hand with a longer look-back (720 hours is the 30 days Teams lists); the
+record keeps it from proposing a meeting twice. What it needs on the deployment:
 the Secretary invited to the meeting series and transcription on
 ([teams.md](teams.md)), `M365_TEAMS_NOTES_FOLDER` set, and `HUB_SCHEDULER=1`.
 

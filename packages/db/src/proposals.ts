@@ -238,3 +238,41 @@ export async function findLiveProposal(server: string, tool: string, args: Recor
   `;
   return rows[0] ?? null;
 }
+
+/** A meeting an agent has already followed up, as its proposals record it. */
+export interface ProposedTranscript {
+  transcriptId: string;
+  /** When the newest proposal for it was made. */
+  at: string;
+  status: ProposalStatus;
+}
+
+/**
+ * The transcripts an agent's runs have proposed a meeting note for, newest
+ * first — the hub's record of which meetings are followed up.
+ *
+ * Read off proposals rather than kept in the agent's memory. A follow-up run
+ * reads Teams before it could write a memory, so that write is always held
+ * (lib/approvals.ts, F10) and the record never moved on its own: every hourly
+ * run in the window proposed the same meeting again. A proposal is written by
+ * the hub the moment it is held, whatever the founders later decide — which is
+ * exactly "handled means proposed". Any status counts: a "no" is an answer,
+ * not a reason to ask again every hour.
+ *
+ * Bounded by `sinceDays`, and only as good as retention allows: a decided
+ * proposal's arguments are cleared after the answers period (docs/retention.md),
+ * which is far longer than the 30 days of meetings Teams lists.
+ */
+export async function proposedTranscripts(agentId: string, sinceDays = 60, tool = "teams_notes_save"): Promise<ProposedTranscript[]> {
+  const sql = getSql();
+  const rows = await sql<ProposedTranscript[]>`
+    select distinct on (p.args->>'transcriptId')
+           p.args->>'transcriptId' as "transcriptId", p.created_at as at, p.status
+      from proposals p
+     where p.agent_id = ${agentId} and p.tool = ${tool}
+       and coalesce(p.args->>'transcriptId', '') <> ''
+       and p.created_at > now() - make_interval(days => ${sinceDays})
+     order by p.args->>'transcriptId', p.created_at desc
+  `;
+  return [...rows].sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+}
