@@ -197,7 +197,13 @@ export async function sendAgentMessageAction(
   if (!last || last.role !== "user") return { error: "Say something first." };
   if (last.content.length > MAX_MESSAGE) return { error: "That message is too long." };
 
-  const history = clean.slice(0, -1).slice(-MAX_TURNS);
+  // Only role and content go to the model. A turn's runId rides along from the
+  // browser for the sensitivity carry below, and the Messages API rejects any
+  // key it does not know — every follow-up in a chat failed with a 400 on it.
+  const history = clean
+    .slice(0, -1)
+    .slice(-MAX_TURNS)
+    .map(({ role, content }) => ({ role, content }));
   const servers = (agent.mcpServers ?? [])
     .map((e) => (typeof e === "string" ? e : String((e as { name?: unknown }).name ?? "")))
     .filter((n) => n && isKnownServer(n));

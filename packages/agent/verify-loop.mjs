@@ -241,6 +241,28 @@ try {
     JSON.stringify(lastToolInput),
   );
 
+  // ── history carries only what the API accepts ────────────────────────────
+  // A chat sends each answer's runId back with it (apps/web agents/actions.ts),
+  // and the real API answers any unknown key on a message with a 400 — every
+  // follow-up in a hub chat failed on "messages.1.runId". Read off the wire.
+  const cappedRequests = plan.requests; // the clock checks below read the capped run's
+  Object.assign(plan, { calls: 0, answerOn: 1, textEachTurn: false, thinkOnly: false, thinkFirst: false, pace: null, requests: [] });
+  await runAgent({
+    prompt: "And the one after that?",
+    history: [
+      { role: "user", content: "What is on tomorrow?" },
+      { role: "assistant", content: "Two meetings.", runId: "run-fixture-1" },
+    ],
+  });
+  const sent = plan.requests[0]?.messages ?? [];
+  check(
+    "a history entry's own bookkeeping (a runId) never reaches the API",
+    sent.length === 3 && sent.every((m) => Object.keys(m).sort().join(",") === "content,role"),
+    JSON.stringify(sent.map((m) => Object.keys(m))),
+  );
+  check("and the earlier turns still do, in order", sent[1]?.content === "Two meetings." && sent[2]?.content === "And the one after that?");
+  plan.requests = cappedRequests;
+
   // ── the model is told what day it is ─────────────────────────────────────
   const clock = plan.requests[0]?.system?.find((b) => /^Today is /.test(b.text ?? ""));
   check(

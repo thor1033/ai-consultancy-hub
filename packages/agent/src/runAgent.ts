@@ -134,8 +134,11 @@ export async function runAgent(input: RunAgentInput): Promise<RunAgentResult> {
     });
   }
 
+  // Rebuilt rather than spread: callers keep their own bookkeeping on history
+  // entries (a chat turn's runId), TypeScript lets the extra keys through, and
+  // the Messages API answers any unknown key with a 400.
   const messages: Anthropic.MessageParam[] = [
-    ...(input.history ?? []),
+    ...(input.history ?? []).map(({ role, content }) => ({ role, content })),
     { role: "user", content: input.prompt },
   ];
 
