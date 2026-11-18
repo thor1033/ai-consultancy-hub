@@ -78,8 +78,13 @@ export function openTasks(tasks: ReadonlyArray<Record<string, unknown>>): OpenTa
 export interface MeetingProposal {
   id: string;
   runId: string | null;
-  runAt: string | null;
-  createdAt: string;
+  /**
+   * Strings by the type, Dates in fact: postgres.js reads timestamptz into a
+   * Date whatever the row type says. meetingsFrom takes either, and answers
+   * with ISO strings.
+   */
+  runAt: string | Date | null;
+  createdAt: string | Date;
   tool: string;
   status: string;
   reason: string | null;
@@ -140,6 +145,9 @@ export function meetingsFrom(rows: ReadonlyArray<MeetingProposal>): Meeting[] {
   const runs = new Map<string, MeetingProposal[]>();
   for (const row of rows) {
     const key = row.runId ?? row.id;
+  // Sorted and compared as ISO strings: a Date has no localeCompare (the tool
+  // threw on every call), and sorting Dates sorts their "Wed Nov 18" text.
+  const iso = (v: string | Date) => new Date(v).toISOString();
     runs.set(key, [...(runs.get(key) ?? []), row]);
   }
   return [...runs.entries()]
@@ -164,7 +172,7 @@ export function meetingsFrom(rows: ReadonlyArray<MeetingProposal>): Meeting[] {
         .sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending"));
       return {
         run,
-        at: list[0]!.runAt ?? list.map((p) => p.createdAt).sort()[0]!,
+        at: list[0]!.runAt ? iso(list[0]!.runAt) : list.map((p) => iso(p.createdAt)).sort()[0]!,
         title: str(note?.args?.title) ?? str(note?.args?.subject),
         waiting: changes.filter((c) => c.status === "pending").length,
         changes,
