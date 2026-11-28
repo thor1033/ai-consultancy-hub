@@ -42,6 +42,7 @@ export interface ProductDefinition {
   defaultBranch: string;
   /** Where the repo's docs are filed by the github:<key> source. */
   collection: string;
+  /** Where it runs: a URL, or a sentence when it is an app people install. */
   productionUrl: string;
   /** Who answers for this product's owner agent, on the org chart. */
   owner: string;
@@ -59,6 +60,24 @@ export interface ProductDefinition {
   deploy: string;
   /** This product's tracks on the delivery board (ids are not exposed by any MCP tool). */
   tracks: { id: string; label: string }[];
+  /**
+   * Which principle settles most of the hard cases, as a sentence for the fit
+   * judgement. Per product on purpose: the hub's ("the hub stays generic") was
+   * once written into the shared template and told Atlas's owner the wrong rule.
+   */
+  hardCase?: string;
+  /**
+   * When the product is a fork: whose it is a fork of. The branch then carries
+   * upstream's commits too, and without this the release notes and the triage
+   * would present another project's work as ours.
+   */
+  upstream?: { name: string; repo: string; ours: string };
+  /**
+   * Other collections that hold part of this product's design record, and what
+   * each holds. Named here, one by one, so the agent's knowledge is never wider
+   * than its definition says.
+   */
+  related?: { collection: string; holds: string }[];
 }
 
 /** The one PM-tool project this deployment tracks; the same one the Secretary grounds against. */
@@ -111,6 +130,8 @@ Manager and you are *configured in* it; the hub itself stays generic.`,
     { id: "ct_m02eqk1", label: "Product and Platform" },
     { id: "ct_xr7xnno", label: "Security" },
   ],
+  hardCase:
+    "The first one — the hub stays generic — decides most of the hard cases: a request that serves one agent's job is an agent change, not a product change.",
 };
 
 export const ATLAS_PRODUCT: ProductDefinition = {
@@ -156,7 +177,82 @@ client's workspace holds, no other tenant's query may return.`,
   tracks: [{ id: "ct_2j3ngcl", label: "PM tool" }],
 };
 
-export const PRODUCTS: Record<string, ProductDefinition> = { hub: HUB_PRODUCT, atlas: ATLAS_PRODUCT };
+// The third product, and the first that is a fork. Its facts are the fork's own
+// (teqneo/README.md and teqneo/AGENTS.md in thor1033/teqneo-code) and this
+// repository's docs/teqneo-code.md and docs/code-handoff.md, which is why it
+// also reads the hub's collection.
+export const CODE_PRODUCT: ProductDefinition = {
+  key: "code",
+  name: "Teqneo Code",
+  repo: "thor1033/teqneo-code",
+  // Not `main`: that is T3 Code's, untouched. Everything Teqneo's is on `teqneo`.
+  defaultBranch: "teqneo",
+  collection: "code-product",
+  productionUrl: "none — an app people install: a desktop installer and an Android app, built from the `teqneo` branch",
+  owner: "Thor Simonsen",
+  oneLine:
+    "Teqneo Code: Teqneo's build of T3 Code, the app that drives the coding agents a person is signed in to — in Teqneo's name and look, opening on the work the PM tool and the hub hold for that person.",
+  whatItIs: `Teqneo Code is where a person at Teqneo, or at a client, does the work
+the board says is theirs. It is a fork of T3 Code, the open-source desktop app
+that drives the coding agents a person is already signed in to, and almost all
+of it is T3 Code unchanged. What Teqneo adds is three things. The **name and
+look**: "Teqneo Code", the Teqneo mark, the design system's paper, black and
+square corners, its own app identity and its own \`~/.teqneo\` environment.
+**Work**, the page it opens on: a PM project's open tasks arranged by the agent
+each is meant for, with Start (a coding thread carrying the task's brief) and
+Ask (a hand-over to a hub agent), and what the Secretary proposed from recent
+meetings, approved or rejected in place. And **Hub**: the agents as an org
+chart, the approvals waiting for the person, the schedules, the team. There is
+a phone app too — T3 Code's, under Teqneo's name — that pairs with the computer
+and shows the approvals that wait.`,
+  boundary: `Teqneo Code is not T3 Code's to improve: a better coding app — threads,
+providers, the editor, the terminal — is upstream's work, and reaches us by
+keeping up with upstream. It is not the hub: it holds no agents, no memory, no
+knowledge and no permissions, and shows what the hub answers for the person
+signed in. It is not the PM tool: the board lives in Atlas, and Teqneo Code
+reads it and changes a task only as the person, through the hub. A request for
+a new hub tool or a new field on a task is the hub's or Atlas's owner's to
+judge; yours is whether and how Teqneo Code should show it.`,
+  principles: [
+    "**It is T3 Code, plus Teqneo.** The fork adds Teqneo's name and look and the pages that bring Teqneo's work to the person (Work, Hub, what waits for them). A general coding-app feature is T3 Code's: it belongs upstream or it waits for upstream, and the MIT licence and credit stay with it.",
+    "**Everything Teqneo's lives in `teqneo/`, and one script applies it.** A Teqneo file is edited under `teqneo/overrides/` and copied into place by `teqneo/apply-branding.py`; a change to a line T3 Code ships is an exact old-to-new pair in that script. The script stops rather than half-apply. A change made any other way is lost at the next rebase.",
+    "**Every difference from T3 Code is paid for at every rebase.** T3 Code moves many times a day and Teqneo follows its release tags. The smallest difference that does the job wins, and a difference nobody can name the reason for goes.",
+    "**The hub decides; Teqneo Code shows.** The page reaches the hub only through `HubBridge.ts` and only the tools on its list; a new one is added there on purpose. Who may see or do what is the hub's answer — `yours` on a task is a label, never a permission — and Teqneo Code never works it out for itself.",
+    "**A write for a person needs that person.** A hub key reads and never writes. Changing a task or deciding an approval needs the person's own hub sign-in, so the change is theirs in the audit trail; and a thread is told not to approve on the person's behalf.",
+    "**Credentials stay on Teqneo Code's own server.** The browser never holds the hub credential or the sign-in's tokens, and none of them is printed, logged or committed.",
+    "**Nothing goes to T3, and nothing is taken from it.** T3's hosted relay and usage data are off by a built-in policy; settings, threads and themes live in `~/.teqneo`, never read from `~/.t3`; the app has its own identity, so it sits beside a T3 Code install; updates stay off until Teqneo publishes its own releases.",
+    "**One look, generated.** The theme comes from the same design-system tokens the hub uses (the hub's `t3/build-theme.mjs`), checked against what T3 Code's own parser accepts. It is regenerated, never edited by hand.",
+  ],
+  // Folders are read for prose only (packages/rag: .md, .mdx, .txt), so `teqneo`
+  // gives the fork's README and AGENTS.md and none of its scripts or icons. The
+  // root AGENTS.md is T3 Code's own guidance: the standards the fork inherits.
+  docsPaths: ["teqneo", "README.md", "AGENTS.md"],
+  deploy:
+    "there is no hosted deployment: the desktop installer is built from the `teqneo` branch (`pnpm dist:desktop:win`), unsigned, with updates off until Teqneo publishes its own releases; the Android app is built by Expo (the `teqneo` profile) and a code-only change reaches installed phones as an update on the `teqneo` channel",
+  // The board has no track of its own for Teqneo Code; its tasks sit with the
+  // hub's under Product and Platform, and the owner tells them apart by title.
+  tracks: [{ id: "ct_m02eqk1", label: "Product and Platform" }],
+  hardCase:
+    "The first one — it is T3 Code, plus Teqneo — decides most of the hard cases: a request for a better coding app is upstream's, and a request about how Teqneo's work reaches the person is ours. The third decides the rest: of two shapes that both work, the one that differs least from T3 Code.",
+  upstream: {
+    name: "T3 Code",
+    repo: "pingdotgg/t3code",
+    ours: "`teqneo/`, `apps/web/src/teqneo/`, `apps/server/src/teqneo/` and `apps/mobile/src/teqneo/`",
+  },
+  related: [
+    {
+      collection: "hub-product",
+      holds: "the hub's `docs/teqneo-code.md` and `docs/code-handoff.md` — how Teqneo Code fits with the hub and the PM tool, and the hub's side of every tool the Work and Hub pages call",
+    },
+  ],
+};
+
+export const PRODUCTS: Record<string, ProductDefinition> = { hub: HUB_PRODUCT, atlas: ATLAS_PRODUCT, code: CODE_PRODUCT };
+
+/** What a product owner may read: its own record, the filed meeting notes, and only what its definition names beside them. */
+export function productOwnerCollections(p: ProductDefinition): string[] {
+  return [p.collection, MEETINGS_COLLECTION, ...(p.related ?? []).map((r) => r.collection)];
+}
 
 // ── the reference block ──────────────────────────────────────────────────────
 //
@@ -172,9 +268,31 @@ function reference(p: ProductDefinition): string {
     production  ${p.productionUrl}
     design record  ${p.docsPaths.join(", ")} in the repository — indexed into the
                    "${p.collection}" collection at a named commit; the live file
-                   is \`get_file_contents\`
+                   is \`get_file_contents\`${(p.related ?? [])
+                     .map((r) => `\n    also in your knowledge  the "${r.collection}" collection: ${r.holds}`)
+                     .join("")}
     deploy      ${p.deploy}
+${
+  p.upstream
+    ? `
+### A fork: what is ours and what is ${p.upstream.name}'s
 
+${p.name} is a fork of ${p.upstream.name} (${p.upstream.repo}). The
+${p.defaultBranch} branch is rebased onto ${p.upstream.name}'s releases, so its
+history carries ${p.upstream.name}'s commits as well as Teqneo's, and most of
+the files in the repository are not Teqneo's.
+
+- Ours: ${p.upstream.ours}. A commit or pull request is ours when it was made
+  in ${p.repo} and touches those paths.
+- Theirs: everything else. Never list an upstream commit as something Teqneo
+  shipped, decided or owes. Report a move to a newer ${p.upstream.name} as one
+  line — which release, and what in it a person here will notice — not commit
+  by commit.
+- Issues and pull requests on ${p.upstream.repo} are not this product's
+  backlog. Read them only to answer "has upstream already done this?".
+`
+    : ""
+}
 ### The board
 
     projectId  ${PROJECT_ID}   ("AI Consultancy" — the one project this deployment tracks)
@@ -290,7 +408,8 @@ task list — fetch them.`,
     mcpServers: [{ name: GITHUB_SERVER }, { name: PM_TOOL_READ_SERVER }],
     // Its own product's design record, plus the filed meeting notes: decisions
     // about the product are made in meetings before they reach a doc.
-    knowledgeCollections: [p.collection, MEETINGS_COLLECTION],
+    // A product whose record is partly kept elsewhere names where (`related`).
+    knowledgeCollections: productOwnerCollections(p),
     knowledgeAll: false,
     // Reads memory, searches the record, opens a few files and pull requests,
     // reads the status digest, then answers.
@@ -428,9 +547,7 @@ One of four verdicts, stated first, in one line:
   it belongs somewhere (an agent's instructions, a skill, the PM-tool, a client
   deployment's configuration), say where.
 
-Apply the principles by name. The first one — the hub stays generic — decides
-most of the hard cases: a request that serves one agent's job is an agent
-change, not a product change.
+Apply the principles by name.${p.hardCase ? ` ${p.hardCase}` : ""}
 
 ## Step 3 — what it would take
 
@@ -584,7 +701,7 @@ ${p.boundary.replace(/\n/g, " ")}`,
     {
       key: "product-principles",
       content: `The principles the founders hold the ${p.name} to, which I judge every
-request against by name:\n${p.principles.map((x) => `- ${x.replace(/\*\*/g, "")}`).join("\n")}\nA request that serves one agent's job is an agent change, not a product change.`,
+request against by name:\n${p.principles.map((x) => `- ${x.replace(/\*\*/g, "")}`).join("\n")}${p.hardCase ? `\n${p.hardCase}` : ""}`,
     },
     {
       key: "the-people",

@@ -175,7 +175,7 @@ try {
   const slugs = SEEDS.map((s) => s.agent.slug);
   check(
     "the release list holds every agent that lives in code, once",
-    ["secretary", "project-manager", "product-owner-hub", "product-owner-atlas"].every((s) => slugs.includes(s)) && new Set(slugs).size === slugs.length,
+    ["secretary", "project-manager", "product-owner-hub", "product-owner-atlas", "product-owner-code"].every((s) => slugs.includes(s)) && new Set(slugs).size === slugs.length,
     slugs.join(", "),
   );
   check("and no seeded server entry switches the approval gate off", SEEDS.every((s) => (s.agent.mcpServers ?? []).every((e) => e.writes !== "allow")));

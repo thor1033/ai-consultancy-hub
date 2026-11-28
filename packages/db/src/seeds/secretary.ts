@@ -53,7 +53,13 @@ export const TEAMS_NOTES_SERVER = "teams-notes";
 /** The read-scoped entry the product owners hold. Kept for the seeds that import it. */
 export const PM_TOOL_READ_SERVER = "pm-tool-read";
 
-/** The memory key under which meeting-followup keeps the transcripts it has handled. */
+/**
+ * The memory meeting-followup once kept of the transcripts it had handled.
+ * Retired: the run reads Teams before it can write it, so the write was always
+ * held and the record never moved. The hub keeps the record now, from the
+ * meeting-note proposals, and adds it to the prompt (apps/web/src/lib/meetingFollowup.ts).
+ * Named so the prompt can say not to write it.
+ */
 export const FOLLOWUP_LEDGER_KEY = "followed-up-transcripts";
 
 // The secretary reads ONE shared mailbox — its own, never a person's. The
@@ -116,6 +122,7 @@ a person sees which agent picks up what.
     project-manager      planning, status, scheduling, chasing the board
     product-owner-hub    what the AI Hub should do: scope, backlog, release notes
     product-owner-atlas  the same, for Atlas
+    product-owner-code   the same, for Teqneo Code (the app, not a task to build in it)
     context-steward      correcting or recording what the firm knows
     secretary            a record, a follow-up, a meeting to prepare
 
@@ -403,7 +410,7 @@ ${PM_TOOL_REFERENCE}`,
     parameters: [
       {
         name: "lookbackHours",
-        description: "How far back to look for finished transcripts. Blank means 3 — enough for an hourly schedule to never miss one and to retry one it could not finish.",
+        description: "How far back to look for finished transcripts. Blank means 72 — three days, so a weekend or a missed hour is caught up; meetings already followed up in it are skipped by the hub's record.",
         required: false,
         type: "number",
       },
@@ -415,7 +422,7 @@ ${PM_TOOL_REFERENCE}`,
       },
     ],
     promptTemplate: `Follow up the meetings whose transcripts finished recently.
-Look back, in hours (blank means 3): {{lookbackHours}}
+Look back, in hours (the hub fills in 72 when none is given): {{lookbackHours}}
 Only this meeting, as given by the caller (blank means every unhandled one): {{only}}
 
 You run on a clock, usually with nobody watching. Nothing you do here lands
@@ -425,14 +432,16 @@ and to say clearly what you could not resolve.
 
 ## Step 1 — what is there to follow up
 
-Call \`memory_list\`. The memory \`${FOLLOWUP_LEDGER_KEY}\` lists the transcripts you
-have already handled; a transcript in it is done, whatever the window says.
+Call \`memory_list\` for who the people are. Which transcripts you have already
+handled is not in your memory: the hub keeps that record, from the meeting
+notes you proposed, and gives it to you at the end of this prompt under
+"Already followed up". A transcript in it is done, whatever the window says.
 
 Work out the window from the "Today is" line in your context — never from your
 own sense of the time — and call \`teams_meetings_list\` from now minus the
 look-back to now. Keep a transcript when ALL of these hold:
 
-- it is not in the ledger;
+- it is not in the hub's record;
 - its \`ended\` time is at least 45 minutes ago (Teams is still writing a
   transcript for some minutes after a meeting ends, and a half-written one
   would be followed up twice);
@@ -496,13 +505,14 @@ Rules without exception, the same as for a change set:
    might duplicate.
 5. **Summaries in English, quotes verbatim in the original.**
 
-## Step 5 — remember what you handled
+## Step 5 — what marks a meeting as handled
 
-Call \`memory_write\` with key \`${FOLLOWUP_LEDGER_KEY}\`: the previous ledger
-plus, for each transcript handled now, its transcriptId, the meeting's title
-and date, and how many calls you proposed. Keep the newest fifty; a ledger is
-not a record of the meetings, it is how you avoid proposing the same change
-twice. Handled means proposed: whether the founders approve is theirs.
+The meeting note. Every meeting you follow up gets its \`teams_notes_save\`
+proposal with its transcriptId — a meeting that changed nothing on the board
+too — because that proposal is how the hub knows the next hour must skip it.
+Do not write a \`${FOLLOWUP_LEDGER_KEY}\` memory: the hub keeps the record, and a
+memory written here is held for approval anyway. Handled means proposed:
+whether the founders approve is theirs.
 
 ## Step 6 — report
 
@@ -659,8 +669,9 @@ tasks under it.`,
 emits a change set (\`changeset.json\`) reviewed row by row in Claude Code, so
 every \`call.args\` I write there must be complete and literal. meeting-followup
 runs on the clock after a meeting and proposes through the tools instead; each
-call is held on /approvals with its evidence in the task or the note, and the
-transcripts I have handled are in my \`followed-up-transcripts\` memory so an
-hourly run never proposes the same change twice.`,
+call is held on /approvals with its evidence in the task or the note. The hub
+keeps the record of the meetings I have followed up, from the meeting notes I
+proposed, and gives it to every follow-up run, so an hourly run never proposes
+the same change twice.`,
   },
 ];

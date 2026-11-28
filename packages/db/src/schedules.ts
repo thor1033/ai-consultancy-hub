@@ -298,15 +298,25 @@ export async function schedulesToConsider(): Promise<Schedule[]> {
  * every tick in between. The conditional makes the claim atomic, so two
  * containers ticking at the same second cannot both fire one schedule — which
  * matters the moment this runs on more than one Fly machine.
+ *
+ * Compared to the millisecond, on both sides. Postgres keeps microseconds;
+ * the timestamp a tick holds came back through a JavaScript Date, which keeps
+ * milliseconds. Compared exactly, the two never matched again once a
+ * schedule had run: every later claim lost the "race" to nobody, quietly — no
+ * error, no log line — and an hourly schedule fired once and then never
+ * (production's meeting follow-up, from 31 October). Stamping whole
+ * milliseconds keeps new values exact; truncating the stored one frees rows
+ * already written with microseconds.
  */
-export async function claimSchedule(id: string, observedLastRunAt: string | null): Promise<boolean> {
+export async function claimSchedule(id: string, observedLastRunAt: string | Date | null): Promise<boolean> {
   const sql = getSql();
+  const observed = observedLastRunAt === null ? null : new Date(observedLastRunAt).toISOString();
   const rows = await sql`
     update agent_schedules
-       set last_run_at = now(), updated_at = now()
+       set last_run_at = date_trunc('milliseconds', now()), updated_at = now()
      where id = ${id}
        and enabled
-       and last_run_at is not distinct from ${observedLastRunAt}
+       and date_trunc('milliseconds', last_run_at) is not distinct from ${observed}::timestamptz
   `;
   return rows.count > 0;
 }

@@ -227,6 +227,30 @@ try {
     (await claimSchedule(made.id, null)) === false,
   );
 
+  // The second run onward. A tick claims with the timestamp it read back,
+  // which has passed through a JavaScript Date (milliseconds) while Postgres
+  // keeps microseconds. Compared exactly they never matched again, and an
+  // hourly schedule fired once and then never — silently.
+  const readBack = await getSchedule(made.id);
+  check(
+    "a schedule that has run can be claimed again with the timestamp a tick reads back",
+    (await claimSchedule(made.id, readBack.lastRunAt)) === true,
+    String(readBack.lastRunAt),
+  );
+  await sql`update agent_schedules set last_run_at = '2026-10-31T20:24:07.289567Z' where id = ${made.id}`;
+  const stuck = await getSchedule(made.id);
+  check(
+    "so can one already stored with microseconds, as production's stuck schedule was",
+    (await claimSchedule(made.id, stuck.lastRunAt)) === true,
+    String(stuck.lastRunAt),
+  );
+  const reread = await getSchedule(made.id);
+  const [againA, againB] = await Promise.all([
+    claimSchedule(made.id, reread.lastRunAt),
+    claimSchedule(made.id, reread.lastRunAt),
+  ]);
+  check("and two simultaneous claims of it still let exactly one win", againA !== againB, `${againA} / ${againB}`);
+
   // ── the tick ──────────────────────────────────────────────────────────────
   const polling = await createSchedule({
     agentId: agent.id, name: "Inbox poll", prompt: "Anything new?",

@@ -1,8 +1,9 @@
 # The Product Owner
 
 One definition, one agent per product we build: **Product Owner — AI Hub**
-(`product-owner-hub`) and **Product Owner — Atlas (PM-tool)**
-(`product-owner-atlas`). Each is a `ProductDefinition` in
+(`product-owner-hub`), **Product Owner — Atlas (PM-tool)**
+(`product-owner-atlas`) and **Product Owner — Teqneo Code**
+(`product-owner-code`). Each is a `ProductDefinition` in
 `packages/db/src/seeds/product-owner.ts`; the brief, the skills and the
 memories are generated from it.
 
@@ -129,7 +130,46 @@ live. Its skills are `atlas-product-overview`, `atlas-does-this-fit`,
 Provision with `--product atlas`, add the `atlas` entry to
 `HUB_GITHUB_SOURCES` ([github.md](github.md)), sync it from `/knowledge`.
 
-A third product is a third definition. The principles are the part worth
+## The third product: Teqneo Code
+
+`CODE_PRODUCT` (`product-owner-code`) is the first product that is a fork, and
+that took three optional fields on the definition, each checked by the seed:
+
+- **`upstream`** — T3 Code (`pingdotgg/t3code`), and which paths are Teqneo's
+  (`teqneo/` and the three `src/teqneo/` folders). The `teqneo` branch is
+  rebased onto T3 Code's releases, so its history is mostly another project's.
+  Every skill is told that a commit is ours only when it was made in
+  `thor1033/teqneo-code` and touches those paths, that a move to a newer T3
+  Code is one line in the release notes, and that upstream's issues are not our
+  backlog.
+- **`related`** — the `hub-product` collection, because how Teqneo Code fits
+  with the hub and the PM tool is written here ([teqneo-code.md](teqneo-code.md),
+  [code-handoff.md](code-handoff.md)), not in the fork. An owner's knowledge is
+  its own collection, `meetings`, and what `related` names; the check fails on
+  anything wider.
+- **`hardCase`** — which principle settles most of the hard cases. It used to
+  be a sentence in the shared fit template ("the hub stays generic"), which told
+  Atlas's owner the hub's rule. It is the hub's and Teqneo Code's now; Atlas
+  names none.
+
+Its facts: branch `teqneo` (never `main`, which is T3 Code's), collection
+`code-product` from `teqneo/`, `README.md` and the root `AGENTS.md`, no hosted
+deployment (an installer and an Android app), and the `Product and Platform`
+track, which it shares with the hub because the board has no track of its own
+for it. Eight principles, from the fork's `teqneo/README.md` and
+`teqneo/AGENTS.md`: it is T3 Code, plus Teqneo; everything Teqneo's lives in
+`teqneo/` and one script applies it; every difference is paid for at every
+rebase; the hub decides and Teqneo Code shows; a write for a person needs that
+person; credentials stay on its own server; nothing goes to T3 and nothing is
+taken from it; one look, generated. Its skills are `code-product-overview`,
+`code-does-this-fit`, `code-release-notes`, `code-backlog-triage`.
+
+On the deployment: add the `code` entry to `HUB_GITHUB_SOURCES` (`.env.example`
+has it, with `"ref": "teqneo"`), let `GITHUB_TOKEN` read `thor1033/teqneo-code`,
+and sync it from `/knowledge`. Until then the agent exists, reads the hub's
+docs and the live repository, and has an empty collection of its own.
+
+A fourth product is a fourth definition. The principles are the part worth
 writing carefully, because they are what the owner judges by; everything else
 is facts a tool could almost look up.
 

@@ -105,7 +105,43 @@ const servers = (AGENT.mcpServers ?? []).map((s) => s.name);
 check("the agent holds GitHub and the read-scoped PM-tool server", servers.includes(GITHUB_SERVER) && servers.includes(PM_TOOL_READ_SERVER), servers.join(", "));
 check("and nothing else — in particular not the read+write `pm-tool`", servers.length === 2 && !servers.includes("pm-tool"), "write tools must be absent from its tool list, not forbidden in prose");
 check("the brief says it changes nothing", /change nothing|changes nothing/i.test(AGENT.instructions ?? ""));
-check("it reads its own product's record and the meeting notes, nothing wider", AGENT.knowledgeAll === false && AGENT.knowledgeCollections?.length === 2 && AGENT.knowledgeCollections.includes(product.collection) && AGENT.knowledgeCollections.includes("meetings"), (AGENT.knowledgeCollections ?? []).join(", "));
+// A product whose record is partly kept in another repository names that
+// collection in its definition (`related`); anything beyond that is a failure.
+const related = (product.related ?? []).map((r) => r.collection);
+const reads = AGENT.knowledgeCollections ?? [];
+check(
+  "it reads its own product's record, the meeting notes and what its definition names — nothing wider",
+  AGENT.knowledgeAll === false &&
+    reads.length === 2 + related.length &&
+    new Set(reads).size === reads.length &&
+    [product.collection, "meetings", ...related].every((c) => reads.includes(c)),
+  reads.join(", "),
+);
+check(
+  "every related collection says what it holds, and every skill tells the agent so",
+  (product.related ?? []).every((r) => r.holds.trim() !== "" && SKILLS.every((s) => s.promptTemplate.includes(`"${r.collection}" collection`))),
+  related.length ? related.join(", ") : "none",
+);
+if (product.upstream) {
+  check(
+    "a fork names its upstream, and it is not the product's own repository",
+    /^[\w.-]+\/[\w.-]+$/.test(product.upstream.repo) && product.upstream.repo !== product.repo,
+    product.upstream.repo,
+  );
+  check(
+    "every skill is told which work is ours and never to report upstream's as shipped",
+    SKILLS.every((s) => s.promptTemplate.includes(product.upstream.ours) && /Never list an upstream commit/.test(s.promptTemplate)),
+  );
+}
+check(
+  "the fit judgement names this product's own deciding principle, not another's",
+  product.hardCase ? fit.promptTemplate.includes(product.hardCase) : !/decides most of the hard cases/.test(fit.promptTemplate),
+  product.hardCase ? "" : "none named",
+);
+check(
+  "and only the hub is told that the hub stays generic",
+  /hub stays generic/.test(fit.promptTemplate) === (product.key === "hub"),
+);
 check("it lives in both places, so it is a sub-agent while the code is being written", AGENT.placement === "both");
 check("tool-use rounds are raised above the default of 10", (AGENT.maxIterations ?? 0) > 10 && (AGENT.maxIterations ?? 0) <= 100, String(AGENT.maxIterations));
 check("every principle is in the brief, so a judgement can name it", product.principles.every((p) => (AGENT.instructions ?? "").includes(p)), `${product.principles.length} principles`);

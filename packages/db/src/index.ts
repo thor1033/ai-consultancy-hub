@@ -95,8 +95,9 @@ export {
   finishProposal,
   rejectProposal,
   findLiveProposal,
+  proposedTranscripts,
 } from "./proposals";
-export type { Proposal, ProposalInput, ProposalFilter, ProposalStatus } from "./proposals";
+export type { Proposal, ProposalInput, ProposalFilter, ProposalStatus, ProposedTranscript } from "./proposals";
 export type {
   ContextSnapshot,
   ContextAgent,

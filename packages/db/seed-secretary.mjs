@@ -89,7 +89,16 @@ check("the brief refuses to run without a day", Boolean(fillTemplate(prep.prompt
 const followupFilled = fillTemplate(followup.promptTemplate, followup.parameters, {});
 check("the follow-up fills with nothing given, so a schedule can run it", !followupFilled.error && !followupFilled.prompt.includes("{{"), followupFilled.error ?? "");
 check("the follow-up reads the whole transcript, page by page", /keep calling it with\nthe offset/.test(followup.promptTemplate));
-check("the follow-up keeps a ledger so an hourly run never proposes a change twice", followup.promptTemplate.split(FOLLOWUP_LEDGER_KEY).length - 1 >= 2 && /Keep the newest fifty/.test(followup.promptTemplate));
+// The record is the hub's (apps/web/src/lib/meetingFollowup.ts): the run reads
+// Teams before it could write a memory, so a memory ledger was always held.
+check(
+  "the follow-up skips what the hub's record lists, and never keeps its own ledger in memory",
+  /Already followed up/.test(followup.promptTemplate) &&
+    /Do not write a `followed-up-transcripts` memory/.test(followup.promptTemplate) &&
+    !/memory_write/.test(followup.promptTemplate.split("## Step 5")[1] ?? "") &&
+    followup.promptTemplate.includes(FOLLOWUP_LEDGER_KEY),
+);
+check("every meeting followed up gets its meeting note, because that is what marks it handled", /meeting that changed nothing on the board\ntoo/.test(followup.promptTemplate));
 check("the follow-up waits 45 minutes after a meeting ends", /at least 45 minutes ago/.test(followup.promptTemplate));
 check("an empty hour costs nothing: no memory write, no other tool", /Write no memory and call\nno other tool/.test(followup.promptTemplate));
 check("the follow-up says every write is held, and proposes through the tools", /each call is held for approval/.test(followup.promptTemplate) && /pm_update_task/.test(followup.promptTemplate) && /teams_notes_save/.test(followup.promptTemplate));
