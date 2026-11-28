@@ -47,7 +47,7 @@ GitHub → Settings → Developer settings → Personal access tokens →
 
 - **Resource owner:** the account or organisation that owns the repositories.
 - **Repository access:** *Only select repositories* → `ai-consultancy-hub`,
-  `pm-tool`.
+  `pm-tool`, `teqneo-code` (one per product owner, [product-owner.md](product-owner.md)).
 - **Repository permissions:** Contents **Read-only**, Issues **Read-only**,
   Pull requests **Read-only**. Metadata is added automatically. Nothing under
   Account permissions.
