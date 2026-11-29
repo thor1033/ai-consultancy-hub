@@ -30,6 +30,10 @@ export interface Proposal {
   assignedBy: string | null;
   assignedAt: string | null;
   assignNote: string | null;
+  /** What the agent asked for, when a person has changed `args` since; null when nobody has. */
+  originalArgs: Record<string, unknown> | null;
+  editedBy: string | null;
+  editedAt: string | null;
   status: ProposalStatus;
   decidedBy: string | null;
   decidedAt: string | null;
@@ -44,6 +48,7 @@ export interface Proposal {
   agentSlug: string | null;
   principalName: string | null;
   assignedByName: string | null;
+  editedByName: string | null;
   /** The label of the run that proposed it (docs/sensitivity.md); its arguments may carry that material. */
   runSensitivity: "internal" | "confidential" | "special";
   runPrompt: string | null;
@@ -74,6 +79,8 @@ const COLUMNS = `
               left join principals pp on pp.id = x.id), '[]'::json) as "sentTo",
   p.assigned_by as "assignedBy",
   p.assigned_at as "assignedAt", p.assign_note as "assignNote",
+  p.original_args as "originalArgs", p.edited_by as "editedBy", p.edited_at as "editedAt",
+  pe.display_name as "editedByName",
   a.name as "agentName", a.slug as "agentSlug",
   pr.display_name as "principalName",
   pb.display_name as "assignedByName",
@@ -86,6 +93,7 @@ const JOINS = `
   left join agents a on a.id = p.agent_id
   left join principals pr on pr.id = p.principal_id
   left join principals pb on pb.id = p.assigned_by
+  left join principals pe on pe.id = p.edited_by
   left join agent_sessions s on s.id = p.run_id
 `;
 
@@ -183,6 +191,23 @@ export async function assignProposal(
            assigned_by = ${sent ? by : null},
            assigned_at = ${sent ? sql`now()` : null},
            assign_note = ${sent ? (note ?? "").trim().slice(0, 1000) || null : null}
+     where id = ${id} and status = 'pending'
+  `;
+  return rows.count > 0;
+}
+
+/**
+ * Replace a pending proposal's arguments with a person's corrected ones. What
+ * the agent asked for is kept the first time, and never overwritten after.
+ * Conditional on `pending`: a write that already ran cannot be rewritten.
+ */
+export async function editProposal(id: string, args: Record<string, unknown>, editedBy: string): Promise<boolean> {
+  const sql = getSql();
+  const rows = await sql`
+    update proposals
+       set original_args = coalesce(original_args, args),
+           args = ${sql.json(args as Parameters<typeof sql.json>[0])},
+           edited_by = ${editedBy}, edited_at = now()
      where id = ${id} and status = 'pending'
   `;
   return rows.count > 0;

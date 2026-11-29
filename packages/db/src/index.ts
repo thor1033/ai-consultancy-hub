@@ -92,6 +92,7 @@ export {
   waitingOnCount,
   assignProposal,
   claimProposal,
+  editProposal,
   finishProposal,
   rejectProposal,
   findLiveProposal,

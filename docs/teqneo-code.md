@@ -116,6 +116,7 @@ Claude Code already holds):
 | `hub_team_projects`, `hub_team_tasks` | the board, through the hub's read-only PM-tool connection, as `hub_team_board` reads it |
 | `hub_team_meetings` | the Secretary's held writes, grouped by run |
 | `hub_decide_proposal` | approve or reject one |
+| `hub_edit_proposal` | correct the words of one before it is decided |
 
 `hub_team_meetings` shows a person what `hub_list_proposals` would: the
 writes they may decide, all of them for an admin. It never returns a run's

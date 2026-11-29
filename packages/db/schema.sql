@@ -509,6 +509,12 @@ create index if not exists proposals_sent_to_idx on proposals using gin (sent_to
 -- Principal ids; checked when saved and again when a write is held, so a
 -- person who has since lost the role, or left, is skipped rather than sent to.
 alter table agents add column if not exists send_approvals_to text[] not null default '{}';
+-- A person may correct the text of a held write before approving it (a wrong
+-- name in a document, say). `args` is then what will run; `original_args` is
+-- what the agent asked for, kept once, so the record shows both.
+alter table proposals add column if not exists original_args jsonb;
+alter table proposals add column if not exists edited_by text;
+alter table proposals add column if not exists edited_at timestamptz;
 create index if not exists proposals_status_idx on proposals (status, created_at desc);
 create index if not exists proposals_run_idx on proposals (run_id);
 create index if not exists proposals_principal_idx on proposals (principal_id, status);

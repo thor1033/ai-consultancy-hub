@@ -5,6 +5,7 @@ import { authorize } from "@ai-hub/authz";
 import {
   assignProposal,
   claimProposal,
+  editProposal,
   createProposal,
   finishProposal,
   getAgent,
@@ -398,6 +399,52 @@ export async function reject(id: string, principal: Principal, note?: string): P
   if (!proposal) return { error: "No such proposal." };
   if (!(await mayDecide(principal, proposal))) return { error: "You may not decide this proposal." };
   if (!(await rejectProposal(id, principal.id, note))) return { error: `This proposal is already ${proposal.status}.` };
+  return { ok: true, proposal: (await getProposal(id))! };
+}
+
+/**
+ * What a person may change in a held call: the words, and nothing else. Only
+ * text arguments the call already carries, so the tool, the server and the
+ * shape stay the agent's; and never a `__` argument, which the hub set itself
+ * (where a memory is kept, say) and no approver may redirect.
+ */
+export function applyEdits(
+  args: Record<string, unknown>,
+  changes: Record<string, unknown>,
+): { args: Record<string, unknown>; changed: string[] } | { error: string } {
+  const out = { ...args };
+  const changed: string[] = [];
+  for (const [field, value] of Object.entries(changes)) {
+    if (field.startsWith("__")) return { error: `"${field}" is set by the hub and cannot be changed.` };
+    if (!(field in args) || typeof args[field] !== "string") {
+      const texts = Object.keys(args).filter((k) => !k.startsWith("__") && typeof args[k] === "string");
+      return { error: `"${field}" is not a text field of this call. Text fields: ${texts.join(", ") || "none"}.` };
+    }
+    if (typeof value !== "string") return { error: `"${field}" must be text.` };
+    if (value.length > MAX_EDITED_FIELD) return { error: `"${field}" is longer than ${MAX_EDITED_FIELD} characters.` };
+    if (value === args[field]) continue;
+    out[field] = value;
+    changed.push(field);
+  }
+  if (!changed.length) return { error: "Nothing was changed." };
+  return { args: out, changed };
+}
+
+const MAX_EDITED_FIELD = 200_000;
+
+/**
+ * Correct a held call before it is decided. Whoever may decide it may correct
+ * it: the edit is theirs and named on the proposal, next to what the agent
+ * asked for. It stays pending, so approving is still its own act.
+ */
+export async function edit(id: string, principal: Principal, changes: Record<string, unknown>): Promise<Decision> {
+  const proposal = await getProposal(id);
+  if (!proposal) return { error: "No such proposal." };
+  if (!(await mayDecide(principal, proposal))) return { error: "You may not decide this proposal, so you cannot change it." };
+  if (proposal.status !== "pending") return { error: `This proposal is already ${proposal.status}.` };
+  const edited = applyEdits(proposal.args, changes);
+  if ("error" in edited) return edited;
+  if (!(await editProposal(id, edited.args, principal.id))) return { error: "This proposal was decided in the meantime." };
   return { ok: true, proposal: (await getProposal(id))! };
 }
 
