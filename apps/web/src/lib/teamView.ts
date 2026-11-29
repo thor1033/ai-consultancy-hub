@@ -244,3 +244,65 @@ export function withTrackNames(
   }
   return tasks.map((t) => (typeof t.track === "string" && names.has(t.track) ? { ...t, track: names.get(t.track) } : { ...t }));
 }
+
+/** What set a run off: the clock, another agent's run, or a person. */
+export type StartedBy =
+  | { kind: "schedule"; id: string; name: string; when: string; enabled: boolean }
+  | { kind: "agent"; agent: string }
+  | { kind: "person"; name: string };
+
+/** A schedule as a run's origin names it. */
+export interface ScheduleLabel {
+  id: string;
+  name: string;
+  when: string;
+  enabled: boolean;
+}
+
+/**
+ * What started one run. The clock first: a scheduled run also acts as a
+ * person (its owner), and saying "Thor asked" of it is the confusion this
+ * removes. A schedule since deleted leaves the run to its owner's name.
+ */
+export function startedBy(
+  run: { scheduleId: string | null; parentAgent: string | null; askedBy: string | null },
+  schedules: ReadonlyMap<string, ScheduleLabel>,
+): StartedBy {
+  const schedule = run.scheduleId ? schedules.get(run.scheduleId) : undefined;
+  if (schedule) return { kind: "schedule", ...schedule };
+  if (run.parentAgent) return { kind: "agent", agent: run.parentAgent };
+  return { kind: "person", name: run.askedBy ?? "someone" };
+}
+
+/** One run on the way to a held write, as the store gives it (hop 0 is the run that held it). */
+export interface ChainStep {
+  hop: number;
+  id: string;
+  at: string | Date;
+  agentName: string | null;
+  skill: string | null;
+  scheduleId: string | null;
+  askedBy: string | null;
+}
+
+/** Where a held write came from: what started the first run, then each run down to the one that asked. */
+export interface Origin {
+  startedBy: StartedBy;
+  steps: { run: string; agent: string; skill: string | null; at: string }[];
+}
+
+/** The chain of one run, told from its start: null when the run is not known. */
+export function originOf(chain: ReadonlyArray<ChainStep>, schedules: ReadonlyMap<string, ScheduleLabel>): Origin | null {
+  if (!chain.length) return null;
+  const fromStart = [...chain].sort((a, b) => b.hop - a.hop);
+  const first = fromStart[0]!;
+  return {
+    startedBy: startedBy({ scheduleId: first.scheduleId, parentAgent: null, askedBy: first.askedBy }, schedules),
+    steps: fromStart.map((s) => ({
+      run: s.id,
+      agent: s.agentName ?? "an agent",
+      skill: s.skill,
+      at: new Date(s.at).toISOString(),
+    })),
+  };
+}

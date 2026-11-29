@@ -9,10 +9,11 @@
  *   hub_team_projects ....... the PM tool's projects, to choose one
  *   hub_team_tasks .......... one project's open tasks, to pick one up
  *   hub_team_meetings ....... what the Secretary proposed from recent meetings
+ *   hub_team_activity ....... what agents did lately, and what started each run
  *   hub_schedule_create ..... set an agent to run on a clock, owned by the caller
  *   hub_schedule_set_enabled  pause or resume one's own schedule (or any, as admin)
  *
- * Nothing here widens what a person may do. All seven need agent:run, the same
+ * Nothing here widens what a person may do. All eight need agent:run, the same
  * as the agent pages they mirror. The board is read through the hub's own
  * read-only PM-tool connection, which any agent:run caller already reaches by
  * asking the Project Manager. Team-wide approval counts are an admin's view;
@@ -24,6 +25,7 @@ import { z } from "zod";
 import { authorize, type Principal } from "@ai-hub/authz";
 import {
   getAgent,
+  listActivityRuns,
   listAgents,
   listPrincipals,
   listProposals,
@@ -37,7 +39,7 @@ import { mayDecide } from "@/lib/approvals";
 import { resolveServer } from "@/lib/runSession";
 import { createScheduleFor, pauseOrResumeSchedule, scheduleChangeableBy } from "@/lib/scheduleRules";
 import { connectionsKeptInside, mayLeave } from "@/lib/sensitivity";
-import { boardByOwner, describeSchedule, meetingsFrom, openTasks, projectChoices, withTrackNames } from "@/lib/teamView";
+import { boardByOwner, describeSchedule, meetingsFrom, openTasks, projectChoices, startedBy, withTrackNames, type ScheduleLabel } from "@/lib/teamView";
 import { text } from "@/lib/mcp/memoryTools";
 
 /** The board the team view reads: a deployment's own (HUB_BOARD_PROJECT_ID), else the company's. */
@@ -79,6 +81,14 @@ async function readPm(tool: "pm_list_tasks" | "pm_list_projects" | "pm_get_proje
     await mcp?.close().catch(() => {});
   }
 }
+
+/** Every schedule by id, as a run's origin names it. */
+export async function scheduleLabels(): Promise<Map<string, ScheduleLabel>> {
+  return new Map((await listSchedules()).map((s) => [s.id, { id: s.id, name: s.name, when: describeSchedule(s), enabled: s.enabled }]));
+}
+
+/** How much of a question a person typed is shown in the activity list. */
+const ASKED_MAX = 200;
 
 export function registerTeamTools(server: McpServer, principal: Principal): void {
   const may = (action: Parameters<typeof authorize>[1]) => authorize(principal, action);
@@ -258,6 +268,50 @@ export function registerTeamTools(server: McpServer, principal: Principal): void
             result: mayLeave(p.runSensitivity) ? p.result : null,
           })),
         ),
+      });
+    },
+  );
+
+  server.registerTool(
+    "hub_team_activity",
+    {
+      description:
+        "What agents did lately, newest first: each run with its agent, what started it (a schedule, another agent's run, or a person), " +
+        "how it went, and how many writes it left waiting for approval. Yours: the runs that acted as you (every run, for an admin). " +
+        "Use it to see why approvals are arriving, and pause a schedule with hub_schedule_set_enabled.",
+      inputSchema: {
+        days: z.number().int().min(1).max(30).optional().describe("How far back to look. Default 2."),
+        limit: z.number().int().min(1).max(200).optional().describe("How many runs. Default 60."),
+      },
+    },
+    async ({ days, limit }) => {
+      if (!(await may("agent:run"))) return notAllowed();
+      const admin = await may("admin:manage");
+      const [runs, schedules] = await Promise.all([
+        listActivityRuns({ ...(admin ? {} : { principalId: principal.id }), days: days ?? 2, limit: limit ?? 60 }),
+        scheduleLabels(),
+      ]);
+      return text({
+        days: days ?? 2,
+        runs: runs.map((r) => {
+          const by = startedBy({ scheduleId: r.scheduleId, parentAgent: r.parentSessionId ? r.parentAgentName ?? "another agent" : null, askedBy: r.askedBy }, schedules);
+          // Only a question a person typed is quoted, and only outside labelled material: a skill's
+          // filled template and a hand-off carry what another run read (docs/sensitivity.md).
+          const quotable = by.kind === "person" && !r.skill && mayLeave(r.sensitivity);
+          return {
+            run: r.id,
+            agent: r.agentName ?? "an agent",
+            agentSlug: r.agentSlug,
+            skill: r.skill,
+            at: new Date(r.at).toISOString(),
+            status: r.status,
+            startedBy: by,
+            ...(quotable && r.prompt ? { asked: r.prompt.slice(0, ASKED_MAX) } : {}),
+            ...(r.status === "failed" ? { error: mayLeave(r.sensitivity) ? (r.error ?? "It did not finish.").slice(0, 300) : "It did not finish." } : {}),
+            proposed: r.proposed,
+            waiting: r.waiting,
+          };
+        }),
       });
     },
   );

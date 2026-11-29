@@ -19,11 +19,13 @@ import {
   disabledMcpServerNames,
   getProposal,
   listProposals,
+  listRunChains,
 } from "@ai-hub/db";
 import { approve, edit, reject, resolvePeople, sendOn } from "@/lib/approvals";
 import { registerDeckTools } from "@/lib/mcp/deckTools";
 import { registerDesignTools } from "@/lib/mcp/designTools";
-import { registerTeamTools } from "@/lib/mcp/teamTools";
+import { registerTeamTools, scheduleLabels } from "@/lib/mcp/teamTools";
+import { originOf } from "@/lib/teamView";
 import { remoteServerConfig, remoteServerInfo } from "@ai-hub/mcp";
 import { registerMemoryTools, text } from "@/lib/mcp/memoryTools";
 import { registerProxiedTools } from "@/lib/mcp/proxyTools";
@@ -574,6 +576,12 @@ export async function buildHubMcpServer(
           limit: 50,
         });
         if (!rows.length) return text(`No ${status ?? "pending"} proposals.`);
+        // Where each came from: the runs that led to it, and what started the first.
+        const [chains, schedules] = await Promise.all([
+          listRunChains(rows.flatMap((p) => (p.runId ? [p.runId] : []))),
+          scheduleLabels(),
+        ]);
+        const origin = (runId: string | null) => (runId ? originOf(chains.filter((c) => c.start === runId), schedules) : null);
         return text(
           rows.map((p) => ({
             proposal: p.id,
@@ -586,6 +594,7 @@ export async function buildHubMcpServer(
             status: p.status,
             createdAt: p.createdAt,
             ...(p.editedBy ? { editedBy: p.editedByName || p.editedBy, editedAt: p.editedAt } : {}),
+            ...(origin(p.runId) ? { origin: origin(p.runId) } : {}),
             ...(p.sentTo.length
               ? {
                   sentTo: p.sentTo.map((x) => (x.id === principal.id ? "you" : x.name)),

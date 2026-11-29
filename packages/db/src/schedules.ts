@@ -334,6 +334,8 @@ export async function finishScheduleRun(
            updated_at  = now()
      where id = ${id}
   `;
+  // The run says what started it, so a list of runs can tell the clock from a person.
+  if (outcome.runId) await sql`update agent_sessions set schedule_id = ${id} where id = ${outcome.runId}`;
 }
 
 export interface TickOutcome {

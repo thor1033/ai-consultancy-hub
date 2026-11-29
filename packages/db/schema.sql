@@ -759,3 +759,15 @@ create table if not exists source_syncs (
   summary      text not null default '',
   error        text
 );
+
+-- What set a run off. A run started by another run has parent_session_id; a
+-- run the clock started had nothing: the schedule kept only its LAST run, so
+-- an hourly schedule's forty runs read as forty questions from its owner.
+-- Stamped when the tick records what the claim turned into (finishScheduleRun).
+-- The backfill names the one run per schedule that is still known.
+alter table agent_sessions add column if not exists schedule_id uuid
+  references agent_schedules(id) on delete set null;
+create index if not exists agent_sessions_schedule_idx on agent_sessions (schedule_id);
+update agent_sessions s set schedule_id = sch.id
+  from agent_schedules sch
+ where sch.last_run_id = s.id and s.schedule_id is null;
