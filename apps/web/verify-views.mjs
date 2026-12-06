@@ -206,8 +206,8 @@ try {
   check("Simple's navigation: home, agents, approvals, documents, settings — nothing more",
     JSON.stringify(hrefs("simple", full)) === JSON.stringify(["/", "/agents", "/approvals", "/knowledge", "/settings"]), labels("simple", full).join(", "));
   check("Simple says Home and Documents", labels("simple", full).includes("Home") && labels("simple", full).includes("Documents"));
-  check("Standard adds context, connections and admin, in plain names",
-    hrefs("standard", full).includes("/context") && labels("standard", full).includes("Connections") && labels("standard", full).includes("Admin"));
+  check("Standard adds connections and admin, in plain names",
+    hrefs("standard", full).includes("/mcp") && labels("standard", full).includes("Connections") && labels("standard", full).includes("Admin"));
   check("Expert names them as they are", labels("expert", full).includes("MCP servers") && labels("expert", full).includes("Control plane"));
   check("a view never adds what a role does not allow: Expert without admin has no control plane",
     !hrefs("expert", can({ run: true })).includes("/admin"));

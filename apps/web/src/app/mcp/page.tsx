@@ -110,9 +110,6 @@ export default async function McpOverviewPage() {
                   <span aria-hidden className="inline-block h-2 w-2 bg-[var(--c-mem)]" />
                   Always attached · Memory
                 </div>
-                <Link href="/context" className="text-xs text-[var(--muted)] hover:text-[var(--brand)]">
-                  Context →
-                </Link>
               </div>
               <p className="mt-3 text-sm text-[var(--text-soft)]">
                 {expert

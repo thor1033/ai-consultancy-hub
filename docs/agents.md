@@ -69,13 +69,12 @@ Each memory has an `active` flag (`agent_memories.active`, default true):
 The Memory tab groups memories the same way and can move them by hand.
 
 **Memories can be filed under a region** (`agent_memories.region`: `projects`,
-`people`, `rules` or `routines`; null when untagged). It only decides where a
-memory sits on the `/context` map, which draws every agent's live context as
-one brain — memories, skills, live sources, standing briefs and people — and
-fires a cascade from each loaded item into the agent. An untagged memory is
-filed automatically by the words in its key and content (shown as
-"auto-filed"), until someone confirms or moves it from that page. Filing is not
-an edit, so it leaves `updated_at` alone.
+`people`, `rules` or `routines`; null when untagged). It only decides which
+group a memory sits under on the Memory tab. An untagged memory is filed
+automatically by the words in its key and content, until someone moves it
+there. Filing is not an edit, so it leaves `updated_at` alone. (The `/context`
+map that drew the same grouping as one picture was removed when the hub was
+cut down to the agent harness.)
 
 **Every memory is visible and deletable** from the agent's Memory tab. An agent
 that silently accumulates beliefs about a client is a liability; being able to

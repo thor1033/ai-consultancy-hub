@@ -24,7 +24,6 @@ proves this.
 | New agent | (not shown) | Form with the deep dials under "Advanced" | Everything open, plus the GitHub importer |
 | Approvals | Plain wording; "Show the details" | Adds the week's figures and "Show the exact call" | The same, plus the raw JSON |
 | Knowledge | "Your documents": search, read, add | Collections, sources, figures | Plus the search engine in use |
-| Context map | (not shown) | Shown | Shown |
 | Connections | (not shown) | "Connections" in plain words | "MCP servers", with env vars and the Claude Code command |
 | Admin | (not shown) | "People and access": people and folder access | The control plane: OAuth, credentials, audit, the MCP registry |
 

@@ -321,10 +321,7 @@ export default async function OverviewPage() {
               ))}
             </ul>
           )}
-          <Link
-            href="/context"
-            className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 text-sm hover:text-[var(--brand)]"
-          >
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 text-sm">
             <span className="flex min-w-0 items-center gap-2">
               <span aria-hidden className="inline-block h-2 w-2 shrink-0 bg-[var(--c-mem)]" />
               <span>
@@ -332,8 +329,7 @@ export default async function OverviewPage() {
                 <span className="text-[var(--muted)]">· {roster.reduce((n, a) => n + a.memoriesAside, 0)} set aside</span>
               </span>
             </span>
-            <span className="shrink-0 whitespace-nowrap text-xs text-[var(--muted)]">Context →</span>
-          </Link>
+          </div>
         </section>
       </div>
 

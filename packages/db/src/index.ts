@@ -80,7 +80,6 @@ export type {
   HubDay,
   HubRun,
 } from "./agents";
-export { contextSnapshot } from "./context";
 export {
   createProposal,
   getProposal,
@@ -95,16 +94,6 @@ export {
   proposedTranscripts,
 } from "./proposals";
 export type { Proposal, ProposalInput, ProposalFilter, ProposalStatus, ProposedTranscript } from "./proposals";
-export type {
-  ContextSnapshot,
-  ContextAgent,
-  ContextMemory,
-  ContextSkill,
-  ContextServer,
-  ContextPerson,
-  ContextSchedule,
-  ContextActivity,
-} from "./context";
 export {
   listPrincipals,
   listPeople,
