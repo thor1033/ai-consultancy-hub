@@ -232,7 +232,7 @@ variable; step 7 is not reversible at all.
 ## Verifying
 
 ```
-npm run verify:credentials -w @ai-hub/authz
+npm run verify:credentials -w @teqneo-hub/authz
 ```
 
 No API key and no network. It covers the token format, the credential

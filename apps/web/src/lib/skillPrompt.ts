@@ -1,4 +1,4 @@
-import type { SkillParameter } from "@ai-hub/db";
+import type { SkillParameter } from "@teqneo-hub/db";
 
 /*
  * Turning a skill's template and a caller's arguments into a prompt.

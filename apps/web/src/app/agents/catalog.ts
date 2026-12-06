@@ -1,4 +1,4 @@
-import { listMcpServers } from "@ai-hub/db";
+import { listMcpServers } from "@teqneo-hub/db";
 import { knownServers } from "@/lib/runSession";
 import { loadHubConnections } from "@/lib/connections";
 

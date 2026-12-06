@@ -4,7 +4,7 @@
 //     apps/web/verify-hub-memory.mjs
 //
 // Needs DATABASE_URL and the agents/agent_memories tables (npm run migrate -w
-// @ai-hub/db). No API key.
+// @teqneo-hub/db). No API key.
 //
 // It drives the real buildHubMcpServer through a real MCP client over an
 // in-memory transport, so a pass means a Claude Code session would see the same

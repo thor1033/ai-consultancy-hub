@@ -34,11 +34,11 @@
     "verify:meeting-followup": "node --experimental-transform-types --env-file-if-exists=.env.local verify-meeting-followup.mjs"
   },
   "dependencies": {
-    "@ai-hub/agent": "*",
-    "@ai-hub/authz": "*",
-    "@ai-hub/db": "*",
-    "@ai-hub/mcp": "*",
-    "@ai-hub/rag": "*",
+    "@teqneo-hub/agent": "*",
+    "@teqneo-hub/authz": "*",
+    "@teqneo-hub/db": "*",
+    "@teqneo-hub/mcp": "*",
+    "@teqneo-hub/rag": "*",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@workos-inc/authkit-nextjs": "^4.3.1",
     "next": "^15",

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { Schedule, Skill, SkillParameter } from "@ai-hub/db";
+import type { Schedule, Skill, SkillParameter } from "@teqneo-hub/db";
 import { DAYS, cadence, rel } from "@/lib/format";
 import {
   createScheduleAction,

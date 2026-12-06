@@ -138,7 +138,7 @@ commands below are for a laptop, and apply the same rules.
 
 ```bash
 node packages/db/seed-secretary.mjs --check                       # no DB, no network
-npm run seed:secretary -w @ai-hub/db                              # needs DATABASE_URL
+npm run seed:secretary -w @teqneo-hub/db                              # needs DATABASE_URL
 ```
 
 Idempotent — the agent matches by slug, the skill by slug, memories by key — so
@@ -305,7 +305,7 @@ Both are asserted in the verifier.
 ## Verify
 
 ```bash
-node packages/mcp/verify-m365.mjs          # or: npm run verify:m365 -w @ai-hub/mcp
+node packages/mcp/verify-m365.mjs          # or: npm run verify:m365 -w @teqneo-hub/mcp
 ```
 
 No tenant, no app registration, no API key, no database. A throwaway HTTP server

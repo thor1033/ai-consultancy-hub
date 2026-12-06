@@ -92,15 +92,15 @@ const MEETINGS_COLLECTION = "meetings";
 
 export const HUB_PRODUCT: ProductDefinition = {
   key: "hub",
-  name: "AI Hub",
+  name: "Teqneo Hub",
   repo: "thor1033/ai-consultancy-hub",
   defaultBranch: "master",
   collection: "hub-product",
   productionUrl: "https://hub.teqneo.co",
   owner: "Thor Simonsen",
   oneLine:
-    "Teqneo's AI Hub: standing agents with memory, a knowledge base, and the MCP servers they reach live systems through — usable from Claude Code and every other MCP client.",
-  whatItIs: `The AI Hub is the product Teqneo runs its own agents on and sells to
+    "Teqneo Hub: standing agents with memory, a knowledge base, and the MCP servers they reach live systems through — usable from Claude Code and every other MCP client.",
+  whatItIs: `The Teqneo Hub is the product Teqneo runs its own agents on and sells to
 clients as "run an organisation's agents, skills and MCPs on the AI licences it
 already pays for". It holds standing **agents** (a name, instructions, tools,
 durable memory), a pgvector **knowledge base** with per-collection access, the
@@ -152,7 +152,7 @@ and glossary — and Claude can draft the whole workspace from a brief. It is a
 ground-up rewrite of the original single-file Atlas (kept in the legacy/ folder as the
 reference) into a multi-tenant Next.js application on Neon Postgres, signed in
 through WorkOS AuthKit, deployed on Vercel. It exposes its project data to the
-AI Hub as an MCP server (\`/api/mcp\`): a person's own token or a machine token
+Teqneo Hub as an MCP server (\`/api/mcp\`): a person's own token or a machine token
 scoped to one organisation, reads for everyone, writes only to a write-scoped
 token, every write attributed in the project's audit trail.`,
   boundary: `Atlas is not the hub. The hub runs agents; Atlas records delivery and is

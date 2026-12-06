@@ -11,8 +11,8 @@ import {
   retentionPolicy,
   type KnowledgeReadRow,
   type TemporaryAccessRow,
-} from "@ai-hub/db";
-import { remoteServerInfo } from "@ai-hub/mcp";
+} from "@teqneo-hub/db";
+import { remoteServerInfo } from "@teqneo-hub/mcp";
 import { DataPanel } from "./DataPanel";
 import { TemporaryAccess } from "./TemporaryAccess";
 import { DeploymentPanel } from "./DeploymentPanel";

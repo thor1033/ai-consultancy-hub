@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { knowledgeAccessFor } from "@ai-hub/authz";
-import { listCollections } from "@ai-hub/rag";
-import type { Deck } from "@ai-hub/db";
+import { knowledgeAccessFor } from "@teqneo-hub/authz";
+import { listCollections } from "@teqneo-hub/rag";
+import type { Deck } from "@teqneo-hub/db";
 import { PageHeader } from "@/components/PageHeader";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { visibleDecks } from "@/lib/decks/ops";

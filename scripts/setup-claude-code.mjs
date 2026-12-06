@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One-command Claude Code setup for the AI hub. See docs/claude-code-setup.md.
+// One-command Claude Code setup for the Teqneo Hub. See docs/claude-code-setup.md.
 //
 //   node scripts/setup-claude-code.mjs --token hub_sk_…
 //

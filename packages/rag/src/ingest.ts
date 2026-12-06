@@ -1,5 +1,5 @@
-import { getSql } from "@ai-hub/db";
-import type { KnowledgeAccess } from "@ai-hub/authz";
+import { getSql } from "@teqneo-hub/db";
+import type { KnowledgeAccess } from "@teqneo-hub/authz";
 import { accessPredicate } from "./access";
 import { getEmbedder } from "./embeddings";
 import { chunkText } from "./chunk";

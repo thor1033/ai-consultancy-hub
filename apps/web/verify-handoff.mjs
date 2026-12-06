@@ -5,7 +5,7 @@
 //   node --experimental-transform-types --env-file=.env.local verify-handoff.mjs
 //
 // Needs DATABASE_URL, a migrated database and the Context Steward seeded
-// (`npm run seed:context-steward -w @ai-hub/db`). No API key and no spend: a
+// (`npm run seed:context-steward -w @teqneo-hub/db`). No API key and no spend: a
 // throwaway HTTP server stands in for the Messages API and streams a text
 // answer to every call. Remote MCP servers are switched off — this must not
 // reach the live PM-tool.
@@ -142,7 +142,7 @@ try {
 
   console.log("\n— runHandoffs, with a stand-in starter —");
   const steward = await db.getAgent(seeds.STEWARD_SLUG);
-  if (!steward) throw new Error(`The Context Steward is not seeded here: npm run seed:context-steward -w @ai-hub/db`);
+  if (!steward) throw new Error(`The Context Steward is not seeded here: npm run seed:context-steward -w @teqneo-hub/db`);
   stewardWasEnabled = steward.enabled;
   if (!steward.enabled) await sql`update agents set enabled = true where id = ${steward.id}`;
   await db.upsertPrincipal({ id: PERSON.id, roles: PERSON.roles, displayName: "Verify hand-off", email: null });

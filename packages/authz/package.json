@@ -1,5 +1,5 @@
 {
-  "name": "@ai-hub/authz",
+  "name": "@teqneo-hub/authz",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@ai-hub/db": "*",
+    "@teqneo-hub/db": "*",
     "@workos-inc/node": "^10.12.0",
     "jose": "^6.2.3"
   }

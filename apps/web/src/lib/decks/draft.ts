@@ -1,8 +1,8 @@
-import type { Principal } from "@ai-hub/authz";
-import { knowledgeAccessFor } from "@ai-hub/authz";
-import { MODELS } from "@ai-hub/agent";
-import type { Deck } from "@ai-hub/db";
-import { chunksToContext, retrieveChunks } from "@ai-hub/rag";
+import type { Principal } from "@teqneo-hub/authz";
+import { knowledgeAccessFor } from "@teqneo-hub/authz";
+import { MODELS } from "@teqneo-hub/agent";
+import type { Deck } from "@teqneo-hub/db";
+import { chunksToContext, retrieveChunks } from "@teqneo-hub/rag";
 import { runSession } from "@/lib/runSession";
 import { SLIDE_SPEC, validateSlide, type SlideContent } from "./schema";
 

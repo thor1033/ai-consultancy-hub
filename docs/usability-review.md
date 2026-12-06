@@ -94,7 +94,7 @@ Severity rates how much a finding hurts the *user* above:
 | Finding | Severity | Status |
 |---|---|---|
 | The agents page is an org chart: owners, functions, spend, attention strip. Useful to a manager, noise to a user looking for help | High | **Fixed:** Simple gets "Who can help." Each agent is a card with what it does, its tasks, "Ask a question" and "Run a task" |
-| Button text "Talk to Product", "Talk to Context": the first word of names like "Product Owner — AI Hub" | Medium | **Fixed:** "Ask a question" |
+| Button text "Talk to Product", "Talk to Context": the first word of names like "Product Owner — Teqneo Hub" | Medium | **Fixed:** "Ask a question" |
 
 ### One agent
 

@@ -9,8 +9,8 @@ import {
   type HubRun,
   type McpServerRow,
   type Schedule,
-} from "@ai-hub/db";
-import { listDocuments, embedderStatus, type DocumentSummary } from "@ai-hub/rag";
+} from "@teqneo-hub/db";
+import { listDocuments, embedderStatus, type DocumentSummary } from "@teqneo-hub/rag";
 import { listRegisteredServers } from "@/lib/mcpCatalog";
 import { sessionKnowledgeAccess } from "@/lib/sessionPrincipal";
 import { DAYS, cadence, money, rel } from "@/lib/format";

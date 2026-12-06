@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { authorize, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
+import { authorize, knowledgeAccessFor, type Principal } from "@teqneo-hub/authz";
 import {
   getAgent,
   recordLocalCall,
@@ -9,9 +9,9 @@ import {
   knowledgeScope,
   retrievalScope,
   type Agent,
-} from "@ai-hub/db";
-import { isRemoteServer, remoteServerForwardsIdentity, remoteServerReadOnly } from "@ai-hub/mcp";
-import { retrieveChunks, getDocument, embedderStatus } from "@ai-hub/rag";
+} from "@teqneo-hub/db";
+import { isRemoteServer, remoteServerForwardsIdentity, remoteServerReadOnly } from "@teqneo-hub/mcp";
+import { retrieveChunks, getDocument, embedderStatus } from "@teqneo-hub/rag";
 import { entryName, isKnownServer, resolveServer, unavailableServers, unavailabilityNote } from "@/lib/runSession";
 import { registerMemoryTools, text } from "@/lib/mcp/memoryTools";
 import { registerProxiedTools } from "@/lib/mcp/proxyTools";

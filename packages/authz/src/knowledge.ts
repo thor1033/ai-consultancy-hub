@@ -1,4 +1,4 @@
-import { restrictedCollectionNames, grantedCollectionNames, openCollectionNames } from "@ai-hub/db";
+import { restrictedCollectionNames, grantedCollectionNames, openCollectionNames } from "@teqneo-hub/db";
 import type { Principal } from "./principal";
 
 /**

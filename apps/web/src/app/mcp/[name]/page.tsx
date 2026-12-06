@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense, cache } from "react";
 import { notFound } from "next/navigation";
-import { listHubConnections, listServerRuns, serverSensitivities, toolCallCounts, type ServerRun, type ToolCallCount } from "@ai-hub/db";
+import { listHubConnections, listServerRuns, serverSensitivities, toolCallCounts, type ServerRun, type ToolCallCount } from "@teqneo-hub/db";
 import { describeMcpServer, type McpToolInfo } from "@/lib/mcpCatalog";
 import { sessionCan, sessionPrincipal } from "@/lib/sessionPrincipal";
 import { rel } from "@/lib/format";
@@ -10,7 +10,7 @@ import { ServerSwitch } from "../ServerSwitch";
 import { ToolList, type ToolRow } from "./ToolList";
 import { ConnectionSettings } from "./ConnectionSettings";
 import { ServerLabel } from "./ServerLabel";
-import { hubRemoteProblem } from "@ai-hub/mcp";
+import { hubRemoteProblem } from "@teqneo-hub/mcp";
 import { hiddenPromptLabel, privateRun } from "@/lib/runPrivacy";
 
 export const dynamic = "force-dynamic";

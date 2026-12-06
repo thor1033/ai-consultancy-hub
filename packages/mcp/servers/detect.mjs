@@ -2,7 +2,7 @@
 // (docs/sensitivity.md): Danish CPR numbers, payment card numbers and IBANs.
 //
 // Plain JavaScript with no imports, so the stdio servers (memory, knowledge)
-// import it by relative path and the web app and @ai-hub/db through the
+// import it by relative path and the web app and @teqneo-hub/db through the
 // package's `./detect` export — one detector, so "refused in memory" and
 // "masked at rest" can never disagree about what counts.
 //

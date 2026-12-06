@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import type { Principal } from "@ai-hub/authz";
-import { ASK_SERVER, getAgent, getPrincipal, listSkills, type McpEntry, type SkillParameter } from "@ai-hub/db";
+import type { Principal } from "@teqneo-hub/authz";
+import { ASK_SERVER, getAgent, getPrincipal, listSkills, type McpEntry, type SkillParameter } from "@teqneo-hub/db";
 import { saveAgentAs, saveSkillAs } from "@/lib/agentDesign";
 import { resolvePeople } from "@/lib/approvals";
 import { knownServers } from "@/lib/runSession";

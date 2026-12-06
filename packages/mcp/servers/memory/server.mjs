@@ -24,7 +24,7 @@
 // anyway — a personal place must be this run's person, a collection one a
 // collection they may read — so a forged place is refused, not obeyed.
 //
-// It talks to Postgres directly instead of importing @ai-hub/db: this runs as a
+// It talks to Postgres directly instead of importing @teqneo-hub/db: this runs as a
 // bare `node server.mjs` child process, and that package's TypeScript sources
 // use extensionless imports which only a bundler resolves. The statements below
 // mirror packages/db/src/agents.ts — keep the upsert-by-key and active/inactive

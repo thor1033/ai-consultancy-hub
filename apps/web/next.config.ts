@@ -18,11 +18,11 @@ const nextConfig: NextConfig = {
   },
   // Compile the workspace packages (shipped as TS source, no build step).
   transpilePackages: [
-    "@ai-hub/agent",
-    "@ai-hub/mcp",
-    "@ai-hub/db",
-    "@ai-hub/rag",
-    "@ai-hub/authz",
+    "@teqneo-hub/agent",
+    "@teqneo-hub/mcp",
+    "@teqneo-hub/db",
+    "@teqneo-hub/rag",
+    "@teqneo-hub/authz",
   ],
   // Keep the scheduler out of the EDGE bundle.
   //
@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
   // middleware is one. It already refuses to do anything unless
   // NEXT_RUNTIME is "nodejs", but that is a runtime check and this is a build
   // problem: webpack follows the `await import("./lib/scheduler")` while
-  // bundling, pulls in agentRuns → runSession → @ai-hub/mcp → the MCP SDK's
+  // bundling, pulls in agentRuns → runSession → @teqneo-hub/mcp → the MCP SDK's
   // stdio client → cross-spawn, and then fails to resolve `child_process`,
   // `fs` and `path`, which do not exist on the edge.
   //

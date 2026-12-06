@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { ContextSnapshot, MemoryRegion } from "@ai-hub/db";
+import type { ContextSnapshot, MemoryRegion } from "@teqneo-hub/db";
 import {
   CORE,
   KNOWLEDGE_BOX,

@@ -116,7 +116,7 @@ if (!agents.length) {
 }
 const lines = agents.map((a) => `- ${a.subAgent} — the hub's "${a.name}" agent (${a.placement})`);
 done(
-  `Agents synced from the AI hub (${hubUrl}) are available as sub-agents:\n${lines.join("\n")}\n` +
+  `Agents synced from the Teqneo Hub (${hubUrl}) are available as sub-agents:\n${lines.join("\n")}\n` +
     "Delegate to one when a task matches what it is for. Their memory, knowledge and tools come " +
     "from the hub and are checked there; their definitions are edited in the hub, not in .claude/.",
 );

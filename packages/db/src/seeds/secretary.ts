@@ -120,7 +120,7 @@ a person sees which agent picks up what.
 
     code                 building or changing software in a repository
     project-manager      planning, status, scheduling, chasing the board
-    product-owner-hub    what the AI Hub should do: scope, backlog, release notes
+    product-owner-hub    what the Teqneo Hub should do: scope, backlog, release notes
     product-owner-atlas  the same, for Atlas
     product-owner-code   the same, for Teqneo Code (the app, not a task to build in it)
     context-steward      correcting or recording what the firm knows

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAgent, getRunTiming, listChildRuns } from "@ai-hub/db";
-import type { RunTimeline, TurnTiming } from "@ai-hub/agent";
+import { getAgent, getRunTiming, listChildRuns } from "@teqneo-hub/db";
+import type { RunTimeline, TurnTiming } from "@teqneo-hub/agent";
 import { money } from "@/lib/format";
 import { sessionCan, sessionPrincipal } from "@/lib/sessionPrincipal";
 import { PART_STYLE, count, duration, isTimeline, readTimeline, type Part } from "@/lib/runTiming";

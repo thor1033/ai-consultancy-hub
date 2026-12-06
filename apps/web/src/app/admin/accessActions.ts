@@ -16,7 +16,7 @@ import {
   setCollectionSensitivity,
   isSensitivity,
   type Sensitivity,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import {
   issueApiCredential,
   revokeApiCredential,
@@ -24,9 +24,9 @@ import {
   oauthConfig,
   mcpResource,
   defaultVisibility,
-} from "@ai-hub/authz";
+} from "@teqneo-hub/authz";
 import { standingAdmin } from "@/lib/sessionPrincipal";
-import { isVendorEmail } from "@ai-hub/authz";
+import { isVendorEmail } from "@teqneo-hub/authz";
 import type { AccessSnapshot, AccessPrincipal } from "./types";
 
 /*

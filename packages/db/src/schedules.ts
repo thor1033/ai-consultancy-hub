@@ -348,7 +348,7 @@ export interface TickOutcome {
  *
  * The runner is injected rather than imported: running an agent lives in the
  * web app (it needs the MCP layer, RAG and the policy engine), and this module
- * is in @ai-hub/db. Keeping the dependency pointing that way is also what lets
+ * is in @teqneo-hub/db. Keeping the dependency pointing that way is also what lets
  * the whole selection → claim → record cycle be verified against a real
  * database with a fake runner.
  */

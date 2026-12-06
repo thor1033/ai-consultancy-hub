@@ -12,7 +12,7 @@ import {
   skillTemplateFrom,
   type ImportSource,
   type ParsedAgentFile,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { fetchAgentFile } from "@/lib/importAgentFile";
 import { sessionCan } from "@/lib/sessionPrincipal";
 

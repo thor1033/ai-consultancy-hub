@@ -1,7 +1,7 @@
-import type { Principal } from "@ai-hub/authz";
-import { identifierRefusal } from "@ai-hub/mcp/detect";
-import { syncSource, TEAMS_NOTES_COLLECTION } from "@ai-hub/rag";
-import { authorize } from "@ai-hub/authz";
+import type { Principal } from "@teqneo-hub/authz";
+import { identifierRefusal } from "@teqneo-hub/mcp/detect";
+import { syncSource, TEAMS_NOTES_COLLECTION } from "@teqneo-hub/rag";
+import { authorize } from "@teqneo-hub/authz";
 import {
   assignProposal,
   claimProposal,
@@ -15,8 +15,8 @@ import {
   type McpEntry,
   type PrincipalRow,
   type Proposal,
-} from "@ai-hub/db";
-import { connectMcpServers, type ConnectedMcp, type McpToolInfo } from "@ai-hub/mcp";
+} from "@teqneo-hub/db";
+import { connectMcpServers, type ConnectedMcp, type McpToolInfo } from "@teqneo-hub/mcp";
 import { isReadOnlyTool } from "@/lib/mcp/proxyTools";
 import { entryName, resolveServer } from "@/lib/runSession";
 import { loadHubConnections } from "@/lib/connections";

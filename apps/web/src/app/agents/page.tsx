@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { agentRoster, type AgentRosterRow } from "@ai-hub/db";
+import { agentRoster, type AgentRosterRow } from "@teqneo-hub/db";
 import { money, rel } from "@/lib/format";
 import { viewContext } from "@/lib/viewServer";
 import { AgentDirectory } from "@/components/AgentDirectory";

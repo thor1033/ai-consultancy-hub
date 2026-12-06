@@ -171,7 +171,7 @@ agents.mcp_servers = [{"name":"knowledge"}]        no "writes":"allow", ever
 
 4. **The seed applies itself on the next release** (`src/seeds/all.ts` lists
    it; `release.mjs` applies it with the rules in `src/seeds/apply.ts`). By
-   hand: `npm run seed:context-steward -w @ai-hub/db`. Either way a sweep
+   hand: `npm run seed:context-steward -w @teqneo-hub/db`. Either way a sweep
    ledger the steward has since written is kept.
 5. **The nightly sweep** is a schedule on the agent's page, owned by a founder
    (a scheduled run executes as its owner, which is why the seed does not make
@@ -198,7 +198,7 @@ agents.mcp_servers = [{"name":"knowledge"}]        no "writes":"allow", ever
 ## Verify
 
 ```bash
-npm run verify:knowledge -w @ai-hub/mcp          # needs DATABASE_URL + a migrated DB
+npm run verify:knowledge -w @teqneo-hub/mcp          # needs DATABASE_URL + a migrated DB
 npm run verify:handoff -w web                    # needs DATABASE_URL + the steward seeded
 node --experimental-transform-types packages/db/seed-context-steward.mjs --check
 ```

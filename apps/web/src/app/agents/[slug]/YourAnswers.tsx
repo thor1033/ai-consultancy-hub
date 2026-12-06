@@ -1,4 +1,4 @@
-import type { MyRun } from "@ai-hub/db";
+import type { MyRun } from "@teqneo-hub/db";
 import { Markdown } from "@/components/Markdown";
 import { rel } from "@/lib/format";
 

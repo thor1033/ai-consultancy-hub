@@ -31,14 +31,14 @@ import {
   getRunStatus,
   recordKnowledgeReads,
   highestRunSensitivity,
-} from "@ai-hub/db";
-import { retrieveChunks, chunksToContext } from "@ai-hub/rag";
+} from "@teqneo-hub/db";
+import { retrieveChunks, chunksToContext } from "@teqneo-hub/rag";
 import { runSession, isKnownServer } from "@/lib/runSession";
-import { type ModelId } from "@ai-hub/agent";
+import { type ModelId } from "@teqneo-hub/agent";
 import { sessionKnowledgeAccess, sessionCan, sessionPrincipal } from "@/lib/sessionPrincipal";
 import { saveAgentAs, saveSkillAs, type SkillDraft } from "@/lib/agentDesign";
 import { memoryReachFor } from "@/lib/memoryScope";
-import { listSkills, updateSkill, deleteSkill } from "@ai-hub/db";
+import { listSkills, updateSkill, deleteSkill } from "@teqneo-hub/db";
 import { createScheduleFor, scheduleChangeableBy, type ScheduleDraft } from "@/lib/scheduleRules";
 import { runAgentForPrincipal, runSkillForPrincipal, cooperation, handoffsAfter } from "@/lib/agentRuns";
 import { loadHubConnections } from "@/lib/connections";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Deck, StoredSlide } from "@ai-hub/db";
+import type { Deck, StoredSlide } from "@teqneo-hub/db";
 
 /*
  * Keeping a deck view current.

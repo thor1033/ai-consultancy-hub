@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticate, authorize, mcpResource, type Action, type Principal } from "@ai-hub/authz";
+import { authenticate, authorize, mcpResource, type Action, type Principal } from "@teqneo-hub/authz";
 
 /**
  * The OAuth 2.1 challenge a protected resource owes an unauthenticated client.

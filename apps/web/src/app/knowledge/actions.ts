@@ -9,8 +9,8 @@ import {
   retrieveChunks,
   syncSource,
   describeSync,
-} from "@ai-hub/rag";
-import { recordKnowledgeReads } from "@ai-hub/db";
+} from "@teqneo-hub/rag";
+import { recordKnowledgeReads } from "@teqneo-hub/db";
 import { sessionKnowledgeAccess, sessionCan, sessionPrincipal } from "@/lib/sessionPrincipal";
 import { MAX_UPLOAD_BYTES, type KnowledgeSnapshot, type RetrievedRow, type DocDetail } from "./types";
 import { loadHubConnections } from "@/lib/connections";
@@ -58,7 +58,7 @@ export async function addDocumentAction(input: {
 /**
  * A file someone chose on the Documents page: Word, PowerPoint, Excel, PDF,
  * a transcript or plain text, read to text by the same reader the Teams
- * server uses (@ai-hub/mcp/fileText) and ingested like a pasted document.
+ * server uses (@teqneo-hub/mcp/fileText) and ingested like a pasted document.
  * Nothing of the file is kept but its text. Everything that goes wrong is
  * said in words a person can act on: the wrong format, too big, scanned.
  */
@@ -67,7 +67,7 @@ export async function addFileAction(form: FormData): Promise<KnowledgeSnapshot |
   const file = form.get("file");
   if (!(file instanceof File) || file.size === 0) return { error: "Choose a file first." };
   // Loaded here, not at the top: pdf.js is large, and only this action needs it.
-  const { canRead, fileText, READABLE } = await import("@ai-hub/mcp/fileText");
+  const { canRead, fileText, READABLE } = await import("@teqneo-hub/mcp/fileText");
   if (!canRead(file.name)) {
     return { error: `"${file.name}" is not a kind of file the hub can read. It reads ${READABLE}. Old .doc, .xls and .ppt files need saving in the current format first.` };
   }

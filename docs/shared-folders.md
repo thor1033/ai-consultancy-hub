@@ -127,7 +127,7 @@ place its breaking would show.
 
 ## Verification
 
-`npm run verify:sharepoint -w @ai-hub/rag` (needs `DATABASE_URL`): 38 checks
+`npm run verify:sharepoint -w @teqneo-hub/rag` (needs `DATABASE_URL`): 38 checks
 against a fake tenant and the real database — the configuration's refusals,
 visibility on creation, one restricted collection per client, the
 meeting-notes folder and a nested entry left to their owners, an unreadable

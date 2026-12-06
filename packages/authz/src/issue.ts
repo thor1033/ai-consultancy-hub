@@ -3,7 +3,7 @@ import {
   revokeCredential,
   recordAuthEvent,
   type CredentialRow,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { mintToken } from "./token";
 
 /**

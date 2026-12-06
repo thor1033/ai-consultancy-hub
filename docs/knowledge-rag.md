@@ -69,7 +69,7 @@ A `/knowledge` page that answers "what does the RAG have, and when does it apply
 - Each real connector is added demand-driven, with its permission model designed then.
 
 ## Where the code stands
-- `@ai-hub/rag`: `ingestDocument` (chunk → embed → store), `listDocuments`,
+- `@teqneo-hub/rag`: `ingestDocument` (chunk → embed → store), `listDocuments`,
   `retrieveChunks` (pgvector cosine), `chunksToContext`. Embedder is Voyage or a
   deterministic hash fallback.
 - `documents` / `document_chunks` carry `source_type`, `source`, `collection` and
@@ -111,7 +111,7 @@ at all instead of a page of blank labels that would embed as noise. External ids
 are `pm-tool:<projectId>:<section>` (and `…:note:<noteId>`), so a re-sync
 replaces through the Phase-3 upsert path instead of duplicating.
 
-Verify with `npm run verify:pm-tool -w @ai-hub/rag` — 15 shape checks against a
+Verify with `npm run verify:pm-tool -w @teqneo-hub/rag` — 15 shape checks against a
 live endpoint plus, with a database, a full sync, a re-sync that must not
 duplicate, and a retrieval round-trip.
 
@@ -143,6 +143,6 @@ A collection named at sync time still wins.
 
 Code is never indexed; it is read live through the `github` MCP server. The
 same token serves both. Setup, limits and what a sync refuses: [github.md](github.md).
-Verify with `npm run verify:github -w @ai-hub/rag` — 25 checks, no token, no
+Verify with `npm run verify:github -w @teqneo-hub/rag` — 25 checks, no token, no
 network, against a throwaway GitHub.
 

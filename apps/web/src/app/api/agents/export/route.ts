@@ -1,5 +1,5 @@
-import { authenticate, authorize } from "@ai-hub/authz";
-import { getAgent, listAgents, listSkills, runsLocally } from "@ai-hub/db";
+import { authenticate, authorize } from "@teqneo-hub/authz";
+import { getAgent, listAgents, listSkills, runsLocally } from "@teqneo-hub/db";
 import { wwwAuthenticate } from "@/lib/authz";
 import { appBaseUrl } from "@/lib/baseUrl";
 import { renderAgentFiles, localAgentName, type LocalFile } from "@/lib/localAgents";

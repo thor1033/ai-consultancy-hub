@@ -3,7 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { Proposal } from "@ai-hub/db";
+import type { Proposal } from "@teqneo-hub/db";
 import { rel } from "@/lib/format";
 import { approveProposalsAction, rejectProposalsAction, sendProposalsAction, type Outcome } from "./actions";
 import { present } from "./present";

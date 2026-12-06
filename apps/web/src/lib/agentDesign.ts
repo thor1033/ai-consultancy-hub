@@ -11,9 +11,9 @@ import {
   updateSkill,
   type Skill,
   type SkillParameter,
-} from "@ai-hub/db";
-import { authorize, type Action, type Principal } from "@ai-hub/authz";
-import { MAX_ITERATIONS_CEILING } from "@ai-hub/agent";
+} from "@teqneo-hub/db";
+import { authorize, type Action, type Principal } from "@teqneo-hub/authz";
+import { MAX_ITERATIONS_CEILING } from "@teqneo-hub/agent";
 import { isKnownServer } from "@/lib/runSession";
 import { undeclaredPlaceholders } from "@/lib/skillPrompt";
 import { MAILBOX_SERVERS, MODELS, serverWritesAllowed } from "@/app/agents/models";

@@ -1,5 +1,5 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { authenticate } from "@ai-hub/authz";
+import { authenticate } from "@teqneo-hub/authz";
 import { wwwAuthenticate } from "@/lib/authz";
 import { buildHubMcpServer } from "@/lib/mcp/hubServer";
 import { appBaseUrl } from "@/lib/baseUrl";

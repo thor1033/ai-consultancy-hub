@@ -1,4 +1,4 @@
-import type { Agent, Skill, SkillParameter } from "@ai-hub/db";
+import type { Agent, Skill, SkillParameter } from "@teqneo-hub/db";
 
 /*
  * An agent placed "local" or "both", rendered as the files Claude Code reads.
@@ -49,7 +49,7 @@ export function renderSubAgent(agent: Agent, skills: Skill[], baseUrl: string): 
   const server = serverNameFor(agent.slug);
   const description =
     (agent.description.trim() || `The hub's "${agent.name}" agent.`) +
-    ` Synced from the AI hub — edit it at ${baseUrl.replace(/\/+$/, "")}/agents/${agent.slug}; local edits are overwritten.`;
+    ` Synced from the Teqneo Hub — edit it at ${baseUrl.replace(/\/+$/, "")}/agents/${agent.slug}; local edits are overwritten.`;
 
   const frontmatter = [
     "---",
@@ -112,7 +112,7 @@ export function renderSkill(skill: Skill, agent: Agent, baseUrl: string): LocalF
   const params = skill.parameters ?? [];
   const description =
     (skill.description.trim() || `Run the "${skill.name}" workflow.`) +
-    ` Carried out by the ${localAgentName(agent.slug)} sub-agent. Synced from the AI hub.`;
+    ` Carried out by the ${localAgentName(agent.slug)} sub-agent. Synced from the Teqneo Hub.`;
 
   const frontmatter = [
     "---",
@@ -150,7 +150,7 @@ export function renderSkill(skill: Skill, agent: Agent, baseUrl: string): LocalF
     // parameters above refer to, and rewriting it would make the two drift.
     skill.promptTemplate.trim(),
     "",
-    `<!-- Synced from the AI hub: ${baseUrl.replace(/\/+$/, "")}/agents/${agent.slug} -->`,
+    `<!-- Synced from the Teqneo Hub: ${baseUrl.replace(/\/+$/, "")}/agents/${agent.slug} -->`,
   ];
 
   return {

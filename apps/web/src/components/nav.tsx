@@ -161,11 +161,11 @@ export function isActive(pathname: string, href: string): boolean {
 
 /**
  * The brand lockup for the product: the mark, the typographic wordmark, a
- * rule, and the product name. "AI hub: 14px mark-red beside the product name"
+ * rule, and the product name ("Hub"). "AI hub: 14px mark-red beside the product name"
  * (Teqneo Design System v1). The mark lives in ./Mark, traced from the system's
  * own logo page until the master vector is supplied.
  */
-export function Wordmark({ mark = true, product = "AI hub" }: { mark?: boolean; product?: string }) {
+export function Wordmark({ mark = true, product = "Hub" }: { mark?: boolean; product?: string }) {
   return (
     <span className="flex items-center gap-2 whitespace-nowrap text-[var(--text)]">
       {mark && <Mark size={14} />}

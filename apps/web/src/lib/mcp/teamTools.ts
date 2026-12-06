@@ -21,7 +21,7 @@
  */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { authorize, type Principal } from "@ai-hub/authz";
+import { authorize, type Principal } from "@teqneo-hub/authz";
 import {
   getAgent,
   listAgents,
@@ -31,8 +31,8 @@ import {
   listSkills,
   COMPANY_BOARD_PROJECT_ID,
   type PrincipalRow,
-} from "@ai-hub/db";
-import { connectMcpServers, type ConnectedMcp } from "@ai-hub/mcp";
+} from "@teqneo-hub/db";
+import { connectMcpServers, type ConnectedMcp } from "@teqneo-hub/mcp";
 import { mayDecide } from "@/lib/approvals";
 import { resolveServer } from "@/lib/runSession";
 import { createScheduleFor, pauseOrResumeSchedule, scheduleChangeableBy } from "@/lib/scheduleRules";

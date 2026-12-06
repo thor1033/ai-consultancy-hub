@@ -54,7 +54,7 @@
 // AUTH is the same app-only client-credentials grant as microsoft365 (M365_*),
 // so one app registration serves both. Like the other bundled servers this runs
 // as a bare `node server.mjs` child process: native fetch, and nothing from
-// @ai-hub/*, whose TypeScript sources only a bundler resolves. See docs/teams.md.
+// @teqneo-hub/*, whose TypeScript sources only a bundler resolves. See docs/teams.md.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { READABLE, canRead, extOf, fileText, tidy, turnsToText, vttToTurns } from "../fileText.mjs";
@@ -930,7 +930,7 @@ function renderNote({ subject, date, meta, meetingId, transcriptId, summary, att
     `transcribed: ${JSON.stringify(`${localTime(meta.createdDateTime)}${meta.endDateTime ? ` to ${localTime(meta.endDateTime)}` : ""} (${TIMEZONE})`)}`,
     `meetingId: ${JSON.stringify(meetingId)}`,
     `transcriptId: ${JSON.stringify(transcriptId)}`,
-    `written_by: "AI Hub agent, from the Teams transcript"`,
+    `written_by: "Teqneo Hub agent, from the Teams transcript"`,
     "---",
     "",
     `# ${oneLine(subject)} — ${heading}`,

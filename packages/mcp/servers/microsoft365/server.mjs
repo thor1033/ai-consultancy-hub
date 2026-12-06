@@ -22,7 +22,7 @@
 // organisation's mail. See docs/secretary-agent.md.
 //
 // Like servers/memory/server.mjs this runs as a bare `node server.mjs` child
-// process, so it uses native fetch and imports nothing from @ai-hub/*, whose
+// process, so it uses native fetch and imports nothing from @teqneo-hub/*, whose
 // TypeScript sources only a bundler resolves.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

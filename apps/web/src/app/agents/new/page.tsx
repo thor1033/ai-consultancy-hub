@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DEFAULT_MAX_ITERATIONS, MAX_ITERATIONS_CEILING } from "@ai-hub/agent";
-import { agentOrgLabels, listAgents } from "@ai-hub/db";
-import { listCollections } from "@ai-hub/rag";
+import { DEFAULT_MAX_ITERATIONS, MAX_ITERATIONS_CEILING } from "@teqneo-hub/agent";
+import { agentOrgLabels, listAgents } from "@teqneo-hub/db";
+import { listCollections } from "@teqneo-hub/rag";
 import { sessionCan, sessionKnowledgeAccess } from "@/lib/sessionPrincipal";
 import { viewContext } from "@/lib/viewServer";
 import { peopleToSendTo } from "@/lib/approvals";

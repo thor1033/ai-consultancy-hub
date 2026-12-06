@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { authorize, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
+import { authorize, knowledgeAccessFor, type Principal } from "@teqneo-hub/authz";
 import {
   createDeck as storeCreate,
   deleteDeck as storeDelete,
@@ -9,8 +9,8 @@ import {
   saveDeck,
   type Deck,
   type StoredSlide,
-} from "@ai-hub/db";
-import { collectionReadable } from "@ai-hub/rag";
+} from "@teqneo-hub/db";
+import { collectionReadable } from "@teqneo-hub/rag";
 import { validateSlide, type SlideContent } from "./schema";
 
 /*

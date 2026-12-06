@@ -4,7 +4,7 @@
 //   node --env-file=apps/web/.env.local packages/mcp/verify-memory.mjs
 //
 // Needs DATABASE_URL and the agents/agent_memories tables (npm run migrate -w
-// @ai-hub/db). No API key: this drives the server through the hub's own client
+// @teqneo-hub/db). No API key: this drives the server through the hub's own client
 // path (memoryServerConfig -> connectMcpServers), never a hand-rolled call, so
 // a pass here means an agent run works and not merely that the SQL is right.
 //

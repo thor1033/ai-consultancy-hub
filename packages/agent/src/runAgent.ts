@@ -45,7 +45,7 @@ export function clockLine(now: Date, timeZone = process.env.HUB_TIMEZONE): strin
 }
 
 const DEFAULT_SYSTEM =
-  "You are the AI Hub agent. You run an organization's workflows and Skills " +
+  "You are the Teqneo Hub agent. You run an organization's workflows and Skills " +
   "accurately and concisely, using the tools available to you. Prefer verified " +
   "facts from tools and provided context over guessing.";
 

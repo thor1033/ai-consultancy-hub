@@ -1,12 +1,12 @@
-import { ASK_SERVER, listHubConnections } from "@ai-hub/db";
-import { BUILTIN_SERVER_NAMES, isEnvRemoteServer, setHubRemoteServers, type HubRemoteServer } from "@ai-hub/mcp";
+import { ASK_SERVER, listHubConnections } from "@teqneo-hub/db";
+import { BUILTIN_SERVER_NAMES, isEnvRemoteServer, setHubRemoteServers, type HubRemoteServer } from "@teqneo-hub/mcp";
 import { openSecret } from "@/lib/secretBox";
 
 /*
  * Connections added on the Connections page (docs/connections.md): remote MCP
  * servers declared in the database, their address and token sealed
  * (lib/secretBox.ts). This module opens them and hands them to the registry in
- * @ai-hub/mcp, which every reader — a run, the hub's MCP server, the pages —
+ * @teqneo-hub/mcp, which every reader — a run, the hub's MCP server, the pages —
  * already consults.
  *
  * The registry is read synchronously, so this is loaded ahead of the readers,
@@ -23,7 +23,7 @@ import { openSecret } from "@/lib/secretBox";
 
 const MAX_AGE_MS = 5_000;
 
-const STATE_KEY = Symbol.for("ai-hub.web.hubConnections");
+const STATE_KEY = Symbol.for("teqneo-hub.web.hubConnections");
 type State = { at: number; inflight: Promise<void> | null };
 const state = (): State => {
   const g = globalThis as unknown as Record<symbol, State | undefined>;

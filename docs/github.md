@@ -147,8 +147,8 @@ currently sees.
 ## Verify
 
 ```bash
-npm run verify:github -w @ai-hub/rag      # the docs source, against a throwaway GitHub
-npm run verify:remote -w @ai-hub/mcp      # a remote entry's headers and readOnly reach the dial
+npm run verify:github -w @teqneo-hub/rag      # the docs source, against a throwaway GitHub
+npm run verify:remote -w @teqneo-hub/mcp      # a remote entry's headers and readOnly reach the dial
 ```
 
 `verify:github` needs no token and no network: a throwaway HTTP server stands

@@ -1,7 +1,7 @@
-import type { RunTimeline, TurnTiming } from "@ai-hub/agent";
+import type { RunTimeline, TurnTiming } from "@teqneo-hub/agent";
 
 /*
- * Reading a run's timeline (@ai-hub/agent RunTimeline) as a person would ask
+ * Reading a run's timeline (@teqneo-hub/agent RunTimeline) as a person would ask
  * about it: where did the time go, and what would make it faster. Pure, so
  * verify-run-timing.mjs checks the reading without a page or a database.
  *

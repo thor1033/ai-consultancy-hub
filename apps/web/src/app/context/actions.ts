@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getMemory, setMemoryActiveById, setMemoryRegionById, MEMORY_REGIONS, type MemoryRegion } from "@ai-hub/db";
+import { getMemory, setMemoryActiveById, setMemoryRegionById, MEMORY_REGIONS, type MemoryRegion } from "@teqneo-hub/db";
 import { sessionCan, sessionPrincipal } from "@/lib/sessionPrincipal";
 
 const NOT_ALLOWED = "You do not have permission to change an agent's memory.";

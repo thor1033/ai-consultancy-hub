@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { Proposal } from "@ai-hub/db";
-import { waitingOnCount } from "@ai-hub/db";
+import type { Proposal } from "@teqneo-hub/db";
+import { waitingOnCount } from "@teqneo-hub/db";
 import { approve, reject, sendOn } from "@/lib/approvals";
 import { sessionPrincipal } from "@/lib/sessionPrincipal";
 

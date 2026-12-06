@@ -1,9 +1,9 @@
 {
-  "name": "ai-hub",
+  "name": "teqneo-hub",
   "version": "0.1.0",
   "private": true,
   "packageManager": "npm@11.11.0",
-  "description": "Tailored AI hub — run an organization's Skills, Agents, and MCPs on their existing AI licenses.",
+  "description": "Teqneo Hub — run an organization's Skills, Agents, and MCPs on their existing AI licenses.",
   "workspaces": [
     "apps/*",
     "packages/*"

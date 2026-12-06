@@ -191,7 +191,7 @@ try {
   console.log("\n— a meeting skill on the clock, handed to the steward —");
   const steward = await getAgent(STEWARD_SLUG);
   if (!steward || !steward.enabled) {
-    console.log(`skip  the Context Steward is ${steward ? "switched off" : "not seeded"} here — npm run seed:context-steward -w @ai-hub/db`);
+    console.log(`skip  the Context Steward is ${steward ? "switched off" : "not seeded"} here — npm run seed:context-steward -w @teqneo-hub/db`);
   } else {
     const meetingSkill = `verify-tick-meeting-${stamp}`;
     const skill = await createSkill({ agentId: agent.id, slug: meetingSkill, name: "Verify meeting follow-up", promptTemplate: "Follow up the meetings that finished in the last {{lookbackHours}} hours." , parameters: [{ name: "lookbackHours", description: "hours", required: false }] });

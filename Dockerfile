@@ -31,7 +31,7 @@ COPY packages/authz/package.json ./packages/authz/package.json
 # (and fflate + unpdf, for the teams server reading Office files and PDFs), not
 # next and react. Still resolved from the root lockfile, so the versions match
 # the ones the app was built against. ~70MB instead of ~530MB.
-RUN npm ci --omit=dev --workspace=@ai-hub/mcp --include-workspace-root=false
+RUN npm ci --omit=dev --workspace=@teqneo-hub/mcp --include-workspace-root=false
 
 # --- builder: build the Next.js standalone output ---
 FROM node:22-alpine AS builder
@@ -42,7 +42,7 @@ COPY . .
 # skill template with a placeholder no argument fills, a Secretary given a
 # server that switches the approval gate off. A failing check fails the build,
 # so a broken definition never reaches the release that would apply it.
-RUN npm run seeds:check --workspace=@ai-hub/db
+RUN npm run seeds:check --workspace=@teqneo-hub/db
 RUN npm run build --workspace=web
 
 # --- runner: minimal image running the standalone server ---

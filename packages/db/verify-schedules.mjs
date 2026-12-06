@@ -4,7 +4,7 @@
 //   node --env-file=apps/web/.env.local packages/db/verify-schedules.mjs
 //
 // No API key. Needs DATABASE_URL and the agent_schedules table (npm run migrate
-// -w @ai-hub/db). Everything happens under a throwaway agent, principal and
+// -w @teqneo-hub/db). Everything happens under a throwaway agent, principal and
 // schedules that this script creates and deletes.
 //
 // Two halves. `isDue` is pure, so the whole truth table is checked against a

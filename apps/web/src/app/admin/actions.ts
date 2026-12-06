@@ -1,6 +1,6 @@
 "use server";
 
-import { setMcpServerEnabled, deleteMcpServer } from "@ai-hub/db";
+import { setMcpServerEnabled, deleteMcpServer } from "@teqneo-hub/db";
 import { authorizeToken } from "@/lib/authz";
 import { listRegisteredServers, declaredRemoteNames } from "@/lib/mcpCatalog";
 import type { AdminMcp, Registry } from "./types";

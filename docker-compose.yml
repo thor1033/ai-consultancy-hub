@@ -32,4 +32,4 @@ services:
 volumes:
   pgdata:
 # Run migrations once after `docker compose up`:
-#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/aihub npm run migrate -w @ai-hub/db
+#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/aihub npm run migrate -w @teqneo-hub/db

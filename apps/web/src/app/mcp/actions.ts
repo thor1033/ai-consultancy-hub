@@ -12,7 +12,7 @@ import {
   isSensitivity,
   recordAuthEvent,
   type Sensitivity,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { sessionCan, standingAdmin } from "@/lib/sessionPrincipal";
 import { CONNECTION_NAME, checkConnectionUrl, connectionName, loadHubConnections, reservedConnectionName, tokenPurpose, urlPurpose } from "@/lib/connections";
 import { openSecret, sealSecret } from "@/lib/secretBox";

@@ -1,4 +1,4 @@
-# AI Hub
+# Teqneo Hub
 
 A private hub for the agents we actually run: standing **Agents** with durable memory, a
 **knowledge base** they retrieve from, and the **MCP servers** they reach live systems
@@ -83,7 +83,7 @@ hub/
 ```bash
 docker compose up -d db                      # local Postgres (pgvector)
 npm install
-npm run migrate -w @ai-hub/db                # idempotent
+npm run migrate -w @teqneo-hub/db                # idempotent
 npm run dev                                  # http://localhost:3000
 curl localhost:3000/api/health
 ```

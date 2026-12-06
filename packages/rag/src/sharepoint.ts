@@ -1,4 +1,4 @@
-import { builtinServerConfig, connectMcpServers, type ConnectedMcp } from "@ai-hub/mcp";
+import { builtinServerConfig, connectMcpServers, type ConnectedMcp } from "@teqneo-hub/mcp";
 import { registerSourceFamily, type KnowledgeSource, type SourceItem, type SourceListing } from "./sources";
 
 // ── The shared folders ──────────────────────────────────────────────────────

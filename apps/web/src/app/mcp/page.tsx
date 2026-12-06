@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import { toolCallCounts, type ToolCallCount } from "@ai-hub/db";
+import { toolCallCounts, type ToolCallCount } from "@teqneo-hub/db";
 import { countMcpTools } from "@/lib/mcpCatalog";
 import { appBaseUrl } from "@/lib/baseUrl";
 import { rel } from "@/lib/format";

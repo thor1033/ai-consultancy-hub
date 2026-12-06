@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { SkillParameter } from "@ai-hub/db";
+import type { SkillParameter } from "@teqneo-hub/db";
 import { runSkillAction, runStatusAction, type SkillRunResult } from "@/app/agents/actions";
 import { Markdown } from "./Markdown";
 

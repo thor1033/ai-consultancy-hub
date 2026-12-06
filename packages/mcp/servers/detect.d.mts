@@ -1,4 +1,4 @@
-// Types for detect.mjs, for the web app and @ai-hub/db (the stdio servers need none).
+// Types for detect.mjs, for the web app and @teqneo-hub/db (the stdio servers need none).
 
 export type IdentifierKind = "cpr" | "card" | "iban";
 export interface IdentifierSpan {

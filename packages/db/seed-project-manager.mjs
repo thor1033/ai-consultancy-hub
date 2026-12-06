@@ -127,7 +127,7 @@ if (!process.env.DATABASE_URL) {
   process.exit(1);
 }
 
-const { remoteServerNames, BUILTIN_SERVER_NAMES } = await import("@ai-hub/mcp");
+const { remoteServerNames, BUILTIN_SERVER_NAMES } = await import("@teqneo-hub/mcp");
 const declared = new Set([...BUILTIN_SERVER_NAMES, ...remoteServerNames(), "memory"]);
 const missingServers = servers.filter((n) => !declared.has(n));
 if (missingServers.length) {

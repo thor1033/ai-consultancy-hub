@@ -22,9 +22,9 @@ import {
   askedAgents,
   listMyRuns,
   type MyRun,
-} from "@ai-hub/db";
-import { DEFAULT_MAX_ITERATIONS, MAX_ITERATIONS_CEILING } from "@ai-hub/agent";
-import { listCollections } from "@ai-hub/rag";
+} from "@teqneo-hub/db";
+import { DEFAULT_MAX_ITERATIONS, MAX_ITERATIONS_CEILING } from "@teqneo-hub/agent";
+import { listCollections } from "@teqneo-hub/rag";
 import { sessionCan, sessionKnowledgeAccess, sessionPrincipal } from "@/lib/sessionPrincipal";
 import { DAYS, money, rel } from "@/lib/format";
 import { AgentForm } from "../AgentForm";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { listRunnableSkills, runsOnHub, type AgentRosterRow, type SkillWithAgent } from "@ai-hub/db";
+import { listRunnableSkills, runsOnHub, type AgentRosterRow, type SkillWithAgent } from "@teqneo-hub/db";
 
 // The agents as a person who uses them sees them (docs/views.md): who can
 // help, with what, and one click to talk or to run a task. No owners,
@@ -43,7 +43,7 @@ export async function AgentDirectory({ roster, canRun, limit }: { roster: AgentR
             {canRun && (
               <div className="mt-auto flex flex-wrap gap-2 pt-4">
                 <Link href={`/agents/${a.slug}#conversation`} className="btn-brand min-h-10">
-                  {/* Not "Talk to <first word>": names like "Product Owner — AI Hub" cut to nonsense, and the name is right above. */}
+                  {/* Not "Talk to <first word>": names like "Product Owner — Teqneo Hub" cut to nonsense, and the name is right above. */}
                   Ask a question
                 </Link>
                 {own.length > 0 && (

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import type { Deck } from "@ai-hub/db";
+import type { Deck } from "@teqneo-hub/db";
 import { SlideFrame } from "@/components/slides/SlideFrame";
 import { setPositionAction, setPresentingAction } from "../../actions";
 import { liveSlides, navKey, useLiveDeck, usePositionChannel } from "../../live";

@@ -1,4 +1,4 @@
-import type { Schedule } from "@ai-hub/db";
+import type { Schedule } from "@teqneo-hub/db";
 
 // Wording shared by the Overview and the agents pages, so a sum of money or a
 // "3h ago" reads the same everywhere it appears.

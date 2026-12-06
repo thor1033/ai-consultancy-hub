@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { githubTarget, licenseFromText, parseAgentFile, rawUrl, type GithubTarget, type ImportSource, type ParsedAgentFile } from "@ai-hub/db";
+import { githubTarget, licenseFromText, parseAgentFile, rawUrl, type GithubTarget, type ImportSource, type ParsedAgentFile } from "@teqneo-hub/db";
 
 /*
  * Fetching an agent file from GitHub for the importer (docs/skill-import.md).

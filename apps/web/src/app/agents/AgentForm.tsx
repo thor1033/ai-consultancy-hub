@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { Placement } from "@ai-hub/db";
+import type { Placement } from "@teqneo-hub/db";
 import { saveAgentAction, deleteAgentAction } from "./actions";
 import { MAILBOX_SERVERS, MODELS, agentToolName } from "./models";
 import type { ToolOption } from "./catalog";

@@ -24,7 +24,7 @@
 // not propose what the check will refuse, but the check is what holds.
 //
 // Like servers/memory this talks to Postgres directly, because it runs as a
-// bare `node server.mjs` child and @ai-hub/* is TypeScript only a bundler
+// bare `node server.mjs` child and @teqneo-hub/* is TypeScript only a bundler
 // resolves. Filing and searching go through the hub's own HTTP API instead
 // (HUB_BASE_URL + HUB_STEWARD_TOKEN): there is one chunking-and-embedding path
 // in the hub, and a second one here would drift from it.

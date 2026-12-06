@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { RemoteServerInfo } from "@ai-hub/mcp";
+import type { RemoteServerInfo } from "@teqneo-hub/mcp";
 
 /*
  * A merged pull request, turned into proposed writes on the PM board

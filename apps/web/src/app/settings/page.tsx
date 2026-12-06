@@ -2,7 +2,7 @@ import { VIEWS, VIEW_INFO } from "@/lib/views";
 import { viewContext } from "@/lib/viewServer";
 import { ViewChooser } from "./ViewChooser";
 import { StewardConsent } from "./StewardConsent";
-import { getPrincipal, retentionPolicy } from "@ai-hub/db";
+import { getPrincipal, retentionPolicy } from "@teqneo-hub/db";
 
 export const dynamic = "force-dynamic";
 

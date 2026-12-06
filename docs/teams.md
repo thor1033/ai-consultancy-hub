@@ -251,7 +251,7 @@ date: 2026-10-21
 transcribed: "Tue, 21 Oct 2026, 20:00 to …"
 meetingId: "…"
 transcriptId: "…"
-written_by: "AI Hub agent, from the Teams transcript"
+written_by: "Teqneo Hub agent, from the Teams transcript"
 ---
 
 # Teqneo Check-In — 21 Oct 2026
@@ -357,7 +357,7 @@ verifier:
 ## Verify
 
 ```bash
-npm run verify:teams -w @ai-hub/mcp
+npm run verify:teams -w @teqneo-hub/mcp
 # or: node --experimental-transform-types packages/mcp/verify-teams.mjs
 ```
 

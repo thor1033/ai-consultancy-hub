@@ -3,8 +3,8 @@ import { getSql } from "./client";
 // Collections and who may read them (see schema.sql).
 //
 // Pure storage. The rule that turns a principal into a set of readable
-// collections lives in @ai-hub/authz; the filter that applies it to a query
-// lives in @ai-hub/rag. This module only knows rows.
+// collections lives in @teqneo-hub/authz; the filter that applies it to a query
+// lives in @teqneo-hub/rag. This module only knows rows.
 
 export type Visibility = "open" | "restricted";
 

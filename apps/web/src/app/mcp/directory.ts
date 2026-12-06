@@ -1,4 +1,4 @@
-import { agentRoster, serverUsage, type AgentRosterRow, type ServerUsage } from "@ai-hub/db";
+import { agentRoster, serverUsage, type AgentRosterRow, type ServerUsage } from "@teqneo-hub/db";
 import { listRegisteredServers, serverConnection, type ServerConnection } from "@/lib/mcpCatalog";
 import { knownServers } from "@/lib/runSession";
 import { loadHubConnections } from "@/lib/connections";

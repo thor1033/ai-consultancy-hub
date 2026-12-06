@@ -11,7 +11,7 @@ import { viewContext } from "@/lib/viewServer";
 // install (Helvetica → Arial as fallbacks), declared once in globals.css.
 
 export const metadata: Metadata = {
-  title: "Teqneo — AI hub",
+  title: "Teqneo Hub",
   description:
     "Ask anything your organisation has written down. Every answer shows where it came from.",
 };

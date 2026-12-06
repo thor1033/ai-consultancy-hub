@@ -1,5 +1,5 @@
-import { authorize } from "@ai-hub/authz";
-import { contextSnapshot, type ContextSnapshot } from "@ai-hub/db";
+import { authorize } from "@teqneo-hub/authz";
+import { contextSnapshot, type ContextSnapshot } from "@teqneo-hub/db";
 import { PageHeader } from "@/components/PageHeader";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { ContextView } from "./ContextView";

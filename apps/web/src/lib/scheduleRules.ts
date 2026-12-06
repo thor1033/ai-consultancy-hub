@@ -16,7 +16,7 @@ import {
   setScheduleEnabled,
   type Schedule,
   type ScheduleKind,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { fillTemplate } from "@/lib/skillPrompt";
 
 export interface ScheduleDraft {

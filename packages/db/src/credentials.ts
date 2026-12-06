@@ -3,7 +3,7 @@ import { getSql } from "./client";
 // Identity, credentials and the audit trail (see schema.sql).
 //
 // Pure storage. The token format, the minting and the hashing live one layer up
-// in @ai-hub/authz, which is the only thing that should know what a hub token
+// in @teqneo-hub/authz, which is the only thing that should know what a hub token
 // looks like; this module never sees a plaintext secret — callers hand it a
 // prefix and a hash.
 

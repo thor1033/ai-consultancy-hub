@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getPattern, instantiatePattern, previewPattern, type PatternValues } from "@ai-hub/db";
+import { getPattern, instantiatePattern, previewPattern, type PatternValues } from "@teqneo-hub/db";
 import { knownServers } from "@/lib/runSession";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { loadHubConnections } from "@/lib/connections";

@@ -1,5 +1,5 @@
-import type { Principal } from "@ai-hub/authz";
-import { getAgent, handoffsFor, renderHandoffPrompt, type Handoff } from "@ai-hub/db";
+import type { Principal } from "@teqneo-hub/authz";
+import { getAgent, handoffsFor, renderHandoffPrompt, type Handoff } from "@teqneo-hub/db";
 
 /*
  * Hand-offs: when a run finishes, the hub starts the agents its hand-off rows

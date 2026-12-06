@@ -1,7 +1,7 @@
 // Verification of the `knowledge` MCP server — the Context Steward's reading
 // and its three held writes.
 //
-//   node packages/mcp/verify-knowledge.mjs        # or: npm run verify:knowledge -w @ai-hub/mcp
+//   node packages/mcp/verify-knowledge.mjs        # or: npm run verify:knowledge -w @teqneo-hub/mcp
 //
 // Needs DATABASE_URL and a migrated database; no API key and no spend. A
 // throwaway HTTP server stands in for the hub's own API (filing and search),

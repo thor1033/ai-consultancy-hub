@@ -1,5 +1,5 @@
-import { builtinServerConfig, connectMcpServers, remoteServerConfig, type ConnectedMcp } from "@ai-hub/mcp";
-import { ensureCollection, getSql } from "@ai-hub/db";
+import { builtinServerConfig, connectMcpServers, remoteServerConfig, type ConnectedMcp } from "@teqneo-hub/mcp";
+import { ensureCollection, getSql } from "@teqneo-hub/db";
 import { ingestDocument, deleteDocumentsBySource } from "./ingest";
 
 // Pluggable knowledge sources (docs/knowledge-rag.md, Phase 3). A source fetches

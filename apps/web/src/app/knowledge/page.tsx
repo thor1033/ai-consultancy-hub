@@ -1,6 +1,6 @@
-import { listDocuments, listCollections, embedderStatus, listSources } from "@ai-hub/rag";
-import { listAgentKnowledgeScopes, restrictedCollectionNames, listSourceSyncs } from "@ai-hub/db";
-import { defaultVisibility } from "@ai-hub/authz";
+import { listDocuments, listCollections, embedderStatus, listSources } from "@teqneo-hub/rag";
+import { listAgentKnowledgeScopes, restrictedCollectionNames, listSourceSyncs } from "@teqneo-hub/db";
+import { defaultVisibility } from "@teqneo-hub/authz";
 import { KnowledgeConsole } from "./KnowledgeConsole";
 import { PageHeader } from "@/components/PageHeader";
 import { sessionCan, sessionKnowledgeAccess } from "@/lib/sessionPrincipal";
@@ -67,7 +67,7 @@ export default async function KnowledgePage() {
           <div className="panel notice-warning p-4 text-sm text-[var(--warning)]">
             Couldn&apos;t load knowledge: {error}
             <div className="mt-2 text-[var(--muted)]">
-              Set <code>DATABASE_URL</code> and run <code>npm run migrate -w @ai-hub/db</code>.
+              Set <code>DATABASE_URL</code> and run <code>npm run migrate -w @teqneo-hub/db</code>.
             </div>
           </div>
         </>

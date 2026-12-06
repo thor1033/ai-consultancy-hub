@@ -1,7 +1,7 @@
 import { getSql } from "./client";
 
 // The MCP server control plane (see schema.sql). Runnable config lives in code
-// (@ai-hub/mcp); this is the admin-owned overlay of which servers are exposed and
+// (@teqneo-hub/mcp); this is the admin-owned overlay of which servers are exposed and
 // whether each is enabled. Disabled servers are dropped from every run.
 
 export interface McpServerRow {

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { retrieveChunks } from "@ai-hub/rag";
-import { knowledgeAccessFor } from "@ai-hub/authz";
+import { retrieveChunks } from "@teqneo-hub/rag";
+import { knowledgeAccessFor } from "@teqneo-hub/authz";
 import { errorResponse } from "@/lib/apiError";
 import { guard } from "@/lib/authz";
 import { outsideAccess } from "@/lib/sensitivity";

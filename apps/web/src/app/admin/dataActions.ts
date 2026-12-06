@@ -10,7 +10,7 @@ import {
   type Erasure,
   type RetentionSweep,
   type SubjectHits,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { standingAdmin } from "@/lib/sessionPrincipal";
 
 // People's data, from the Admin page (docs/retention.md). Every action is an

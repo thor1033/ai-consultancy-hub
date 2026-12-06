@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PATTERNS, COMMON_PARAMS } from "@ai-hub/db";
+import { PATTERNS, COMMON_PARAMS } from "@teqneo-hub/db";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { viewContext } from "@/lib/viewServer";
 import { PatternPicker, type PatternView } from "./PatternPicker";

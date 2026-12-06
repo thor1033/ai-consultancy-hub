@@ -1,5 +1,5 @@
-import { listSources, syncSource, describeSync } from "@ai-hub/rag";
-import { claimSourceSync, finishSourceSync } from "@ai-hub/db";
+import { listSources, syncSource, describeSync } from "@teqneo-hub/rag";
+import { claimSourceSync, finishSourceSync } from "@teqneo-hub/db";
 
 /*
  * Knowledge sources that sync on the clock (the shared SharePoint folders,

@@ -3,7 +3,7 @@
 ## What this is
 
 The PM-tool (Atlas) is the consultancy's own project delivery hub. It is also
-**client #1 of the AI hub**: it exposes its project data to the hub as an MCP
+**client #1 of the Teqneo Hub**: it exposes its project data to the hub as an MCP
 server, so an agent can read real delivery data and write back to it.
 
 It is the first instance of the general pattern — *a client system exposes an
@@ -88,7 +88,7 @@ points at disable instead.
    On the PM-tool (Vercel → Settings → Environment Variables):
 
    ```
-   PM_TOOL_MCP_TOKENS={"<secret>":{"org":"org_...","label":"AI Hub","scopes":["read"]}}
+   PM_TOOL_MCP_TOKENS={"<secret>":{"org":"org_...","label":"Teqneo Hub","scopes":["read"]}}
    ```
 
    `org` accepts the WorkOS org id (what you can read off a dashboard) or the
@@ -118,7 +118,7 @@ cd hub && npm run dev              # :3001, with the env above pointing at :3000
 ```
 
 Or exercise the hub's remote path with no PM-tool at all:
-`npm run mcp:remote-fixture -w @ai-hub/mcp`.
+`npm run mcp:remote-fixture -w @teqneo-hub/mcp`.
 
 ## The tools
 

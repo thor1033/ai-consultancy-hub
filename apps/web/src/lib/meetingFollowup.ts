@@ -1,4 +1,4 @@
-import { proposedTranscripts, type ProposedTranscript, type SkillWithAgent } from "@ai-hub/db";
+import { proposedTranscripts, type ProposedTranscript, type SkillWithAgent } from "@teqneo-hub/db";
 import { fillTemplate, type FillResult } from "./skillPrompt";
 
 /*

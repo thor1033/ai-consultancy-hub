@@ -3,7 +3,7 @@ import type { PrincipalRow } from "./credentials";
 
 // Temporary access — the break-glass procedure (docs/client-deployment.md).
 // Storage only: who may grant it, and the vendor rule, are in apps/web and
-// @ai-hub/authz.
+// @teqneo-hub/authz.
 
 const COLS = `
   id, email, workos_user_id as "workosUserId", display_name as "displayName",

@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { Handoff, Skill } from "@ai-hub/db";
+import type { Handoff, Skill } from "@teqneo-hub/db";
 import { createHandoffAction, deleteHandoffAction, setHandoffEnabledAction } from "../actions";
 
 // What starts when this agent finishes, and what starts it. A hand-off is a

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { authorize } from "@ai-hub/authz";
+import { authorize } from "@teqneo-hub/authz";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { visibleDeck } from "@/lib/decks/ops";
 import { SLIDE_SPEC } from "@/lib/decks/schema";

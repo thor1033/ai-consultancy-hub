@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { saveSkillAction, setSkillEnabledAction, deleteSkillAction } from "../actions";
-import type { Skill, SkillParameter } from "@ai-hub/db";
+import type { Skill, SkillParameter } from "@teqneo-hub/db";
 import { agentToolName, skillToolName } from "../models";
 import { SkillRunner } from "@/components/SkillRunner";
 import { useView } from "@/components/ViewProvider";

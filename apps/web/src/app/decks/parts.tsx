@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { Deck, StoredSlide } from "@ai-hub/db";
+import type { Deck, StoredSlide } from "@teqneo-hub/db";
 import { SlideFrame } from "@/components/slides/SlideFrame";
 import { acceptSlideAction, askAction, discardSlideAction } from "./actions";
 

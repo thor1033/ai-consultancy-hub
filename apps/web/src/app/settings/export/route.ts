@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { exportPerson, recordAuthEvent } from "@ai-hub/db";
+import { exportPerson, recordAuthEvent } from "@teqneo-hub/db";
 import { sessionPrincipal, standingAdmin } from "@/lib/sessionPrincipal";
 
 export const dynamic = "force-dynamic";

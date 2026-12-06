@@ -5,7 +5,7 @@ Guidance for Claude Code in this repo. Product overview and env setup are in
 
 ## What this is
 
-AI Hub: standing **agents** (instructions + tools + durable memory), a pgvector
+Teqneo Hub: standing **agents** (instructions + tools + durable memory), a pgvector
 **knowledge base**, and the **MCP servers** agents reach live systems through. The
 hub is also an MCP server itself (`/api/mcp`, OAuth 2.1 via WorkOS AuthKit).
 
@@ -26,7 +26,7 @@ npm-workspaces + Turborepo monorepo, TypeScript throughout:
 - `packages/authz` — bearer principals, OAuth, credentials, policy engine.
 
 Packages export raw `./src/index.ts` (no build step); Next bundles them. Package
-names are `@ai-hub/<name>`.
+names are `@teqneo-hub/<name>`.
 
 ## Commands
 
@@ -36,8 +36,8 @@ Node **22** is required (`.nvmrc`). The verify scripts use `registerHooks` and
 ```bash
 docker compose up -d db              # local Postgres + pgvector
 npm install
-npm run migrate -w @ai-hub/db        # idempotent; re-run after editing schema.sql (production runs it on every release)
-npm run seeds:check -w @ai-hub/db    # every seeded agent's checks; the image build runs this too
+npm run migrate -w @teqneo-hub/db        # idempotent; re-run after editing schema.sql (production runs it on every release)
+npm run seeds:check -w @teqneo-hub/db    # every seeded agent's checks; the image build runs this too
 npm run dev                          # http://localhost:3000
 npm run build                        # turbo build — the only check that catches bundling errors
 npm run lint
@@ -54,7 +54,7 @@ bundle) only show up in `npm run build`. Run the build after touching imports in
 There is no test framework. Each package has `verify-*.mjs` scripts — real code
 paths against throwaway fixtures (fake Messages API / Graph / MCP servers), with no
 API spend. Each script's header comment says how to run it and what it needs.
-Run them with the package script, e.g. `npm run verify:loop -w @ai-hub/agent`.
+Run them with the package script, e.g. `npm run verify:loop -w @teqneo-hub/agent`.
 
 - No DB needed: `verify:loop`, `verify:tracing`, `verify:bench` (agent; the bench's skill half runs when `DATABASE_URL` is set), `verify:remote`, `verify:m365`, `verify:teams` (mcp),
   `verify:github` (rag; its sync half runs when `DATABASE_URL` is set), `verify:large-args`,
@@ -110,7 +110,7 @@ commit or print `.env*` files; `*.bak` is gitignored because backups held secret
 - Sensitivity (docs/sensitivity.md): collections and connections are labelled `internal`, `confidential` or `special`;
   a run carries the highest label it touched (`labelRun`, lib/sensitivity.ts). Anything that returns knowledge or an
   answer to a client outside the hub (MCP, local agents, REST) goes through `outsideAccess` / `mayLeave`. CPR, card and
-  IBAN numbers (`@ai-hub/mcp/detect`) are refused in memory and masked in what is stored about a run.
+  IBAN numbers (`@teqneo-hub/mcp/detect`) are refused in memory and masked in what is stored about a run.
 - A client's own hub (docs/client-deployment.md): the model provider is the deployment's (`HUB_MODEL_PROVIDER`,
   packages/agent/src/client.ts) and fails closed. Who is let in is one rule, `accessProblem` (packages/authz/src/access.ts),
   asked at every door — a new door must ask it too. Temporary access (`principal.temporaryUntil`) works in the hub but

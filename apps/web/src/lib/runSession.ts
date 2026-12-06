@@ -1,5 +1,5 @@
-import { runAgent, type ModelId, type RunAgentResult } from "@ai-hub/agent";
-import type { McpEntry } from "@ai-hub/db";
+import { runAgent, type ModelId, type RunAgentResult } from "@teqneo-hub/agent";
+import type { McpEntry } from "@teqneo-hub/db";
 import {
   connectMcpServers,
   builtinServerConfig,
@@ -13,9 +13,9 @@ import {
   type ConnectedMcp,
   type McpServerConfig,
   type MemoryServerReach,
-} from "@ai-hub/mcp";
-import { recordSession, finishRun, appendRunOutput, disabledMcpServerNames, ASK_SERVER, setRunSensitivity, runSensitivity, highestSensitivity, type Sensitivity } from "@ai-hub/db";
-import { syncSource, TEAMS_NOTES_COLLECTION } from "@ai-hub/rag";
+} from "@teqneo-hub/mcp";
+import { recordSession, finishRun, appendRunOutput, disabledMcpServerNames, ASK_SERVER, setRunSensitivity, runSensitivity, highestSensitivity, type Sensitivity } from "@teqneo-hub/db";
+import { syncSource, TEAMS_NOTES_COLLECTION } from "@teqneo-hub/rag";
 import { gate } from "@/lib/approvals";
 import { askExecutor, askTool, ASK_TOOL, type Asks } from "@/lib/askAgents";
 import { loadHubConnections } from "@/lib/connections";

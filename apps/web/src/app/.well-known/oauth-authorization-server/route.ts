@@ -1,4 +1,4 @@
-import { oauthConfig } from "@ai-hub/authz";
+import { oauthConfig } from "@teqneo-hub/authz";
 
 /**
  * Authorization Server Metadata, proxied from AuthKit.

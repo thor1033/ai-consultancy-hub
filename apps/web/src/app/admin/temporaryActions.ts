@@ -1,15 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { endTemporaryAccess, grantTemporaryAccess, listTemporaryAccess, recordAuthEvent, type TemporaryAccessRow } from "@ai-hub/db";
-import { isVendorEmail } from "@ai-hub/authz";
+import { endTemporaryAccess, grantTemporaryAccess, listTemporaryAccess, recordAuthEvent, type TemporaryAccessRow } from "@teqneo-hub/db";
+import { isVendorEmail } from "@teqneo-hub/authz";
 import { isAllowedEmail } from "@/lib/allowlist";
 import { sessionCan, standingAdmin } from "@/lib/sessionPrincipal";
 
 /*
  * Break-glass access (docs/client-deployment.md): an admin of this hub gives
  * someone — the vendor, usually — access for a number of hours, with a
- * reason. It ends by itself; every door checks the end (@ai-hub/authz,
+ * reason. It ends by itself; every door checks the end (@teqneo-hub/authz,
  * access.ts). The grant, its end and what was done with it are on the audit
  * trail and on the Admin page, where the client's admins read them.
  */

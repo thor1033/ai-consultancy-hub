@@ -160,7 +160,7 @@ export const SHARED_MEMORY: MemoryPlace = { scope: "agent", ref: "" };
 /**
  * Who is looking, for reads: their principal id (null for nobody — a
  * workbench run), and which collections they may read, in the shape of
- * @ai-hub/authz's KnowledgeAccess (structural, so this package need not import
+ * @teqneo-hub/authz's KnowledgeAccess (structural, so this package need not import
  * that one). Omitted on a read means "everything", for admins' review pages,
  * seeds and harnesses — never for a run.
  */

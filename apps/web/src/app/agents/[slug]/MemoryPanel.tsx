@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { AgentMemory } from "@ai-hub/db";
+import type { AgentMemory } from "@teqneo-hub/db";
 import { forgetMemoryAction, setMemoryActiveAction, shareMemoryAction } from "../actions";
 
 /** A memory as the page shows it: with who it is kept for, in words (docs/memory-scopes.md). */

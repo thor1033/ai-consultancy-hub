@@ -50,7 +50,7 @@ const HUB_SHA = "0123456789abcdef0123456789abcdef01234567";
 // that must NOT be indexed: a .ts file under docs/, a .md outside the paths, a
 // huge .md and an empty one.
 const FILES = {
-  "README.md": "# AI Hub\n\nA private hub for the agents we actually run.",
+  "README.md": "# Teqneo Hub\n\nA private hub for the agents we actually run.",
   "CLAUDE.md": "# CLAUDE.md\n\nGuidance for Claude Code in this repo.",
   "docs/agents.md": "# Standing agents\n\nAn **agent** is someone you keep.",
   "docs/deep/approvals.md": "Writes wait for a person.\n\nA tool call that would write is held.",

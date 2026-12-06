@@ -35,7 +35,7 @@ psql_admin() { su postgres -c "psql -tAq -c \"$1\""; }
 
 DB_URL="postgresql://hubtest:hubtest@127.0.0.1:5432/aihub"
 psql "$DB_URL" -q -c "create extension if not exists vector"
-DATABASE_URL="$DB_URL" npm run migrate -w @ai-hub/db
+DATABASE_URL="$DB_URL" npm run migrate -w @teqneo-hub/db
 
 # The verify scripts load this file. The dummy legacy token keeps the check
 # that the deprecated HUB_API_TOKENS map still resolves meaningful.

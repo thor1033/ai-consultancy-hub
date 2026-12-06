@@ -1,5 +1,5 @@
-import { authorize } from "@ai-hub/authz";
-import { listProposals, type Proposal } from "@ai-hub/db";
+import { authorize } from "@teqneo-hub/authz";
+import { listProposals, type Proposal } from "@teqneo-hub/db";
 import { PageHeader } from "@/components/PageHeader";
 import { peopleToSendTo } from "@/lib/approvals";
 import { sessionCan } from "@/lib/sessionPrincipal";

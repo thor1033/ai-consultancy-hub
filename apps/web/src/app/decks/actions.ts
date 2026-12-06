@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import type { Deck } from "@ai-hub/db";
+import type { Deck } from "@teqneo-hub/db";
 import {
   acceptSlide,
   addSlide,

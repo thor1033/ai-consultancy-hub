@@ -98,7 +98,7 @@ export interface HubRemoteServer {
  * would otherwise keep its own copy, so a connection loaded by a page would be
  * missing from a scheduled run.
  */
-const HUB_KEY = Symbol.for("ai-hub.mcp.hubRemoteServers");
+const HUB_KEY = Symbol.for("teqneo-hub.mcp.hubRemoteServers");
 type HubState = { servers: Record<string, HubRemoteServer>; problems: Record<string, string> };
 const hubState = (): HubState => {
   const g = globalThis as unknown as Record<symbol, HubState | undefined>;

@@ -7,7 +7,7 @@ export const MODELS = [
 ];
 
 // Bundled servers that take a per-agent mailbox. Mirrors MAILBOX_SERVER_NAMES
-// in @ai-hub/mcp, which this client-safe module cannot import.
+// in @teqneo-hub/mcp, which this client-safe module cannot import.
 export const MAILBOX_SERVERS = new Set(["microsoft365"]);
 
 /** `{ serverName: mailbox }` for every stored entry that names one. */

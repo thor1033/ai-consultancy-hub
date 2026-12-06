@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { recordAuthEvent, setPrincipalPreference } from "@ai-hub/db";
+import { recordAuthEvent, setPrincipalPreference } from "@teqneo-hub/db";
 import { sessionPrincipal } from "@/lib/sessionPrincipal";
 import { VIEW_COOKIE, isView, type View } from "@/lib/views";
 

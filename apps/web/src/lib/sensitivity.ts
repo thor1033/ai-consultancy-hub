@@ -1,10 +1,10 @@
-import type { KnowledgeAccess } from "@ai-hub/authz";
-import { collectionSensitivities, collectionsKeptInside, highestSensitivity, serverSensitivities, type Sensitivity } from "@ai-hub/db";
+import type { KnowledgeAccess } from "@teqneo-hub/authz";
+import { collectionSensitivities, collectionsKeptInside, highestSensitivity, serverSensitivities, type Sensitivity } from "@teqneo-hub/db";
 
 /*
  * What a sensitivity label does (docs/sensitivity.md). Labels are set once, on
  * a collection or a connection, by an admin; runs inherit the highest label
- * they touched. Storage is in @ai-hub/db (sensitivity.ts); the rules are here,
+ * they touched. Storage is in @teqneo-hub/db (sensitivity.ts); the rules are here,
  * beside the runs they govern.
  *
  *                       internal   confidential              special

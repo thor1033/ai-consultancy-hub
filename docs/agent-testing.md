@@ -63,10 +63,10 @@ one does), and creates and deletes its own fixtures. No API key, no spend.
 Run them all locally:
 
 ```bash
-docker compose up -d db && npm run migrate -w @ai-hub/db
-npm run seed:context-steward -w @ai-hub/db       # the chain sections need the steward seeded
+docker compose up -d db && npm run migrate -w @teqneo-hub/db
+npm run seed:context-steward -w @teqneo-hub/db       # the chain sections need the steward seeded
 for s in verify:scheduler verify:handoff verify:approvals verify:agent-tools verify:local-agents verify:hub-memory; do npm run $s -w web || break; done
-npm run verify:schedules -w @ai-hub/db && npm run verify:seeds -w @ai-hub/db && npm run verify:knowledge -w @ai-hub/mcp
+npm run verify:schedules -w @teqneo-hub/db && npm run verify:seeds -w @teqneo-hub/db && npm run verify:knowledge -w @teqneo-hub/mcp
 ```
 
 **What layer 1 cannot prove:** anything the model decides. The stand-in answers
@@ -120,7 +120,7 @@ proposed for the test hub and run by hand or nightly, not on every push.
 Two tools, for two questions.
 
 **"Why was that run slow?" — the run's page.** Every run now records where
-its time went, turn by turn (`@ai-hub/agent` `RunTimeline`, stored in
+its time went, turn by turn (`@teqneo-hub/agent` `RunTimeline`, stored in
 `agent_sessions.timeline`). Click a run in an agent's *Recent runs* to open
 `/agents/<slug>/runs/<id>`:
 
@@ -145,7 +145,7 @@ shows one run; the bench compares variants of a prompt, several times each,
 with the real model:
 
 ```bash
-npm run bench:prompt -w @ai-hub/agent -- bench/secretary-meeting.json --out /tmp/bench.json
+npm run bench:prompt -w @teqneo-hub/agent -- bench/secretary-meeting.json --out /tmp/bench.json
 ```
 
 The example spec runs the Secretary's *Meeting → PM-tool change set* skill on

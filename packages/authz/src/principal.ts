@@ -5,7 +5,7 @@ import {
   verifyCredential,
   touchCredential,
   recordAuthEvent,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { isHubToken, tokenPrefix, hashToken, hashesEqual } from "./token";
 import { userDirectory } from "./directory";
 import { narrowRoles } from "./policy";

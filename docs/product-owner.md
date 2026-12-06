@@ -1,6 +1,6 @@
 # The Product Owner
 
-One definition, one agent per product we build: **Product Owner — AI Hub**
+One definition, one agent per product we build: **Product Owner — Teqneo Hub**
 (`product-owner-hub`), **Product Owner — Atlas (PM-tool)**
 (`product-owner-atlas`) and **Product Owner — Teqneo Code**
 (`product-owner-code`). Each is a `ProductDefinition` in

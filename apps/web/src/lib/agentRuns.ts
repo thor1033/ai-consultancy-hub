@@ -13,13 +13,13 @@ import {
   runSensitivity,
   setRunSensitivity,
   type Sensitivity,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { runHandoffs } from "@/lib/handoffs";
 import { ASK_MAX_DEPTH, ASK_TIMEOUT_MS, type Asks } from "@/lib/askAgents";
-import { retrieveChunks, chunksToContext } from "@ai-hub/rag";
-import { authorize, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
+import { retrieveChunks, chunksToContext } from "@teqneo-hub/rag";
+import { authorize, knowledgeAccessFor, type Principal } from "@teqneo-hub/authz";
 import { runSession, isKnownServer } from "@/lib/runSession";
-import { type ModelId } from "@ai-hub/agent";
+import { type ModelId } from "@teqneo-hub/agent";
 import { skillRunPrompt } from "@/lib/meetingFollowup";
 import { loadHubConnections } from "@/lib/connections";
 

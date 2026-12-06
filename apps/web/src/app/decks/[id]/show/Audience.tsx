@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Deck } from "@ai-hub/db";
+import type { Deck } from "@teqneo-hub/db";
 import { SlideFrame } from "@/components/slides/SlideFrame";
 import { setPositionAction } from "../../actions";
 import { liveSlides, navKey, useLiveDeck, usePositionChannel } from "../../live";

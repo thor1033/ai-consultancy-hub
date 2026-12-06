@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { agentRoster, getPrincipal, waitingOnCount, type AgentRosterRow } from "@ai-hub/db";
-import { listDocuments, type DocumentSummary } from "@ai-hub/rag";
+import { agentRoster, getPrincipal, waitingOnCount, type AgentRosterRow } from "@teqneo-hub/db";
+import { listDocuments, type DocumentSummary } from "@teqneo-hub/rag";
 import { sessionKnowledgeAccess } from "@/lib/sessionPrincipal";
 import type { ViewContext } from "@/lib/viewServer";
 import { AgentDirectory } from "./AgentDirectory";

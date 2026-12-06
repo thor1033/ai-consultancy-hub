@@ -1,7 +1,7 @@
 import { getSql } from "./client";
 
 // The clock's record of knowledge-source syncs (schema.sql: source_syncs).
-// Pure storage, like collections.ts: what a sync does is @ai-hub/rag's, and
+// Pure storage, like collections.ts: what a sync does is @teqneo-hub/rag's, and
 // when it runs is the web app's scheduler.
 
 export interface SourceSyncRow {

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { KnowledgeReadRow, RetentionPolicy, RetentionSweep, SubjectHits } from "@ai-hub/db";
+import type { KnowledgeReadRow, RetentionPolicy, RetentionSweep, SubjectHits } from "@teqneo-hub/db";
 import { erasePersonAction, findSubjectAction, runRetentionNowAction } from "./dataActions";
 
 // People's data (docs/retention.md): how long the hub keeps things, a

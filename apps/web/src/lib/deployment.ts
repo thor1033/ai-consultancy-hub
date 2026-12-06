@@ -1,5 +1,5 @@
-import { modelIdMap, modelProvider, providerProblem, providerRegion } from "@ai-hub/agent";
-import { isVendorEmail, vendorConfigured } from "@ai-hub/authz";
+import { modelIdMap, modelProvider, providerProblem, providerRegion } from "@teqneo-hub/agent";
+import { isVendorEmail, vendorConfigured } from "@teqneo-hub/authz";
 
 /*
  * This deployment, read from its own settings (docs/client-deployment.md):

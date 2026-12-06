@@ -1,5 +1,5 @@
-import { BUILTIN_SERVER_INFO, connectMcpServers, remoteServerInfo, type McpServerConfig } from "@ai-hub/mcp";
-import { listMcpServers, upsertMcpServer } from "@ai-hub/db";
+import { BUILTIN_SERVER_INFO, connectMcpServers, remoteServerInfo, type McpServerConfig } from "@teqneo-hub/mcp";
+import { listMcpServers, upsertMcpServer } from "@teqneo-hub/db";
 import { resolveServer } from "@/lib/runSession";
 import { loadHubConnections } from "@/lib/connections";
 

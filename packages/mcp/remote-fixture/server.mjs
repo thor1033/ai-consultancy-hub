@@ -1,7 +1,7 @@
 // A remote (Streamable HTTP) MCP server for local testing. It stands in for the
 // PM-tool's future /api/mcp endpoint so the hub's remote path can be exercised without running PM-tool.
 //
-//   npm run mcp:remote-fixture -w @ai-hub/mcp     # listens on :8790
+//   npm run mcp:remote-fixture -w @teqneo-hub/mcp     # listens on :8790
 //
 // Then declare it in apps/web/.env.local:
 //   HUB_REMOTE_MCP_SERVERS={"pm-tool":{"url":"http://127.0.0.1:8790/mcp","label":"PM-tool","description":"Read-only project delivery data.","tokenEnv":"PM_TOOL_MCP_TOKEN"}}

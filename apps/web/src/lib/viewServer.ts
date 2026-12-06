@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { authorize, type Principal } from "@ai-hub/authz";
-import { getPrincipal } from "@ai-hub/db";
+import { authorize, type Principal } from "@teqneo-hub/authz";
+import { getPrincipal } from "@teqneo-hub/db";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { sessionPrincipal } from "@/lib/sessionPrincipal";
 import { isAllowedEmail } from "@/lib/allowlist";

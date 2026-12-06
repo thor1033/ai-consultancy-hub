@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { connectMcpServers, isHttpConfig, type McpServerConfig, type McpToolInfo } from "@ai-hub/mcp";
+import { connectMcpServers, isHttpConfig, type McpServerConfig, type McpToolInfo } from "@teqneo-hub/mcp";
 import { text } from "@/lib/mcp/memoryTools";
 
 /*

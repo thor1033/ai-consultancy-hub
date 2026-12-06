@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createProposal, findLiveProposal } from "@ai-hub/db";
-import { remoteServerInfo } from "@ai-hub/mcp";
+import { createProposal, findLiveProposal } from "@teqneo-hub/db";
+import { remoteServerInfo } from "@teqneo-hub/mcp";
 import { loadHubConnections } from "@/lib/connections";
 import { pickPmServer, readMergedPr, signatureValid, taskRefs, writesFor } from "@/lib/github/mergedPr";
 

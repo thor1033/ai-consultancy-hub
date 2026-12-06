@@ -147,11 +147,11 @@ from the row rather than from a counter in memory.
 ## Verify
 
 ```bash
-npm run verify:patterns -w @ai-hub/db       # 80 checks: every pattern previewed and created, hand-off rows, seeded hand-offs
+npm run verify:patterns -w @teqneo-hub/db       # 80 checks: every pattern previewed and created, hand-off rows, seeded hand-offs
 npm run verify:asks -w web                  # 21: a coordinator asks a worker through the real run path
 npm run verify:handoff -w web               # 32: hand-off rows, the steward's, a loop that stops
 npm run verify:scheduler -w web             # the clock → Secretary → Steward, as the owner
-npm run verify:seeds -w @ai-hub/db          # the release rules
+npm run verify:seeds -w @teqneo-hub/db          # the release rules
 ```
 
 `verify:asks` proves, with a stand-in model playing both agents: the tool

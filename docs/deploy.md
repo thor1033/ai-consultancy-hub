@@ -14,7 +14,7 @@ on a serverless host is a hard ceiling and here is not.
 
 Verified on 2026-08-29, before any host existed:
 
-- `docker build -t ai-hub .` succeeds — 317MB final image.
+- `docker build -t teqneo-hub .` succeeds — 317MB final image.
 - All six stdio servers, **including `servers/memory/server.mjs`**, are present at
   `/app/packages/mcp/servers/*/` in the image. This is the failure mode
   `next.config.ts` warns about: their paths are built at runtime, the tracer
@@ -58,7 +58,7 @@ aborts the deploy with the old version still up. It does two things, in order:
    gate's `"writes"`.
 
 The definitions themselves are checked while the image is built
-(`npm run seeds:check -w @ai-hub/db`, the same checks each `seed-*.mjs` runs
+(`npm run seeds:check -w @teqneo-hub/db`, the same checks each `seed-*.mjs` runs
 first), so a broken definition fails the build, not the release. The runner
 image carries `release.mjs`, `migrate.mjs`, `release-seeds.mjs`, `schema.sql`,
 `packages/db/src` and a link to the `postgres` package for exactly this. The
@@ -70,7 +70,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
 ```bash
-DATABASE_URL='<neon-pooled-url>' npm run migrate -w @ai-hub/db   # idempotent
+DATABASE_URL='<neon-pooled-url>' npm run migrate -w @teqneo-hub/db   # idempotent
 ```
 
 Use Neon's **pooled** connection string. The hub opens an ordinary TCP pool

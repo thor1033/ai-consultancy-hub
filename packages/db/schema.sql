@@ -1,4 +1,4 @@
--- AI Hub schema. Idempotent — safe to run repeatedly.
+-- Teqneo Hub schema. Idempotent — safe to run repeatedly.
 -- Postgres is the single source of truth (see docs/07-tech-stack).
 
 -- pgvector is used by RAG/Memory (Thing 5); enable it here so the DB is ready.
@@ -28,7 +28,7 @@ create index if not exists agent_sessions_created_idx on agent_sessions (created
 alter table agent_sessions drop column if exists skill_id;
 
 -- MCP server registry (control plane). The runnable stdio config lives in code
--- (@ai-hub/mcp), keyed by name; this table is the admin-owned overlay: which
+-- (@teqneo-hub/mcp), keyed by name; this table is the admin-owned overlay: which
 -- servers are exposed and whether each is currently enabled. A disabled server is
 -- dropped from every run, so it's a global kill switch.
 --
@@ -345,7 +345,7 @@ create index if not exists agent_skills_agent_idx on agent_skills (agent_id, nam
 alter table agent_sessions add column if not exists agent_skill_id uuid
   references agent_skills(id) on delete set null;
 
--- Where a run's time went, turn by turn (@ai-hub/agent RunTimeline): wait for
+-- Where a run's time went, turn by turn (@teqneo-hub/agent RunTimeline): wait for
 -- the first token, thinking, writing, each tool call's duration and result
 -- size, tokens per turn, and the first request's size by part. Numbers and
 -- tool names only — never the prompt, answer or a tool's result — so the run

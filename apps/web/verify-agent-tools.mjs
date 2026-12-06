@@ -459,7 +459,7 @@ if (failed.length) {
   for (const f of failed) console.log(`  - ${f.label}`);
   process.exit(1);
 }
-// @ai-hub/agent pulls in an observability client that keeps a flush timer
+// @teqneo-hub/agent pulls in an observability client that keeps a flush timer
 // alive, so the event loop does not drain on its own. Everything under test has
 // finished and been reported by this point; exiting explicitly is the honest
 // end of the run rather than a hang that looks like a failure in CI.

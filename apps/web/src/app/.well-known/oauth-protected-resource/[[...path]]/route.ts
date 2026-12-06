@@ -1,4 +1,4 @@
-import { mcpResource, oauthConfig } from "@ai-hub/authz";
+import { mcpResource, oauthConfig } from "@teqneo-hub/authz";
 import { appBaseUrl } from "@/lib/baseUrl";
 
 /**

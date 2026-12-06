@@ -6,8 +6,8 @@ import {
   lastRetentionSweep,
   sweepRetentionAndRecord,
   type RetentionSweep,
-} from "@ai-hub/db";
-import { accessProblem, type Principal } from "@ai-hub/authz";
+} from "@teqneo-hub/db";
+import { accessProblem, type Principal } from "@teqneo-hub/authz";
 import { runAgentForPrincipal, runSkillForPrincipal } from "./agentRuns";
 import { syncDueSources } from "./sourceSync";
 
@@ -18,7 +18,7 @@ import { syncDueSources } from "./sourceSync";
  * tool call from an MCP client. This is the one path that does not, which is
  * what makes an agent a worker rather than a window.
  *
- * The decisions live in @ai-hub/db (which schedules are due, who may claim
+ * The decisions live in @teqneo-hub/db (which schedules are due, who may claim
  * one); this file is the thin part that turns a claimed schedule into an agent
  * run. The dependency points that way on purpose — it is what lets the whole
  * selection → claim → record cycle be verified against a real database without

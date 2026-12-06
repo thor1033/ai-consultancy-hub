@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { identifierRefusal } from "@ai-hub/mcp/detect";
+import { identifierRefusal } from "@teqneo-hub/mcp/detect";
 import {
   listMemories,
   rememberMemory,
@@ -8,7 +8,7 @@ import {
   forgetMemory,
   searchMemories,
   type MemoryPlace,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { memoryReachFor } from "@/lib/memoryScope";
 
 /*

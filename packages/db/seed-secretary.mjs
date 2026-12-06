@@ -216,7 +216,7 @@ if (!process.env.DATABASE_URL) {
 // A warning and not a failure on purpose: production's DB is provisioned from
 // a laptop whose HUB_REMOTE_MCP_SERVERS is not the one Fly holds, so the
 // absence of a server here proves nothing about the deployment.
-const { remoteServerNames, BUILTIN_SERVER_NAMES } = await import("@ai-hub/mcp");
+const { remoteServerNames, BUILTIN_SERVER_NAMES } = await import("@teqneo-hub/mcp");
 const declared = new Set([...BUILTIN_SERVER_NAMES, ...remoteServerNames(), "memory"]);
 
 // microsoft365 fails the OTHER way. An undeclared remote server is skipped

@@ -109,7 +109,7 @@ disappears the moment one exists.
 ## Verifying
 
 ```
-npm run verify:access -w @ai-hub/rag
+npm run verify:access -w @teqneo-hub/rag
 ```
 
 No API key — the dev hash embedder is enough, because what is under test is the

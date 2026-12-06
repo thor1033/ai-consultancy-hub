@@ -1,5 +1,5 @@
-import { collectionSensitivities, getPrincipal, openCollectionNames, restrictedCollectionNames, type MemoryPlace, type MemoryReach } from "@ai-hub/db";
-import { accessProblem, defaultVisibility, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
+import { collectionSensitivities, getPrincipal, openCollectionNames, restrictedCollectionNames, type MemoryPlace, type MemoryReach } from "@teqneo-hub/db";
+import { accessProblem, defaultVisibility, knowledgeAccessFor, type Principal } from "@teqneo-hub/authz";
 
 /*
  * Memory scopes (docs/memory-scopes.md): who a run's memory is kept for, and

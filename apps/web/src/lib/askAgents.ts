@@ -1,5 +1,5 @@
-import type { ConnectedMcp } from "@ai-hub/mcp";
-import { ASK_SERVER } from "@ai-hub/db";
+import type { ConnectedMcp } from "@teqneo-hub/mcp";
+import { ASK_SERVER } from "@teqneo-hub/db";
 
 /*
  * One agent asking another while it runs (docs/agent-patterns.md).

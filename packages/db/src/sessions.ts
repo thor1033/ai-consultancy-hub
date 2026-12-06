@@ -59,7 +59,7 @@ export interface RecordSessionInput {
   latencyMs?: number;
   tokens?: unknown;
   traceId?: string;
-  /** Where the time went (@ai-hub/agent RunTimeline). */
+  /** Where the time went (@teqneo-hub/agent RunTimeline). */
   timeline?: unknown;
   /** The highest label the run touched (docs/sensitivity.md). */
   sensitivity?: Sensitivity;

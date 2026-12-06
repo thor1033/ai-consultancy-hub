@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { TemporaryAccessRow } from "@ai-hub/db";
+import type { TemporaryAccessRow } from "@teqneo-hub/db";
 import { endTemporaryAccessAction, grantTemporaryAccessAction } from "./temporaryActions";
 
 // Temporary access — break-glass (docs/client-deployment.md). Who has it,

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { type ModelId } from "@ai-hub/agent";
+import { type ModelId } from "@teqneo-hub/agent";
 import { runSession, isKnownServer } from "@/lib/runSession";
 import { runAgentForPrincipal } from "@/lib/agentRuns";
 import { guard } from "@/lib/authz";

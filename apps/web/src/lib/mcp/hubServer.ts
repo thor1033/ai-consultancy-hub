@@ -1,8 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { authorize, knowledgeAccessFor, type Principal } from "@ai-hub/authz";
+import { authorize, knowledgeAccessFor, type Principal } from "@teqneo-hub/authz";
 import { runAgentForPrincipal, runSkillForPrincipal, runnableAgent } from "@/lib/agentRuns";
-import type { SkillParameter } from "@ai-hub/db";
+import type { SkillParameter } from "@teqneo-hub/db";
 import {
   putTextPart,
   resolveLargeArgs,
@@ -18,12 +18,12 @@ import {
   runsOnHub,
   disabledMcpServerNames,
   listProposals,
-} from "@ai-hub/db";
+} from "@teqneo-hub/db";
 import { approve, reject, resolvePeople, sendOn } from "@/lib/approvals";
 import { registerDeckTools } from "@/lib/mcp/deckTools";
 import { registerDesignTools } from "@/lib/mcp/designTools";
 import { registerTeamTools } from "@/lib/mcp/teamTools";
-import { remoteServerConfig, remoteServerInfo } from "@ai-hub/mcp";
+import { remoteServerConfig, remoteServerInfo } from "@teqneo-hub/mcp";
 import { registerMemoryTools, text } from "@/lib/mcp/memoryTools";
 import { registerProxiedTools } from "@/lib/mcp/proxyTools";
 import { connectionsKeptInside, mayLeave, outsideAccess, withheldAnswer } from "@/lib/sensitivity";
@@ -33,7 +33,7 @@ import {
   listDocuments,
   getDocument,
   embedderStatus,
-} from "@ai-hub/rag";
+} from "@teqneo-hub/rag";
 import { loadHubConnections } from "@/lib/connections";
 
 /*
@@ -119,7 +119,7 @@ export async function buildHubMcpServer(
     { name: "ai-hub", version: "0.1.0" },
     {
       instructions:
-        "The AI Hub: the organisation's curated knowledge base and its packaged " +
+        "The Teqneo Hub: the organisation's curated knowledge base and its packaged " +
         "workflows. Use hub_search_knowledge before answering questions about " +
         "internal projects, decisions, or business context — it retrieves from " +
         "indexed company documents that are not in your training data and not in " +

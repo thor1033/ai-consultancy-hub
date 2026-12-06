@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import type { Deck, StoredSlide } from "@ai-hub/db";
+import type { Deck, StoredSlide } from "@teqneo-hub/db";
 import { SlideFrame } from "@/components/slides/SlideFrame";
 import { addSlideJsonAction, deleteDeckAction, moveSlideAction, removeSlideAction, renameDeckAction, updateSlideJsonAction } from "../actions";
 import { liveSlides, useLiveDeck } from "../live";

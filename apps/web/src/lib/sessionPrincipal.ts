@@ -1,5 +1,5 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
-import { findPrincipalByIdentity, hasEnabledAdmin, recordAuthEvent, upsertPrincipal } from "@ai-hub/db";
+import { findPrincipalByIdentity, hasEnabledAdmin, recordAuthEvent, upsertPrincipal } from "@teqneo-hub/db";
 import {
   AUTO_PROVISION_ROLES,
   accessProblem,
@@ -10,7 +10,7 @@ import {
   type Action,
   type KnowledgeAccess,
   type Principal,
-} from "@ai-hub/authz";
+} from "@teqneo-hub/authz";
 import { isAllowedEmail } from "@/lib/allowlist";
 
 /**
@@ -75,7 +75,7 @@ export async function sessionPrincipal(): Promise<Principal | null> {
     }
     // A disabled row must refuse: disabling a person takes them out at once.
     // So must temporary access that has ended, and the vendor without a
-    // grant (@ai-hub/authz access.ts) — the same rule every door applies.
+    // grant (@teqneo-hub/authz access.ts) — the same rule every door applies.
     if (!row || accessProblem(row, email)) return null;
     return {
       id: row.id,

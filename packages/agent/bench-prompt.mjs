@@ -1,7 +1,7 @@
 // The prompt bench: how fast is this prompt, and which part of it is slow?
 //
 //   node --env-file=apps/web/.env.local packages/agent/bench-prompt.mjs <spec.json> [--out results.json] [--max-calls N]
-//   npm run bench:prompt -w @ai-hub/agent -- bench/secretary-meeting.json
+//   npm run bench:prompt -w @teqneo-hub/agent -- bench/secretary-meeting.json
 //
 // THIS SPENDS MONEY: every run is a real call to the Messages API with
 // ANTHROPIC_API_KEY. It says how many calls it will make before it starts,

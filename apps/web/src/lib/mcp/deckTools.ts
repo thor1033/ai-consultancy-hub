@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import type { Principal } from "@ai-hub/authz";
-import type { Deck } from "@ai-hub/db";
+import type { Principal } from "@teqneo-hub/authz";
+import type { Deck } from "@teqneo-hub/db";
 import {
   addSlide,
   createDeck,

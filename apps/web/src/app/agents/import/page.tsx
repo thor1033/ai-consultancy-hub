@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { agentOrgLabels } from "@ai-hub/db";
+import { agentOrgLabels } from "@teqneo-hub/db";
 import { sessionCan } from "@/lib/sessionPrincipal";
 import { ImportForm } from "./ImportForm";
 

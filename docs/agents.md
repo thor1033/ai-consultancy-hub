@@ -81,7 +81,7 @@ an edit, so it leaves `updated_at` alone.
 that silently accumulates beliefs about a client is a liability; being able to
 read and prune them is what makes it something to point at real work.
 
-The server talks to Postgres directly rather than importing `@ai-hub/db`: it
+The server talks to Postgres directly rather than importing `@teqneo-hub/db`: it
 runs as a bare `node server.mjs` child process, and that package's TypeScript
 uses extensionless imports only a bundler resolves. Its statements mirror
 `packages/db/src/agents.ts` — keep the upsert-by-key semantics in step.
@@ -153,13 +153,13 @@ gets the model's last half-formed sentence as though it were the answer.
 
 | Command | Covers |
 | --- | --- |
-| `npm run verify:agents -w @ai-hub/db` | the store: CRUD, that an omitted field is left alone while an explicit null clears one, memory upsert/search/forget, and that deleting an agent takes its memories with it |
-| `npm run verify:memory -w @ai-hub/mcp` | the server through the hub's own client path: the five tools, upsert-not-append, active vs inactive memories, that one agent cannot read another's memories, and that it refuses to start unscoped |
-| `npm run verify:loop -w @ai-hub/agent` | the tool-use loop: that the cap binds at the default and at a per-agent value, that it is clamped at both ends, and that a cut-off run reports itself instead of returning a partial as an answer |
-| `npm run verify:m365 -w @ai-hub/mcp` | the secretary's mailbox and calendar ([secretary-agent.md](secretary-agent.md)) |
-| `npm run verify:schedules -w @ai-hub/db` | the clock: when a schedule is due, and that two simultaneous claims produce one run ([schedules.md](schedules.md)) |
+| `npm run verify:agents -w @teqneo-hub/db` | the store: CRUD, that an omitted field is left alone while an explicit null clears one, memory upsert/search/forget, and that deleting an agent takes its memories with it |
+| `npm run verify:memory -w @teqneo-hub/mcp` | the server through the hub's own client path: the five tools, upsert-not-append, active vs inactive memories, that one agent cannot read another's memories, and that it refuses to start unscoped |
+| `npm run verify:loop -w @teqneo-hub/agent` | the tool-use loop: that the cap binds at the default and at a per-agent value, that it is clamped at both ends, and that a cut-off run reports itself instead of returning a partial as an answer |
+| `npm run verify:m365 -w @teqneo-hub/mcp` | the secretary's mailbox and calendar ([secretary-agent.md](secretary-agent.md)) |
+| `npm run verify:schedules -w @teqneo-hub/db` | the clock: when a schedule is due, and that two simultaneous claims produce one run ([schedules.md](schedules.md)) |
 | `npm run verify:scheduler -w web` | the real tick: a scheduled run lands in `agent_sessions` as its owner, and a refused one is recorded |
-| `npm run verify:asks -w web`, `verify:handoff`, `verify:patterns -w @ai-hub/db` | agents working together: asks, hand-offs, patterns ([agent-patterns.md](agent-patterns.md)) |
+| `npm run verify:asks -w web`, `verify:handoff`, `verify:patterns -w @teqneo-hub/db` | agents working together: asks, hand-offs, patterns ([agent-patterns.md](agent-patterns.md)) |
 | `npm run verify:import -w web` | importing a SKILL.md or an agent file from GitHub ([skill-import.md](skill-import.md)) |
 
 None of them needs an API key. `verify:agents` and `verify:memory` need
@@ -181,7 +181,7 @@ code at it.
   from the client; only memory survives a reload. Every turn is recorded in
   `agent_sessions`, but there is no "resume this conversation" yet.
 - **Schedules have no UI.** An agent *can* now be put on a clock — see
-  [schedules.md](schedules.md) — but schedules are created through `@ai-hub/db`
+  [schedules.md](schedules.md) — but schedules are created through `@teqneo-hub/db`
   or SQL; there is no panel on `/agents/[slug]` yet.
 - **Agent *runs* are not reachable from Claude Code.** Memory now is — see
   below — but there is still no tool that runs an agent turn remotely, and
