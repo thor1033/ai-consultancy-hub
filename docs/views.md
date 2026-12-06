@@ -1,7 +1,7 @@
 # Views: Simple, Standard, Expert
 
 The hub's backend is the same for everyone: agents with tools and memory, a
-knowledge base, approvals, schedules, hand-offs, patterns and run timings. People
+knowledge base, approvals, schedules, hand-offs and run timings. People
 differ in how much of that they want to see. A partner at a client firm wants to
 ask a question, run a task and say yes or no to a change. The person who builds
 the firm's agents wants every dial. A **view** decides how much of the hub one
@@ -21,7 +21,7 @@ proves this.
 | Agents | A directory: each agent, its tasks, "Ask a question" and "Run a task" | The org chart with owners, functions and figures | The same |
 | An agent | Conversation and Skills, each skill runnable from a form | Adds Overview, Memory and Settings | Adds Hand-offs, tool names, the slug, run timings and client setup |
 | Chat answers | "Based on N passages from your documents" | Adds time and sources | Adds model and cost |
-| New agent | (not shown) | Form with the deep dials under "Advanced", and ready-made teams first | Everything open, plus patterns and the GitHub importer |
+| New agent | (not shown) | Form with the deep dials under "Advanced" | Everything open, plus the GitHub importer |
 | Approvals | Plain wording; "Show the details" | Adds the week's figures and "Show the exact call" | The same, plus the raw JSON |
 | Knowledge | "Your documents": search, read, add | Collections, sources, figures | Plus the search engine in use |
 | Context map | (not shown) | Shown | Shown |

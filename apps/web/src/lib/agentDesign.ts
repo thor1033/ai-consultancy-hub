@@ -196,8 +196,8 @@ export async function saveAgentAs(
     return { error: "Only an admin can change where an agent runs." };
   }
 
-  // Only the fields a person sets. `pattern` and `source` record where an
-  // agent came from and are written by the pattern and import paths alone.
+  // Only the fields a person sets. `source` records where an agent came from
+  // and is written by the import path alone.
   // An omitted field is left out rather than sent as undefined: updateAgent
   // merges over the stored row, and an undefined there would blank it.
   const clean = Object.fromEntries(
@@ -216,8 +216,6 @@ export async function saveAgentAs(
         ...clean,
         name,
         keepsMemory,
-        // The pattern tag is where an agent came from; the form never sends it.
-        pattern: existing?.pattern ?? null,
         mcpServers: servers,
         knowledgeCollections,
         knowledgeAll,
@@ -235,7 +233,6 @@ export async function saveAgentAs(
       name,
       slug,
       keepsMemory,
-      pattern: null,
       mcpServers: servers,
       knowledgeCollections,
       knowledgeAll,

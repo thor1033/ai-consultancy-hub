@@ -53,7 +53,6 @@ one does), and creates and deletes its own fixtures. No API key, no spend.
 | Agents in a chain | `verify:scheduler` (web) | **the clock fires a meeting skill → the Secretary runs as the owner → the hub hands the session to the Context Steward → the steward runs as the same owner**, pointed at that session; nobody asks either agent |
 | | `verify:handoff` (web) | hand-off rows: only after the session is recorded; only for the skill named; a switched-off next agent is said; any-run hand-offs carry the answer; a loop stops at two deep |
 | | `verify:asks` (web) | a coordinator asks a worker as the same person, one deep; the worker has no ask tool and no memory; its write is held; the budget stops a greedy run |
-| | `verify:patterns` (db) | every pattern previews and creates what its design says: who remembers, who may ask whom, which hand-offs |
 | | `verify:work-log` (web) | a Claude Code session that committed sends its work to the Project Manager; one that did not sends nothing |
 | Writes wait for a person | `verify:approvals` (web) | every write is held, the right people decide, approving runs the exact call |
 | Reachable from clients | `verify:agent-tools`, `verify:local-agents` (web) | the right agents appear as tools for the right person; a run id is not a bearer token |

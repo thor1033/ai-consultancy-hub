@@ -415,7 +415,7 @@ export async function runScheduleNowAction(id: string): Promise<{ ok: true; runI
 
 // --- Hand-offs: what starts when this agent finishes ------------------------
 //
-// Rows, so a pattern can wire a pipeline and a person can switch one off.
+// Rows, so a person can wire a pipeline and switch a step off.
 // Guarded on agent:manage like skills: a hand-off decides which agent runs
 // next, as whom (the same person), which is what the brief decides too.
 

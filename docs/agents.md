@@ -159,7 +159,7 @@ gets the model's last half-formed sentence as though it were the answer.
 | `npm run verify:m365 -w @teqneo-hub/mcp` | the secretary's mailbox and calendar ([secretary-agent.md](secretary-agent.md)) |
 | `npm run verify:schedules -w @teqneo-hub/db` | the clock: when a schedule is due, and that two simultaneous claims produce one run ([schedules.md](schedules.md)) |
 | `npm run verify:scheduler -w web` | the real tick: a scheduled run lands in `agent_sessions` as its owner, and a refused one is recorded |
-| `npm run verify:asks -w web`, `verify:handoff`, `verify:patterns -w @teqneo-hub/db` | agents working together: asks, hand-offs, patterns ([agent-patterns.md](agent-patterns.md)) |
+| `npm run verify:asks -w web`, `verify:handoff` | agents working together: asks and hand-offs ([agent-patterns.md](agent-patterns.md)) |
 | `npm run verify:import -w web` | importing a SKILL.md or an agent file from GitHub ([skill-import.md](skill-import.md)) |
 
 None of them needs an API key. `verify:agents` and `verify:memory` need

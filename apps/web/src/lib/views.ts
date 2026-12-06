@@ -2,7 +2,7 @@
  * Views: how much of the hub a person is shown (docs/views.md).
  *
  * The hub's backend is the same for everyone: agents with tools and memory,
- * a knowledge base, approvals, schedules, hand-offs, patterns, run timings.
+ * a knowledge base, approvals, schedules, hand-offs, run timings.
  * Who may DO what is the roles' (packages/authz). How much of it a person
  * SEES is this: a per-person view, chosen by them, that hides and never
  * grants. A partner at a client firm asks questions, runs a skill and

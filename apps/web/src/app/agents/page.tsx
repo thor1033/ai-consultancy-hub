@@ -165,9 +165,6 @@ export default async function AgentsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/agents/patterns" className="btn min-h-11">
-            Start from a pattern
-          </Link>
           <Link href="/agents/new" className="btn-brand min-h-11">
             New agent
           </Link>
@@ -401,13 +398,6 @@ function AgentCard({
             <dt className="sr-only">Tools</dt>
             <dd>{tools.length ? `${tools.length} tool${tools.length === 1 ? "" : "s"}` : a.keepsMemory ? "Memory only" : "No memory"}</dd>
           </div>
-          {a.pattern && (
-            <div className="flex items-center gap-1.5">
-              <dt className="sr-only">Pattern</dt>
-              <span aria-hidden className="inline-block h-1.5 w-1.5 rotate-45 bg-[var(--c-person)]" />
-              <dd>{a.pattern.role} of “{a.pattern.instance}”</dd>
-            </div>
-          )}
           <div>
             <dt className="sr-only">Skills</dt>
             <dd>{a.skills ? `${a.skills} skill${a.skills === 1 ? "" : "s"}` : null}</dd>

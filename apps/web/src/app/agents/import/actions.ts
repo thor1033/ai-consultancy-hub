@@ -85,7 +85,7 @@ export async function importAction(input: ImportInput): Promise<{ ok: true; href
   const name = (input.name ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
   if (!name) return { error: "Give it a name." };
   const slug = slugify(input.slug || name);
-  if (!slug || slug === "new" || slug === "import" || slug === "patterns") return { error: "That name does not make a usable slug." };
+  if (!slug || slug === "new" || slug === "import") return { error: "That name does not make a usable slug." };
   const description = (input.description ?? parsed.description).replace(/\s+/g, " ").trim().slice(0, 500);
   const body = input.addHubRules ? `${parsed.body}${HUB_RULES_ADDENDUM}` : parsed.body;
 

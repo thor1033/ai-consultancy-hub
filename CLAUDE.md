@@ -16,9 +16,8 @@ npm-workspaces + Turborepo monorepo, TypeScript throughout:
 - `packages/agent` — the Anthropic tool-use loop (`runAgent.ts`), models, tracing.
 - `packages/mcp` — MCP client/manager, remote (Streamable HTTP) registry, bundled
   stdio servers in `servers/` (e.g. `memory`, `microsoft365`, `teams`).
-- `packages/db` — Postgres access; schema in `schema.sql`, applied by `migrate.mjs`. Patterns (premade sets of
-  agents, `src/patterns/*`), hand-off rows and the SKILL.md parser live here too (docs/agent-patterns.md,
-  docs/skill-import.md).
+- `packages/db` — Postgres access; schema in `schema.sql`, applied by `migrate.mjs`. Hand-off rows, whom an agent
+  may ask and the SKILL.md parser live here too (docs/agent-patterns.md, docs/skill-import.md).
   No agent lives in code: Teqneo's own are definition files in `agents/*.json`, installed by hand
   (`agents:install`, `agents:check`; rules in `src/seeds/apply.ts`). A release migrates and nothing else.
 - `packages/rag` — ingest, chunking, Voyage embeddings, principal-aware retrieval.
@@ -59,7 +58,7 @@ Run them with the package script, e.g. `npm run verify:loop -w @teqneo-hub/agent
   `verify:github` (rag; its sync half runs when `DATABASE_URL` is set), `verify:large-args`,
   `verify:work-log`, `verify:team-tools` (web),
   `verify:meeting-followup` (web; checks the follow-up record against real proposals when `DATABASE_URL` is set).
-- Need `DATABASE_URL` + a migrated DB: `verify:agents`, `verify:schedules`, `verify:seeds`, `verify:patterns` (db),
+- Need `DATABASE_URL` + a migrated DB: `verify:agents`, `verify:schedules`, `verify:seeds` (db),
   `verify:memory`, `verify:knowledge` (mcp), `verify:access` (rag), `verify:credentials` (authz),
   `verify:hub-memory`, `verify:agent-tools`, `verify:scheduler`, `verify:handoff`, `verify:asks`, `verify:run-timing`,
   `verify:import`, `verify:views`, `verify:design-tools`, `verify:connections`, `verify:data-protection`, `verify:memory-scopes`, `verify:retention`, `verify:sensitivity`, `verify:deployment` (web). verify:retention sweeps the whole

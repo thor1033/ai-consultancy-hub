@@ -533,18 +533,12 @@ create table if not exists seed_applied (
 
 -- Whether an agent keeps memory between runs. Every agent did, by construction:
 -- "an agent that could be configured to forget everything is just a chat
--- window". A worker that is meant to start clean every time — the goldfish in
--- the long-memory/short-hands pattern — is the exception that proves the rule:
+-- window". A worker that is meant to start clean every time is the exception
+-- that proves the rule:
 -- it is briefed by an agent that remembers, does one job with a small prompt,
 -- and nothing it did leaks into the next job. Default true, so every existing
 -- agent keeps remembering.
 alter table agents add column if not exists keeps_memory boolean not null default true;
-
--- Which pattern an agent was made from, if any: {"slug": "cluster",
--- "instance": "research", "role": "coordinator"}. A label, not a binding: the
--- rows a pattern creates are the person's from then on, and this only says
--- where they came from so the org chart can show the set together.
-alter table agents add column if not exists pattern jsonb;
 
 -- A run started by another run: a hand-off when the parent finished, or an
 -- ask while it was going. `depth` is how far down the chain this is (a person
@@ -562,7 +556,7 @@ create index if not exists agent_sessions_parent_idx on agent_sessions (parent_s
 -- {{prompt}} what it was asked, {{agentName}} and {{skillName}}. `note` is
 -- what the finished run's answer says the next agent will do. The first of
 -- these was written in code (the Secretary's meeting skills to the Context
--- Steward); rows let a pattern wire a pipeline and a person switch one off.
+-- Steward); rows let a person wire a pipeline and switch a step off.
 create table if not exists agent_handoffs (
   id            uuid primary key default gen_random_uuid(),
   from_agent_id uuid not null references agents(id) on delete cascade,

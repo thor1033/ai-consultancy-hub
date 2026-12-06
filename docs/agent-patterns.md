@@ -1,4 +1,4 @@
-# Agents working together: patterns, asks and hand-offs
+# Agents working together: asks and hand-offs
 
 Status: **built**. Five patterns, two ways agents connect, and the switches
 behind them.
@@ -102,41 +102,25 @@ tools in Claude Code — so nothing from one job colours the next, and its
 prompt stays small. The switch is under *What it may use* on the agent's
 page.
 
-## The patterns
+## The patterns (removed)
 
-| Pattern | Nickname | Roles | Wiring | Use it when |
-|---|---|---|---|---|
-| Long memory, short hands | **Elephant & goldfish** | Archivist (remembers, reads everything), Worker (no memory, no knowledge) | Archivist asks Worker | the context for a recurring job has grown large; the job should be fast; one job must not colour the next |
-| Coordinator and specialists | **Cluster** | Coordinator, one Specialist per area | Coordinator asks each Specialist | a question needs several kinds of expertise, and you want to see which expert said which part |
-| Stages, one after another | **Assembly line** | one agent per stage, none remembering | each stage hands to the next; the first has a *Start* skill | the work has clear steps that different briefs do best, and nothing goes back a step |
-| Writer and reviewer | **Critic loop** | Writer (remembers), Reviewer (no memory) | Writer asks Reviewer, up to three rounds | the output has a standard you can write down |
-| One door, many specialists | **Front desk** | Front desk, one Specialist per area | Front desk asks ONE Specialist per question | people should not have to know which agent to ask |
-
-Every pattern takes a name for the set, an owner and a function (the org
-chart's columns), then its own parameters. A `list` parameter is one line
-per item, written `Name: what it covers`; each line becomes an agent. The
-page previews everything a pattern would create — each agent, whether it
-remembers, whom it may ask, its tools and skills, the hand-offs — before
-anything is written, and creation is all-or-nothing: a slug already taken
-refuses the whole set.
-
-Why the elephant and goldfish is first: it is the answer to what the run
-pages measure. Every model turn re-reads everything before it, so an agent
-that carries months of memory and knowledge into every job is slow at the
-moment it should be quick. The worker runs on a few hundred words; the
-archivist decides what each job taught the firm.
+The hub used to ship five premade sets of agents (elephant and goldfish,
+cluster, assembly line, critic loop, front desk) with a page that created one
+from a few parameters. They were removed when the hub was cut down to the
+agent harness: a pattern was a template for things the hub already runs, and
+those things — asks, hand-offs, the memory switch — are all still here, set on
+each agent's page. Agents made from a pattern are ordinary agents and are
+untouched; only the label saying which set they came from is gone.
 
 ## How it is built
 
 ```
-packages/db/src/patterns/*.ts      the five designs: roles, briefs, wiring
-packages/db/src/patterns/index.ts  previewPattern (pure) · instantiatePattern (rows, all or nothing)
+packages/db/src/asks.ts            whom an agent's entries let it ask
 packages/db/src/handoffs.ts        agent_handoffs rows · renderHandoffPrompt
-packages/db/src/seeds/apply.ts     a seed may declare hand-offs into its agent
+packages/db/src/seeds/apply.ts     a definition file may declare hand-offs into its agent
 apps/web/src/lib/handoffs.ts       runHandoffs: fired after a run is recorded, depth-bounded
 apps/web/src/lib/askAgents.ts      agents_ask: the tool, the executor, the bounds
 apps/web/src/lib/agentRuns.ts      cooperation(): memory switch, asks, parent/depth, for every run path
-apps/web/src/app/agents/patterns   the page and its two actions (preview, create)
 apps/web/src/app/agents/[slug]     the Hand-offs tab; memory and asks in Settings
 ```
 
@@ -147,11 +131,10 @@ from the row rather than from a counter in memory.
 ## Verify
 
 ```bash
-npm run verify:patterns -w @teqneo-hub/db       # 80 checks: every pattern previewed and created, hand-off rows, seeded hand-offs
 npm run verify:asks -w web                  # 21: a coordinator asks a worker through the real run path
 npm run verify:handoff -w web               # 32: hand-off rows, the steward's, a loop that stops
 npm run verify:scheduler -w web             # the clock → Secretary → Steward, as the owner
-npm run verify:seeds -w @teqneo-hub/db          # the release rules
+npm run verify:seeds -w @teqneo-hub/db          # installing from a definition file
 ```
 
 `verify:asks` proves, with a stand-in model playing both agents: the tool

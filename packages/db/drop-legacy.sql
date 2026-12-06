@@ -37,4 +37,8 @@ alter table agents drop column if exists knowledge_collection;
 drop table if exists decks        cascade;
 drop table if exists source_syncs cascade;
 
+-- Which premade pattern an agent was made from: a label nothing reads now
+-- that patterns are gone. The agents themselves are untouched.
+alter table agents drop column if exists pattern;
+
 commit;

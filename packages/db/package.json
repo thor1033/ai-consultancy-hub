@@ -15,8 +15,7 @@
     "verify:schedules": "node verify-schedules.mjs",
     "agents:install": "node --experimental-transform-types --disable-warning=ExperimentalWarning install-agent.mjs",
     "agents:check": "node --experimental-transform-types --disable-warning=ExperimentalWarning install-agent.mjs --check",
-    "verify:seeds": "node --experimental-transform-types verify-seeds.mjs",
-    "verify:patterns": "node --experimental-transform-types --env-file=../../apps/web/.env.local verify-patterns.mjs"
+    "verify:seeds": "node --experimental-transform-types verify-seeds.mjs"
   },
   "devDependencies": {
     "@types/node": "^22",

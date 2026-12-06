@@ -8,7 +8,7 @@ import { getSql } from "./client";
  * The hub does the handing (apps/web/src/lib/handoffs.ts) after the finished
  * run is recorded, so the next agent can read it. The first hand-off was
  * written in code: the Secretary's meeting skills to the Context Steward. As
- * rows, a pattern can wire a pipeline, the steward's own seed declares its
+ * rows, a person can wire a pipeline, the steward's definition declares its
  * two, and a person can switch any of them off on the agent's page.
  *
  * What a hand-off is not: a way for an agent to reach another agent's tools,

@@ -428,7 +428,6 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
             {standard && agent.placement !== "hub" && (
               <span>· {agent.placement === "local" ? "Runs in Claude Code" : "Hub and Claude Code"}</span>
             )}
-            {standard && agent.pattern && <span>· {agent.pattern.role} of “{agent.pattern.instance}”</span>}
             {standard && agent.source && (
               <span className="normal-case tracking-normal">
                 · imported from{" "}

@@ -7,7 +7,7 @@ import { getAgent, handoffsFor, renderHandoffPrompt, type Handoff } from "@teqne
  *
  * The first hand-off was written in code — the Secretary's meeting skills to
  * the Context Steward — and this generalises it to rows (packages/db/src/
- * handoffs.ts) so a pattern can wire a pipeline and a person can switch one
+ * handoffs.ts) so a person can wire a pipeline and switch one
  * off. What did not change: an agent in a run has no way to hand anything to
  * anyone; the hub does it, after the run is recorded, through the same checks
  * any run goes through, and as the same person, so a scheduled run hands to

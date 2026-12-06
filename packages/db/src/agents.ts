@@ -31,16 +31,6 @@ export const runsOnHub = (p: Placement) => p !== "local";
 /** Whether this agent is synced into Claude Code as a sub-agent. */
 export const runsLocally = (p: Placement) => p !== "hub";
 
-/**
- * Where an agent came from, when a pattern made it (docs/agent-patterns.md).
- * A label for the org chart and the agent's page; never consulted at run time.
- */
-export interface PatternTag {
-  slug: string;
-  instance: string;
-  role: string;
-}
-
 export interface AgentSummary {
   id: string;
   slug: string;
@@ -74,7 +64,6 @@ export interface Agent extends AgentSummary {
    * server is attached, so nothing from one job reaches the next.
    */
   keepsMemory: boolean;
-  pattern: PatternTag | null;
   /** Where it was imported from, if it was (docs/skill-import.md). */
   source: ImportSource | null;
   /**
@@ -212,7 +201,6 @@ export interface AgentInput {
   functionName?: string;
   owner?: string;
   keepsMemory?: boolean;
-  pattern?: PatternTag | null;
   source?: ImportSource | null;
   sendApprovalsTo?: string[];
 }
@@ -224,7 +212,7 @@ const AGENT_COLUMNS = `
   mcp_servers as "mcpServers", knowledge_collections as "knowledgeCollections",
   knowledge_all as "knowledgeAll", max_iterations as "maxIterations",
   enabled, placement, function_name as "functionName", owner,
-  keeps_memory as "keepsMemory", pattern, source,
+  keeps_memory as "keepsMemory", source,
   send_approvals_to as "sendApprovalsTo",
   created_at as "createdAt", updated_at as "updatedAt"
 `;
@@ -265,7 +253,7 @@ export async function createAgent(input: AgentInput): Promise<Agent> {
   const rows = await sql<Agent[]>`
     insert into agents (slug, name, description, instructions, model, effort,
                         mcp_servers, knowledge_collections, knowledge_all, max_iterations,
-                        enabled, placement, function_name, owner, keeps_memory, pattern, source,
+                        enabled, placement, function_name, owner, keeps_memory, source,
                         send_approvals_to)
     values (${input.slug}, ${input.name}, ${input.description ?? ""},
             ${input.instructions ?? ""}, ${input.model ?? null}, ${input.effort ?? null},
@@ -273,7 +261,7 @@ export async function createAgent(input: AgentInput): Promise<Agent> {
             ${cleanNames(input.knowledgeCollections)}::text[], ${input.knowledgeAll ?? false},
             ${input.maxIterations ?? null}, ${input.enabled ?? true}, ${input.placement ?? "hub"},
             ${(input.functionName ?? "").trim()}, ${(input.owner ?? "").trim()},
-            ${input.keepsMemory ?? true}, ${sql.json((input.pattern ?? null) as never)},
+            ${input.keepsMemory ?? true},
             ${sql.json((input.source ?? null) as never)},
             ${cleanNames(input.sendApprovalsTo)}::text[])
     returning ${sql.unsafe(AGENT_COLUMNS)}, 0 as "memoryCount"
@@ -317,7 +305,6 @@ export async function updateAgent(
       function_name = ${(next.functionName ?? "").trim()},
       owner = ${(next.owner ?? "").trim()},
       keeps_memory = ${next.keepsMemory ?? true},
-      pattern = ${sql.json((next.pattern ?? null) as never)},
       source = ${sql.json((next.source ?? null) as never)},
       send_approvals_to = ${cleanNames(next.sendApprovalsTo)}::text[],
       updated_at = now()
@@ -494,7 +481,6 @@ export interface AgentRosterRow {
   /** Writes this agent has proposed that nobody has decided on yet. */
   pendingProposals: number;
   keepsMemory: boolean;
-  pattern: PatternTag | null;
 }
 
 /**
@@ -505,7 +491,7 @@ export async function agentRoster(): Promise<AgentRosterRow[]> {
   const sql = getSql();
   return sql<AgentRosterRow[]>`
     select a.id, a.slug, a.name, a.description, a.enabled, a.placement, a.model,
-           a.keeps_memory as "keepsMemory", a.pattern,
+           a.keeps_memory as "keepsMemory",
            a.function_name as "functionName", a.owner,
            a.knowledge_collections as "knowledgeCollections", a.knowledge_all as "knowledgeAll",
            a.mcp_servers as "mcpServers",
