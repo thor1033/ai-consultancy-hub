@@ -169,7 +169,6 @@ export {
   DAILY_CATCH_UP_MINUTES,
 } from "./schedules";
 export type { Schedule, ScheduleInput, ScheduleKind, TickOutcome } from "./schedules";
-export { STEWARD_SLUG } from "./seeds/context-steward";
 export {
   createHandoff,
   getHandoff,

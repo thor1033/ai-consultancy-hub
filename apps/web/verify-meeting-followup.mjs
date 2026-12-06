@@ -51,7 +51,8 @@ function check(label, ok, detail = "") {
 }
 
 const m = await import("./src/lib/meetingFollowup.ts");
-const { SECRETARY_SKILLS } = await import("../../packages/db/src/seeds/secretary.ts");
+// The Secretary's skills, as its definition file says them (agents/secretary.json).
+const SECRETARY_SKILLS = JSON.parse(readFileSync(new URL("../../agents/secretary.json", import.meta.url), "utf8")).skills;
 const followup = SECRETARY_SKILLS.find((s) => s.slug === m.FOLLOWUP_SKILL);
 const prep = SECRETARY_SKILLS.find((s) => s.slug === "meeting-prep");
 const skill = (s, agentId = "agent-fixture") => ({ ...s, agentId });

@@ -1,5 +1,5 @@
-// Verification of applying seeds on release — src/seeds/apply.ts, the rules
-// every deploy runs (release.mjs) and every hand-run seed-*.mjs shares.
+// Verification of installing an agent from its definition — src/seeds/apply.ts,
+// the rules install-agent.mjs runs — and of the definition files in agents/.
 //
 //   node --experimental-transform-types --env-file=apps/web/.env.local packages/db/verify-seeds.mjs
 //
@@ -10,7 +10,7 @@
 // agent's page, or what the agent learned, between two deploys — while still
 // shipping every change to the code that nobody overrode.
 import { registerHooks } from "node:module";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 registerHooks({
@@ -43,7 +43,12 @@ const { applySeed } = await import("./src/seeds/apply.ts");
 const db = await import("./src/agents.ts");
 const skills = await import("./src/skills.ts");
 const { getSql } = await import("./src/client.ts");
-const { SEEDS } = await import("./src/seeds/all.ts");
+const { parseDefinition } = await import("./src/seeds/definition.ts");
+// Teqneo's own agents, as files (agents/*.json at the repository root).
+const AGENTS_DIR = new URL("../../agents/", import.meta.url);
+const FILES = readdirSync(AGENTS_DIR).filter((f) => f.endsWith(".json"));
+const PARSED = FILES.map((f) => parseDefinition(JSON.parse(readFileSync(new URL(f, AGENTS_DIR), "utf8"))));
+const SEEDS = PARSED.filter((p) => "definition" in p).map((p) => p.definition);
 const sql = getSql();
 
 const stamp = Date.now();
@@ -171,14 +176,15 @@ try {
   );
   check("every outcome was logged in words", lines.some((l) => /kept the page's placement/.test(l)) && lines.some((l) => /REFUSED\s+skill/.test(l)) && lines.some((l) => /kept deleted/.test(l)));
 
-  console.log("\n— the real seeds —");
+  console.log("\n— the definition files —");
+  check("every file in agents/ passes the check", PARSED.every((p) => "definition" in p), PARSED.flatMap((p) => p.problems ?? []).join(" | "));
   const slugs = SEEDS.map((s) => s.agent.slug);
   check(
-    "the release list holds every agent that lives in code, once",
-    ["secretary", "project-manager", "product-owner-hub", "product-owner-atlas", "product-owner-code"].every((s) => slugs.includes(s)) && new Set(slugs).size === slugs.length,
+    "they define each agent once",
+    slugs.length === FILES.length && new Set(slugs).size === slugs.length,
     slugs.join(", "),
   );
-  check("and no seeded server entry switches the approval gate off", SEEDS.every((s) => (s.agent.mcpServers ?? []).every((e) => e.writes !== "allow")));
+  check("and no definition's server entry switches the approval gate off", SEEDS.every((s) => (s.agent.mcpServers ?? []).every((e) => e.writes !== "allow")));
 } catch (err) {
   console.error("\nverify-seeds crashed:", err);
   checks.push({ label: "script completed", ok: false });

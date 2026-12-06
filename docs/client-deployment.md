@@ -71,7 +71,6 @@ Set them in the client's secret store. Never commit them.
 | `ALLOWED_EMAILS` | The client's people. Add Teqneo's support address too: it lets them reach the sign-in page, and lets them in only while a grant is running |
 | `HUB_VENDOR_ACCESS` | **Teqneo's domain**, `teqneo.co`. This is the setting that makes Teqneo's access temporary only (below) |
 | `HUB_SECRET_KEY` | 32+ random characters, from the client's secret store (`openssl rand -base64 48`). It seals connection tokens; set it before the first connection is added |
-| `HUB_SEEDS` | `context-steward`, or `none`. Unset installs every agent Teqneo uses itself, including a Secretary on Teqneo's mailbox |
 | `HUB_RETAIN_TRANSCRIPTS_DAYS`, `HUB_RETAIN_ANSWERS_DAYS`, `HUB_RETAIN_AUDIT_DAYS` | What was agreed (docs/retention.md) |
 | `HUB_DEFAULT_COLLECTION_VISIBILITY` | Leave unset: documents are private until granted |
 | `HUB_SCHEDULER` | `1` on the one machine that runs schedules and the retention sweep |
@@ -98,9 +97,9 @@ processing agreement's annex needs.
 
 The image is this repository's `Dockerfile`. Each release runs one command
 before the new version serves (`node packages/db/release.mjs`):
-1. Migrate the schema. This is idempotent.
-2. Apply the seeds `HUB_SEEDS` names. A misspelt name stops the release
-   rather than install nothing.
+it migrates the schema, which is idempotent. It installs no agents: a client's
+hub starts with none, and gets the ones agreed by hand, from their definition
+files ([agents/README.md](../agents/README.md)). `HUB_SEEDS` is no longer read.
 
 **On Fly.io, in the client's organisation:**
 1. Copy `fly.toml`, changing:
@@ -195,7 +194,7 @@ too, so that power stays with the client.
 - [ ] The accounts in "What the client creates" exist in the client's name,
       in the EU.
 - [ ] `npm run deploy:check -w web` passes with the client's environment.
-- [ ] `HUB_VENDOR_ACCESS` names Teqneo, and `HUB_SEEDS` is set.
+- [ ] `HUB_VENDOR_ACCESS` names Teqneo.
 - [ ] A client admin signed in first.
 - [ ] Collections holding HR, health or financial material are restricted and
       labelled (docs/sensitivity.md).

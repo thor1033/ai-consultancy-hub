@@ -19,9 +19,8 @@ npm-workspaces + Turborepo monorepo, TypeScript throughout:
 - `packages/db` — Postgres access; schema in `schema.sql`, applied by `migrate.mjs`. Patterns (premade sets of
   agents, `src/patterns/*`), hand-off rows and the SKILL.md parser live here too (docs/agent-patterns.md,
   docs/skill-import.md).
-  Agents that live in code are seeded from `src/seeds/*` (`seed:secretary`, `seed:product-owner`,
-  `seed:project-manager`, `seed:context-steward`), listed in `src/seeds/all.ts`, and applied on every release
-  (`release.mjs`: migrate, then seeds — keeping what was changed on an agent's page).
+  No agent lives in code: Teqneo's own are definition files in `agents/*.json`, installed by hand
+  (`agents:install`, `agents:check`; rules in `src/seeds/apply.ts`). A release migrates and nothing else.
 - `packages/rag` — ingest, chunking, Voyage embeddings, principal-aware retrieval.
 - `packages/authz` — bearer principals, OAuth, credentials, policy engine.
 
@@ -37,7 +36,7 @@ Node **22** is required (`.nvmrc`). The verify scripts use `registerHooks` and
 docker compose up -d db              # local Postgres + pgvector
 npm install
 npm run migrate -w @teqneo-hub/db        # idempotent; re-run after editing schema.sql (production runs it on every release)
-npm run seeds:check -w @teqneo-hub/db    # every seeded agent's checks; the image build runs this too
+npm run agents:check -w @teqneo-hub/db -- ../../agents/*.json   # check the agent definition files; no database
 npm run dev                          # http://localhost:3000
 npm run build                        # turbo build — the only check that catches bundling errors
 npm run lint

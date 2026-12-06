@@ -5,7 +5,7 @@
 //   node --experimental-transform-types --env-file=.env.local verify-handoff.mjs
 //
 // Needs DATABASE_URL, a migrated database and the Context Steward seeded
-// (`npm run seed:context-steward -w @teqneo-hub/db`). No API key and no spend: a
+// (`npm run agents:install -w @teqneo-hub/db -- ../../agents/secretary.json ../../agents/context-steward.json`). No API key and no spend: a
 // throwaway HTTP server stands in for the Messages API and streams a text
 // answer to every call. Remote MCP servers are switched off — this must not
 // reach the live PM-tool.
@@ -21,7 +21,7 @@
 // hand-offs, and both are there.
 import { registerHooks } from "node:module";
 import { createServer } from "node:http";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 registerHooks({
@@ -101,8 +101,17 @@ process.env.HUB_REMOTE_MCP_SERVERS = "";
 delete process.env.LANGFUSE_PUBLIC_KEY;
 
 const db = await import("../../packages/db/src/index.ts");
-const seeds = await import("../../packages/db/src/seeds/context-steward.ts");
-const secretary = await import("../../packages/db/src/seeds/secretary.ts");
+// The two agents this drives, as their definition files say them (agents/*.json).
+const definition = (slug) => JSON.parse(readFileSync(new URL(`../../agents/${slug}.json`, import.meta.url), "utf8"));
+const stewardDef = definition("context-steward");
+const seeds = {
+  STEWARD_SLUG: stewardDef.agent.slug,
+  CONTEXT_STEWARD_AGENT: stewardDef.agent,
+  CONTEXT_STEWARD_HANDOFFS: stewardDef.handoffs,
+  STEWARD_HANDOFF_SKILLS: stewardDef.handoffs.map((h) => h.skill),
+  STEWARD_HANDOFF_PROMPT: stewardDef.handoffs[0].prompt,
+};
+const secretary = { SECRETARY_SKILLS: definition("secretary").skills };
 const handoffs = await import("./src/lib/handoffs.ts");
 const { runSkillForPrincipal, runAgentForPrincipal } = await import("./src/lib/agentRuns.ts");
 sql = db.getSql();
@@ -142,7 +151,7 @@ try {
 
   console.log("\n— runHandoffs, with a stand-in starter —");
   const steward = await db.getAgent(seeds.STEWARD_SLUG);
-  if (!steward) throw new Error(`The Context Steward is not seeded here: npm run seed:context-steward -w @teqneo-hub/db`);
+  if (!steward) throw new Error(`The Context Steward is not seeded here: npm run agents:install -w @teqneo-hub/db -- ../../agents/secretary.json ../../agents/context-steward.json`);
   stewardWasEnabled = steward.enabled;
   if (!steward.enabled) await sql`update agents set enabled = true where id = ${steward.id}`;
   await db.upsertPrincipal({ id: PERSON.id, roles: PERSON.roles, displayName: "Verify hand-off", email: null });

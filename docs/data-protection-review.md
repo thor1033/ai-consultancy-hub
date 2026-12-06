@@ -416,7 +416,7 @@ not deployed.
 |---|---|---|
 | F6 · keys and models | Claude runs where the deployment says: the Claude API with the client's key, Amazon Bedrock or Google Vertex in the client's account. A wrong or incomplete setting stops every run; it never falls back to another provider. The hub's model names are mapped to the platform's on the wire | `verify:deployment` (web), 59 checks |
 | F4 · our access | No standing access for the vendor (`HUB_VENDOR_ACCESS`). A client admin grants temporary access, for at most 72 hours and with a reason. It ends everywhere at once: browser, Claude Code, credentials, schedules. It cannot change access, labels or connections, or touch other people's data. The vendor is never provisioned or made the first admin. Every grant is on the Admin page with what was done during it | the same |
-| Seeds | A client's hub installs only the agents it names (`HUB_SEEDS`). Teqneo's own Secretary and product owners are not installed | the same |
+| Agents | A release installs no agents. A client's hub has only the ones installed for it by hand; Teqneo's own Secretary and product owners are not among them unless someone installs them | the same |
 | Recipients | Admin → This deployment (Expert) and `npm run deploy:check` read the settings into words: provider and region, tracing, keys, and who receives the data. Neither prints a value. The check exits 1 when something must be fixed | the same |
 | No call home | The runtime names no outside host a deployment has not opted into | the same |
 

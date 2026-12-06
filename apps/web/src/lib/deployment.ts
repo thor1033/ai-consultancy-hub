@@ -169,16 +169,6 @@ export function deploymentPosture(
     status: open ? "warn" : "ok",
   });
 
-  // ── what is installed ────────────────────────────────────────────────────
-  const seeds = env.HUB_SEEDS?.trim();
-  items.push({
-    key: "seeds",
-    label: "Agents installed with every release",
-    value: !seeds ? "all of the vendor's" : seeds === "none" ? "none" : seeds,
-    status: !seeds && vendorConfigured(env) ? "warn" : "ok",
-    note: !seeds && vendorConfigured(env) ? "This looks like a client's hub (HUB_VENDOR_ACCESS is set) but it installs every agent the vendor uses itself. Set HUB_SEEDS, e.g. context-steward, or none." : undefined,
-  });
-
   // ── the systems it is connected to ───────────────────────────────────────
   if (set("M365_TENANT_ID")) recipients.push({ who: "Microsoft 365", what: "What agents read from and propose to the mailbox and Teams", where: "Microsoft Graph", account: `the client's tenant` });
   for (const r of remotes) {

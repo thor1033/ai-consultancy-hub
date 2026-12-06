@@ -1,5 +1,14 @@
 # The Context Steward
 
+> **Where this agent lives now.** Its definition is a file, `agents/context-steward.json`,
+> not code: the hub's code names no agent, and no release installs or updates
+> one. Install or update it by hand, which keeps what was changed on its page:
+> `npm run agents:install -w @teqneo-hub/db -- ../../agents/context-steward.json`
+> (`agents:check` only checks the file). Where this page names
+> `packages/db/src/seeds/…`, a `seed-*.mjs` script or "the next release", read
+> that file and that command. The checks the old seed script ran on this
+> agent's brief are gone with it; the file's shape is still checked.
+
 Status: **step 1 built** (capture and gaps). Steps 2 and 3 are proposals.
 
 ## The idea

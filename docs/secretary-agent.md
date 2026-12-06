@@ -1,5 +1,14 @@
 # The secretary agent
 
+> **Where this agent lives now.** Its definition is a file, `agents/secretary.json`,
+> not code: the hub's code names no agent, and no release installs or updates
+> one. Install or update it by hand, which keeps what was changed on its page:
+> `npm run agents:install -w @teqneo-hub/db -- ../../agents/secretary.json`
+> (`agents:check` only checks the file). Where this page names
+> `packages/db/src/seeds/…`, a `seed-*.mjs` script or "the next release", read
+> that file and that command. The checks the old seed script ran on this
+> agent's brief are gone with it; the file's shape is still checked.
+
 A secretary is not a chat box with a job title. The properties that make one
 useful are the ones you would list in a job description, and each of them is a
 field on a row rather than a paragraph of encouragement in a prompt:

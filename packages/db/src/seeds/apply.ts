@@ -1,19 +1,19 @@
 /*
- * Applying a seed — the same rules on a laptop and on every release.
+ * Installing an agent from its definition (definition.ts; install-agent.mjs
+ * runs this by hand, and nothing runs it on a release).
  *
- * A seed is an agent that lives in code: its row, its skills and an induction
- * pack of memories (seeds/*.ts). Every deploy applies every seed (the release
- * command, packages/db/release.mjs), so a change to an agent's brief ships the
- * way a change to the code does: by merging it.
+ * A definition is an agent as a file: its row, its skills and an induction
+ * pack of memories. Installing it again is how a change to the file reaches
+ * an agent that is already there.
  *
- * The hard part is not undoing what people do between releases. Someone sets
+ * The hard part is not undoing what people do between installs. Someone sets
  * the Secretary's knowledge scope on its page, switches the approval gate off
- * for the PM, the agent rewrites a memory it was seeded with. A seed that
- * simply wrote its definition on every deploy would quietly revert all of
- * that. So each release records what the code set (seed_applied), and the
- * next one merges three ways, field by field:
+ * for the PM, the agent rewrites a memory it started with. An install
+ * that simply wrote the definition would quietly revert all of that. So each
+ * install records what the definition set (seed_applied), and the next one
+ * merges three ways, field by field:
  *
- *   current == what the code last set  → nobody touched it: take the new code value
+ *   current == what the code last set  → nobody touched it: take the new definition's value
  *   current != what the code last set  → a person (or the agent) changed it: keep theirs
  *
  * With nothing recorded yet — the first release after this file, or a row

@@ -128,8 +128,7 @@ the live file when a question turns on current behaviour.
 ### 4. Give an agent the server and the collection
 
 `/agents` → the agent → Settings → What it may use → tick **`github`**; What it
-may read → the product's collection. `seed:product-owner` does both for the
-product owner.
+may read → the product's collection. The product owners' definition files (`agents/product-owner-*.json`) set both.
 
 ## The tools an agent sees
 

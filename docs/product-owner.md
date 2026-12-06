@@ -1,5 +1,16 @@
 # The Product Owner
 
+> **Where these agents live now.** Each is a file, `agents/product-owner-<product>.json`,
+> not code: the hub's code names no agent, and no release installs or updates
+> one. Install or update it by hand, which keeps what was changed on its page:
+> `npm run agents:install -w @teqneo-hub/db -- ../../agents/product-owner-hub.json`
+> (`agents:check` only checks the file). Where this page names
+> `packages/db/src/seeds/…`, a `seed-*.mjs` script or "the next release", read
+> that file and that command. The checks the old seed script ran on this
+> agent's brief are gone with it; the file's shape is still checked.
+> The three files were written from one shared definition; they are now three
+> separate files, and a change meant for all three is made in each.
+
 One definition, one agent per product we build: **Product Owner — Teqneo Hub**
 (`product-owner-hub`), **Product Owner — Atlas (PM-tool)**
 (`product-owner-atlas`) and **Product Owner — Teqneo Code**

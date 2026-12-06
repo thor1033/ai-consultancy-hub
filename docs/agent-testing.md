@@ -57,14 +57,14 @@ one does), and creates and deletes its own fixtures. No API key, no spend.
 | | `verify:work-log` (web) | a Claude Code session that committed sends its work to the Project Manager; one that did not sends nothing |
 | Writes wait for a person | `verify:approvals` (web) | every write is held, the right people decide, approving runs the exact call |
 | Reachable from clients | `verify:agent-tools`, `verify:local-agents` (web) | the right agents appear as tools for the right person; a run id is not a bearer token |
-| The seeded agents themselves | `seeds:check`, `verify:seeds` (db) | each seeded agent's brief, servers and skills; a release keeps what people changed |
+| Agents installed from files | `agents:check`, `verify:seeds` (db) | each definition file's shape; installing again keeps what people changed |
 | The steward's reach | `verify:knowledge` (mcp) | it reads only allowed people's chats; its writes are held; it files only where the source may be read |
 
 Run them all locally:
 
 ```bash
 docker compose up -d db && npm run migrate -w @teqneo-hub/db
-npm run seed:context-steward -w @teqneo-hub/db       # the chain sections need the steward seeded
+npm run agents:install -w @teqneo-hub/db -- ../../agents/secretary.json ../../agents/context-steward.json       # the chain sections need the steward seeded
 for s in verify:scheduler verify:handoff verify:approvals verify:agent-tools verify:local-agents verify:hub-memory; do npm run $s -w web || break; done
 npm run verify:schedules -w @teqneo-hub/db && npm run verify:seeds -w @teqneo-hub/db && npm run verify:knowledge -w @teqneo-hub/mcp
 ```

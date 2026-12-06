@@ -1,5 +1,14 @@
 # The Project Manager
 
+> **Where this agent lives now.** Its definition is a file, `agents/project-manager.json`,
+> not code: the hub's code names no agent, and no release installs or updates
+> one. Install or update it by hand, which keeps what was changed on its page:
+> `npm run agents:install -w @teqneo-hub/db -- ../../agents/project-manager.json`
+> (`agents:check` only checks the file). Where this page names
+> `packages/db/src/seeds/…`, a `seed-*.mjs` script or "the next release", read
+> that file and that command. The checks the old seed script ran on this
+> agent's brief are gone with it; the file's shape is still checked.
+
 The agent that owns the plan: what is late, who owns it, what it blocks, and
 what has to happen next for the nearest milestone to be met. It existed as a
 row typed into `/agents`; it now lives in code

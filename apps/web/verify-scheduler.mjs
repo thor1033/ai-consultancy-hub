@@ -20,7 +20,7 @@
 // and said, when it is not).
 import { registerHooks } from "node:module";
 import { createServer } from "node:http";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import postgres from "postgres";
 
@@ -97,7 +97,10 @@ const { createAgent, deleteAgent } = await import("../../packages/db/src/agents.
 const { upsertPrincipal, setPrincipalEnabled } = await import("../../packages/db/src/credentials.ts");
 const { createSchedule, getSchedule } = await import("../../packages/db/src/schedules.ts");
 const { createSkill, getAgent, createHandoff } = await import("../../packages/db/src/index.ts");
-const { STEWARD_SLUG, STEWARD_HANDOFF_PROMPT, STEWARD_HANDOFF_NOTE } = await import("../../packages/db/src/seeds/context-steward.ts");
+// The Context Steward's hand-off, as its definition file says it (agents/context-steward.json).
+const stewardDef = JSON.parse(readFileSync(new URL("../../agents/context-steward.json", import.meta.url), "utf8"));
+const STEWARD_SLUG = stewardDef.agent.slug;
+const { prompt: STEWARD_HANDOFF_PROMPT, note: STEWARD_HANDOFF_NOTE } = stewardDef.handoffs[0];
 
 const sql = postgres(process.env.DATABASE_URL, { onnotice: () => {} });
 const stamp = Date.now();
@@ -191,7 +194,7 @@ try {
   console.log("\n— a meeting skill on the clock, handed to the steward —");
   const steward = await getAgent(STEWARD_SLUG);
   if (!steward || !steward.enabled) {
-    console.log(`skip  the Context Steward is ${steward ? "switched off" : "not seeded"} here — npm run seed:context-steward -w @teqneo-hub/db`);
+    console.log(`skip  the Context Steward is ${steward ? "switched off" : "not seeded"} here — npm run agents:install -w @teqneo-hub/db -- ../../agents/context-steward.json`);
   } else {
     const meetingSkill = `verify-tick-meeting-${stamp}`;
     const skill = await createSkill({ agentId: agent.id, slug: meetingSkill, name: "Verify meeting follow-up", promptTemplate: "Follow up the meetings that finished in the last {{lookbackHours}} hours." , parameters: [{ name: "lookbackHours", description: "hours", required: false }] });

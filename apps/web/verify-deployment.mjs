@@ -26,7 +26,7 @@
 // provisioned or bootstrapped, and cannot be given a standing row; a
 // temporary admin cannot change access, labels or other people's data; a
 // schedule stops with its owner's access; the Admin page shows the grant and
-// what was done with it. HUB_SEEDS chooses the seeds and refuses a typo. The
+// what was done with it. The
 // deployment check reads the settings into words, marks what must be fixed,
 // exits 1 for it, is Expert-only on the page, and the runtime code names no
 // outside host it has not been told about.
@@ -340,14 +340,6 @@ try {
   const mine = rows.find((r) => r.id === VENDOR_EMAIL);
   check("the record stays, with what was done during it", mine && !mine.live && mine.events >= 1 && mine.reason === "Fix the PM connection after the upgrade");
 
-  // ── which seeds ──────────────────────────────────────────────────────────
-  console.log("\n— seeded agents —");
-  const seeds = await import("../../packages/db/src/seeds/all.ts");
-  check("unset, a release installs every seed (the vendor's own hub)", seeds.selectSeeds({}).seeds.length === seeds.SEEDS.length);
-  check("none installs none", seeds.selectSeeds({ HUB_SEEDS: "none" }).seeds.length === 0);
-  check("a list installs those", seeds.selectSeeds({ HUB_SEEDS: "context-steward" }).seeds.map((s) => s.agent.slug).join() === "context-steward");
-  check("and a name that is not a seed stops the release", /not a seeded agent/.test(seeds.selectSeeds({ HUB_SEEDS: "context-stewart" }).error ?? ""));
-
   // ── the deployment check ─────────────────────────────────────────────────
   console.log("\n— the deployment check —");
   const { deploymentPosture, worst } = await import("./src/lib/deployment.ts");
@@ -360,7 +352,6 @@ try {
     HUB_VENDOR_ACCESS: "teqneo.co",
     HUB_SECRET_KEY: "secret-key-value",
     DATABASE_URL: "postgres://u:secret-password@ep-x.eu-central-1.aws.neon.tech/db",
-    HUB_SEEDS: "context-steward",
   };
   const good = deploymentPosture(client, [{ name: "PM tool", url: "https://pm.client.example/mcp" }]);
   check("a client's own setup reads as ready", worst(good.items) !== "bad", JSON.stringify(good.items.filter((i) => i.status !== "ok").map((i) => i.key)));
@@ -370,7 +361,6 @@ try {
   const status = (env, key) => deploymentPosture(env).items.find((i) => i.key === key)?.status;
   check("a model outside the EU is marked to check", status({ ...client, AWS_REGION: "us-east-1" }, "model") === "warn");
   check("content tracing is marked to check", status({ ...client, LANGFUSE_PUBLIC_KEY: "x", LANGFUSE_SECRET_KEY: "y", HUB_TRACE_CONTENT: "1" }, "tracing") === "warn");
-  check("a client's hub installing all the vendor's agents is marked to check", status({ ...client, HUB_SEEDS: "" }, "seeds") === "warn");
   check("no sign-in list, or no sealing key, must be fixed", status({ ...client, ALLOWED_EMAILS: "" }, "allowlist") === "bad" && status({ ...client, HUB_SECRET_KEY: "" }, "secret") === "bad");
   const { spawnSync } = await import("node:child_process");
   const cli = (env) => spawnSync(process.execPath, ["--experimental-transform-types", "--disable-warning=ExperimentalWarning", "deploy-check.mjs"], { cwd: new URL(".", import.meta.url), env: { PATH: process.env.PATH, ...env }, encoding: "utf8" });
@@ -394,7 +384,7 @@ try {
     for (const f of readdirSync(d)) {
       const p = join(d, f);
       if (statSync(p).isDirectory()) {
-        if (f !== "node_modules" && f !== "seeds") walk(p);
+        if (f !== "node_modules") walk(p);
       } else if (/\.(ts|tsx|mjs)$/.test(f)) files.push(p);
     }
   };
