@@ -58,7 +58,7 @@ export async function findSubjectAction(term: string): Promise<{ hits: SubjectHi
     actor: admin.email ?? admin.id,
     detail: {
       term: t,
-      found: { runs: hits.runs.length, memories: hits.memories.length, documents: hits.documents.length, proposals: hits.proposals.length, decks: hits.decks.length, people: hits.people.length },
+      found: { runs: hits.runs.length, memories: hits.memories.length, documents: hits.documents.length, proposals: hits.proposals.length, people: hits.people.length },
     },
   });
   return { hits };

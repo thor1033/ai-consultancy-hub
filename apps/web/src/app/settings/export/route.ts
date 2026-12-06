@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  *
  * Everything the hub holds about them as a user: their runs' questions and
  * answers (as retention has left them), proposals, memories they wrote or that
- * are kept for them, schedules, decks, grants, credentials (names and
+ * are kept for them, schedules, grants, credentials (names and
  * prefixes, never secrets) and their audit trail. Each export is itself on the
  * audit trail.
  */

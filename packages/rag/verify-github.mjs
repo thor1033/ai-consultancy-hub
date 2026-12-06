@@ -105,7 +105,7 @@ try {
   // ── registration, from the env ─────────────────────────────────────────────
   delete process.env.HUB_GITHUB_SOURCES;
   delete process.env.GITHUB_TOKEN;
-  check("no HUB_GITHUB_SOURCES: no GitHub sources, and the other sources are untouched", githubSources().length === 0 && listSources().some((s) => s.type === "pm-tool"));
+  check("no HUB_GITHUB_SOURCES: no GitHub sources, and the other sources are untouched", githubSources().length === 0 && listSources().some((s) => s.type === "teams-notes"));
 
   process.env.HUB_GITHUB_SOURCES = "{not json";
   check("malformed HUB_GITHUB_SOURCES: no GitHub sources (fails closed)", githubSources().length === 0);

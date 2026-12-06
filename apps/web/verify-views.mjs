@@ -203,16 +203,16 @@ try {
   const hrefs = (v, c) => navFor(v, c).map((i) => i.href);
   const labels = (v, c) => navFor(v, c).map((i) => i.label);
   const full = can({ run: true, manage: true, admin: true, write: true });
-  check("Simple's navigation: home, agents, approvals, documents, decks, settings — nothing more",
-    JSON.stringify(hrefs("simple", full)) === JSON.stringify(["/", "/agents", "/approvals", "/knowledge", "/decks", "/settings"]), labels("simple", full).join(", "));
+  check("Simple's navigation: home, agents, approvals, documents, settings — nothing more",
+    JSON.stringify(hrefs("simple", full)) === JSON.stringify(["/", "/agents", "/approvals", "/knowledge", "/settings"]), labels("simple", full).join(", "));
   check("Simple says Home and Documents", labels("simple", full).includes("Home") && labels("simple", full).includes("Documents"));
   check("Standard adds context, connections and admin, in plain names",
     hrefs("standard", full).includes("/context") && labels("standard", full).includes("Connections") && labels("standard", full).includes("Admin"));
   check("Expert names them as they are", labels("expert", full).includes("MCP servers") && labels("expert", full).includes("Control plane"));
   check("a view never adds what a role does not allow: Expert without admin has no control plane",
     !hrefs("expert", can({ run: true })).includes("/admin"));
-  check("someone who may not run agents is not sent to approvals or decks in any view",
-    ["simple", "standard", "expert"].every((v) => !hrefs(v, CAN_NOTHING).includes("/approvals") && !hrefs(v, CAN_NOTHING).includes("/decks")));
+  check("someone who may not run agents is not sent to approvals in any view",
+    ["simple", "standard", "expert"].every((v) => !hrefs(v, CAN_NOTHING).includes("/approvals")));
 
   // ── 2. the person's choice, saved ──────────────────────────────────────────
   console.log("\n— the choice, saved —");

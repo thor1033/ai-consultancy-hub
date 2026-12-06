@@ -129,7 +129,6 @@ export interface PersonExport {
   proposals: { id: string; at: string; agent: string | null; server: string; tool: string; status: string; reason: string | null; args: unknown; result: string | null }[];
   memories: { agent: string | null; key: string; content: string; keptFor: string; writtenByYou: boolean; updatedAt: string }[];
   schedules: { name: string; agent: string | null; prompt: string; kind: string; enabled: boolean }[];
-  decks: { title: string; slides: unknown; updatedAt: string }[];
   collectionsGranted: string[];
   credentials: { name: string; prefix: string; createdAt: string; revokedAt: string | null }[];
   auditTrail: { at: string; event: string; detail: unknown }[];
@@ -143,7 +142,7 @@ export async function exportPerson(principalId: string): Promise<PersonExport> {
   const [person] = await sql<NonNullable<PersonExport["person"]>[]>`
     select id, email, display_name as "displayName", roles, enabled, created_at as "createdAt", preferences
       from principals where id = ${principalId}`;
-  const [runs, proposals, memories, schedules, decks, grants, credentials, audit, reads] = await Promise.all([
+  const [runs, proposals, memories, schedules, grants, credentials, audit, reads] = await Promise.all([
     sql<PersonExport["runs"]>`
       select s.id, coalesce(s.started_at, s.created_at) as at, a.name as agent, k.name as skill, s.status,
              s.prompt as question, s.output as answer, (s.content_expired_at is not null) as "removedAfterRetention"
@@ -170,8 +169,6 @@ export async function exportPerson(principalId: string): Promise<PersonExport> {
       select s.name, a.name as agent, s.prompt, s.kind, s.enabled
         from agent_schedules s left join agents a on a.id = s.agent_id
        where s.owner_principal_id = ${principalId}`,
-    sql<PersonExport["decks"]>`
-      select title, slides, updated_at as "updatedAt" from decks where owner_principal_id = ${principalId}`,
     sql<{ collection: string }[]>`select collection from collection_grants where principal_id = ${principalId}`,
     sql<PersonExport["credentials"]>`
       select name, token_prefix as prefix, created_at as "createdAt", revoked_at as "revokedAt"
@@ -191,7 +188,6 @@ export async function exportPerson(principalId: string): Promise<PersonExport> {
     proposals,
     memories,
     schedules,
-    decks,
     collectionsGranted: grants.map((g) => g.collection),
     credentials,
     auditTrail: audit,
@@ -212,9 +208,9 @@ export interface Erasure {
 /**
  * Erase a person: their runs (question, answer, transcript), their personal
  * memories, their row — and with it, by the schema's own cascades, their
- * credentials, collection grants, schedules and proposals. Decks they owned
- * stay with the organisation, unowned. Shared memories they caused keep their
- * content (it is the organisation's knowledge now) but lose the link to them.
+ * credentials, collection grants, schedules and proposals. Shared memories
+ * they caused keep their content (it is the organisation's knowledge now) but
+ * lose the link to them.
  *
  * What it does not do: find their name inside other people's questions,
  * answers or documents. That is findSubject's job, for a person to read and
@@ -263,7 +259,6 @@ export interface SubjectHits {
   memories: { id: string; agent: string | null; key: string; keptFor: string }[];
   documents: { id: string; title: string; collection: string | null }[];
   proposals: { id: string; at: string; tool: string; status: string }[];
-  decks: { id: string; title: string }[];
   people: { id: string; email: string | null; displayName: string }[];
 }
 
@@ -276,10 +271,10 @@ export interface SubjectHits {
  */
 export async function findSubject(term: string): Promise<SubjectHits> {
   const t = term.trim();
-  if (t.length < 3) return { term: t, runs: [], memories: [], documents: [], proposals: [], decks: [], people: [] };
+  if (t.length < 3) return { term: t, runs: [], memories: [], documents: [], proposals: [], people: [] };
   const sql = getSql();
   const like = `%${t.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-  const [runs, memories, documents, proposals, decks, people] = await Promise.all([
+  const [runs, memories, documents, proposals, people] = await Promise.all([
     sql<SubjectHits["runs"]>`
       select s.id, coalesce(s.started_at, s.created_at) as at, a.name as agent, s.principal_id as "principalId",
              case when s.prompt ilike ${like} then 'question' when s.output ilike ${like} then 'answer' else 'transcript' end as "where"
@@ -301,11 +296,9 @@ export async function findSubject(term: string): Promise<SubjectHits> {
       select id, created_at as at, tool, status from proposals
        where args::text ilike ${like} or coalesce(result, '') ilike ${like} or coalesce(reason, '') ilike ${like}
        order by created_at desc limit 50`,
-    sql<SubjectHits["decks"]>`
-      select id, title from decks where title ilike ${like} or slides::text ilike ${like} limit 50`,
     sql<SubjectHits["people"]>`
       select id, email, display_name as "displayName" from principals
        where id ilike ${like} or coalesce(email, '') ilike ${like} or display_name ilike ${like} limit 50`,
   ]);
-  return { term: t, runs, memories, documents, proposals, decks, people };
+  return { term: t, runs, memories, documents, proposals, people };
 }

@@ -82,8 +82,6 @@ export type {
   HubRun,
 } from "./agents";
 export { contextSnapshot } from "./context";
-export { createDeck, getDeck, deckVersion, listDecks, saveDeck, deleteDeck } from "./decks";
-export type { Deck, StoredSlide } from "./decks";
 export {
   createProposal,
   getProposal,
@@ -147,8 +145,6 @@ export {
   listGrants,
 } from "./collections";
 export type { CollectionRow, CollectionInput, GrantRow, Visibility } from "./collections";
-export { claimSourceSync, finishSourceSync, listSourceSyncs } from "./sourceSyncs";
-export type { SourceSyncRow } from "./sourceSyncs";
 export {
   listSkills,
   listRunnableSkills,
@@ -174,8 +170,6 @@ export {
 } from "./schedules";
 export type { Schedule, ScheduleInput, ScheduleKind, TickOutcome } from "./schedules";
 export { STEWARD_SLUG } from "./seeds/context-steward";
-// The company's own PM board, the one its seeded agents work on.
-export { PROJECT_ID as COMPANY_BOARD_PROJECT_ID } from "./seeds/secretary";
 export {
   createHandoff,
   getHandoff,

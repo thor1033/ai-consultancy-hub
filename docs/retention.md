@@ -15,7 +15,7 @@ button.
 | A run's **question, answer and error** | 90 days | `HUB_RETAIN_ANSWERS_DAYS` |
 | A **decided** proposal's arguments, result, reason and notes | 90 days after the decision | the same |
 | The **audit trail**, and the read log of confidential material (docs/sensitivity.md) | 365 days, except records of erasure, which are kept | `HUB_RETAIN_AUDIT_DAYS` |
-| Documents, memories, decks, schedules | until someone removes them | none |
+| Documents, memories, schedules | until someone removes them | none |
 
 The settings have guard rails:
 - **Whole numbers of days only, from 0 to 3650.** Anything else falls back to
@@ -68,7 +68,7 @@ user, as retention has left it:
 - their runs' questions and answers;
 - proposals;
 - memories kept for them, and memories they added to shared ones;
-- schedules and decks;
+- schedules;
 - the collections they were granted;
 - credentials, by name and prefix (never secrets);
 - their audit trail.
@@ -78,7 +78,6 @@ user, as retention has left it:
   their audit entries and their row.
 - Through the schema's cascades, that also takes their credentials, collection
   grants, schedules and proposals.
-- Decks they owned stay with the organisation, unowned.
 - Shared memories they added keep their content, since it is the
   organisation's knowledge now, but are no longer linked to them.
 - The erasure itself is recorded (`data.erased`, with counts and no content)
@@ -87,10 +86,9 @@ user, as retention has left it:
 
 **Find everything about a name** is for a request about someone who may never
 have used the hub, such as a client's employee named in a meeting. It searches
-questions, answers and transcripts, memories, documents, proposals, decks and
-people. The person reading the results decides what to remove. CPR, card and
-account numbers are masked automatically (docs/sensitivity.md); names are
-not.
+questions, answers and transcripts, memories, documents, proposals and people.
+The person reading the results decides what to remove. CPR, card and account
+numbers are masked automatically (docs/sensitivity.md); names are not.
 
 Exports, erasures and searches are all on the audit trail (`data.exported`,
 `data.erased`, `data.searched`), with who did them. A search reveals what the

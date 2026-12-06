@@ -1,83 +1,35 @@
 /*
- * The team, as a client outside the hub sees it: Teqneo Code's Hub page asks
- * these with the person's own hub credential (docs/teqneo-code.md).
+ * The team of agents, as a client outside the hub sees it: Teqneo Code's Hub
+ * page asks these with the person's own hub credential (docs/teqneo-code.md).
  *
  *   hub_team_overview ....... the agents as an org chart: function, owner, where
  *                             each runs, who decides its writes, its skills and
  *                             schedules; and what is waiting on whom
- *   hub_team_board .......... the open work on the PM board, per person
- *   hub_team_projects ....... the PM tool's projects, to choose one
- *   hub_team_tasks .......... one project's open tasks, to pick one up
- *   hub_team_meetings ....... what the Secretary proposed from recent meetings
  *   hub_schedule_create ..... set an agent to run on a clock, owned by the caller
  *   hub_schedule_set_enabled  pause or resume one's own schedule (or any, as admin)
  *
- * Nothing here widens what a person may do. All seven need agent:run, the same
- * as the agent pages they mirror. The board is read through the hub's own
- * read-only PM-tool connection, which any agent:run caller already reaches by
- * asking the Project Manager. Team-wide approval counts are an admin's view;
- * everyone else sees only what waits for them. Schedules obey the page's rules
- * (lib/scheduleRules.ts), which is the one copy of them.
+ * Only the hub's own things are here. The board, its projects and tasks, and
+ * what a meeting changed belong to the PM tool: a client reads them there, or
+ * through the hub's proxied connection to it (lib/mcp/proxyTools.ts).
+ *
+ * Nothing here widens what a person may do. All three need agent:run, the same
+ * as the agent pages they mirror. Team-wide approval counts are an admin's
+ * view; everyone else sees only what waits for them. Schedules obey the page's
+ * rules (lib/scheduleRules.ts), which is the one copy of them.
  */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { authorize, type Principal } from "@teqneo-hub/authz";
-import {
-  getAgent,
-  listAgents,
-  listPrincipals,
-  listProposals,
-  listSchedules,
-  listSkills,
-  COMPANY_BOARD_PROJECT_ID,
-  type PrincipalRow,
-} from "@teqneo-hub/db";
-import { connectMcpServers, type ConnectedMcp } from "@teqneo-hub/mcp";
+import { getAgent, listAgents, listPrincipals, listProposals, listSchedules, listSkills, type PrincipalRow } from "@teqneo-hub/db";
 import { mayDecide } from "@/lib/approvals";
-import { resolveServer } from "@/lib/runSession";
 import { createScheduleFor, pauseOrResumeSchedule, scheduleChangeableBy } from "@/lib/scheduleRules";
-import { connectionsKeptInside, mayLeave } from "@/lib/sensitivity";
-import { boardByOwner, describeSchedule, meetingsFrom, openTasks, projectChoices } from "@/lib/teamView";
+import { describeSchedule } from "@/lib/teamView";
 import { text } from "@/lib/mcp/memoryTools";
-
-/** The board the team view reads: a deployment's own (HUB_BOARD_PROJECT_ID), else the company's. */
-const boardProject = () => process.env.HUB_BOARD_PROJECT_ID?.trim() || COMPANY_BOARD_PROJECT_ID;
-
-/** The agent whose runs are meetings: it reads the transcripts and proposes what they changed. */
-const MEETING_AGENT = "secretary";
-
-/** The hub's read-scoped PM-tool connection, the one the product owners hold. */
-const PM_READ_SERVER = "pm-tool-read";
 
 const toolNameFor = (slug: string) => `hub_agent_${slug.replace(/-/g, "_")}`;
 
 function nameOf(row: PrincipalRow | undefined, fallback: string): string {
   return row?.displayName?.trim() || row?.email || fallback;
-}
-
-/**
- * One read of the PM tool through the hub's read-only connection, for the
- * three tools that show the board. Fails closed, in words: not declared, or
- * labelled above internal (docs/sensitivity.md: such a connection is not
- * handed to a client outside the hub), or the PM tool's own refusal.
- */
-async function readPm(tool: "pm_list_tasks" | "pm_list_projects", args: Record<string, unknown>): Promise<{ ok: true; data: unknown } | { ok: false; why: string }> {
-  const config = resolveServer(PM_READ_SERVER);
-  if (!config) return { ok: false, why: `The PM board is not connected to this hub ("${PM_READ_SERVER}" is not declared).` };
-  if ((await connectionsKeptInside()).has(PM_READ_SERVER)) {
-    return { ok: false, why: "The PM board is labelled confidential on this hub, so it is read in the hub, not from here." };
-  }
-  let mcp: ConnectedMcp | undefined;
-  try {
-    mcp = await connectMcpServers([config]);
-    const out = await mcp.execute(tool, args);
-    if (out.startsWith("Tool error:") || out.startsWith("Error:")) return { ok: false, why: `The PM board answered: ${out}` };
-    return { ok: true, data: JSON.parse(out) as unknown };
-  } catch (err) {
-    return { ok: false, why: `Could not read the PM board: ${err instanceof Error ? err.message : String(err)}` };
-  } finally {
-    await mcp?.close().catch(() => {});
-  }
 }
 
 export function registerTeamTools(server: McpServer, principal: Principal): void {
@@ -157,102 +109,6 @@ export function registerTeamTools(server: McpServer, principal: Principal): void
             ? { waitingOn: [...waitingOn.entries()].map(([person, count]) => ({ person, count })).sort((a, b) => b.count - a.count) }
             : {}),
         },
-      });
-    },
-  );
-
-  server.registerTool(
-    "hub_team_board",
-    {
-      description:
-        "The open work on the PM board, per person: how many open, late and in review, and each person's tasks, late first. " +
-        "Read through the hub's read-only PM-tool connection.",
-      inputSchema: {
-        projectId: z.string().optional().describe("PM project id. Default: the company's own board."),
-      },
-    },
-    async ({ projectId }) => {
-      if (!(await may("agent:run"))) return notAllowed();
-      const read = await readPm("pm_list_tasks", { projectId: projectId ?? boardProject() });
-      if (!read.ok) return text(read.why);
-      const parsed = read.data as { tasks?: Parameters<typeof boardByOwner>[0] };
-      return text({ projectId: projectId ?? boardProject(), people: boardByOwner(parsed.tasks ?? []) });
-    },
-  );
-
-  server.registerTool(
-    "hub_team_projects",
-    {
-      description:
-        "The PM tool's projects, most recently touched first: id, name and how many tasks are open. " +
-        "Read through the hub's read-only PM-tool connection. Use an id with hub_team_tasks.",
-      inputSchema: {},
-    },
-    async () => {
-      if (!(await may("agent:run"))) return notAllowed();
-      const read = await readPm("pm_list_projects", {});
-      if (!read.ok) return text(read.why);
-      return text({ board: boardProject(), projects: projectChoices(read.data) });
-    },
-  );
-
-  server.registerTool(
-    "hub_team_tasks",
-    {
-      description:
-        "One PM project's open tasks, each with its id, track, owner, due date and description: what a person needs to pick one up. " +
-        "Read through the hub's read-only PM-tool connection; it changes nothing.",
-      inputSchema: {
-        projectId: z.string().optional().describe("PM project id, from hub_team_projects. Default: the company's own board."),
-      },
-    },
-    async ({ projectId }) => {
-      if (!(await may("agent:run"))) return notAllowed();
-      const id = projectId ?? boardProject();
-      const read = await readPm("pm_list_tasks", { projectId: id });
-      if (!read.ok) return text(read.why);
-      const parsed = read.data as { tasks?: Record<string, unknown>[] };
-      return text({ projectId: id, tasks: openTasks(parsed.tasks ?? []) });
-    },
-  );
-
-  server.registerTool(
-    "hub_team_meetings",
-    {
-      description:
-        "What the Secretary proposed from recent meetings, one entry per meeting, newest first: each change to the board " +
-        "(a task created or updated, a note), whether it still waits for approval, and the agent a task is meant for. " +
-        "Yours: the ones you may decide (all of them, for an admin). Decide one with hub_decide_proposal.",
-      inputSchema: {
-        days: z.number().int().min(1).max(60).optional().describe("How far back to look. Default 14."),
-      },
-    },
-    async ({ days }) => {
-      if (!(await may("agent:run"))) return notAllowed();
-      const secretary = await getAgent(MEETING_AGENT);
-      if (!secretary) return text(`This hub has no "${MEETING_AGENT}" agent, so there are no meetings to show.`);
-      const admin = await may("admin:manage");
-      // The same reach as hub_list_proposals: a person's own runs and what was sent to them.
-      const rows = await listProposals({ agentId: secretary.id, ...(admin ? {} : { visibleTo: principal.id }), limit: 500 });
-      const since = Date.now() - (days ?? 14) * 86_400_000;
-      const recent = rows.filter((p) => new Date(p.runAt ?? p.createdAt).getTime() >= since);
-      return text({
-        days: days ?? 14,
-        meetings: meetingsFrom(
-          recent.map((p) => ({
-            id: p.id,
-            runId: p.runId,
-            runAt: p.runAt,
-            createdAt: p.createdAt,
-            tool: p.tool,
-            status: p.status,
-            reason: p.reason,
-            error: p.error,
-            // A run that read confidential material keeps its arguments and result in the hub (docs/sensitivity.md).
-            args: mayLeave(p.runSensitivity) ? p.args : null,
-            result: mayLeave(p.runSensitivity) ? p.result : null,
-          })),
-        ),
       });
     },
   );

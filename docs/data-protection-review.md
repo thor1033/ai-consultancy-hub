@@ -26,7 +26,6 @@ than other data.
 | `agent_memories` | What each agent decided to remember | **Everyone who uses that agent**, in every run; anyone in Standard view on the agent's Memory tab (F1, F3) | Forever |
 | `documents`, `document_chunks` | Every document's full text, plus embeddings | Filtered per person by collection (restricted collections work) | Until deleted |
 | `proposals.args`, `.result` | Every write an agent proposed (email drafts, task text) and what came back | The person, the assignee, admins | Forever |
-| `decks.slides` | Presentation content | Fenced by the deck's collection | Until deleted |
 | `principals`, `auth_events` | Names, emails, roles; failed sign-ins | Admins | Forever |
 | `mcp_servers.token_sealed` | Connection tokens | Nobody (encrypted, AES-256-GCM) | Until removed |
 | Neon backups (point-in-time restore) | All of the above | Whoever has the Neon account | The Neon project's restore window, after any deletion |

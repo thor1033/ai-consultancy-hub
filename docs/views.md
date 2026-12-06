@@ -24,7 +24,6 @@ proves this.
 | New agent | (not shown) | Form with the deep dials under "Advanced", and ready-made teams first | Everything open, plus patterns and the GitHub importer |
 | Approvals | Plain wording; "Show the details" | Adds the week's figures and "Show the exact call" | The same, plus the raw JSON |
 | Knowledge | "Your documents": search, read, add | Collections, sources, figures | Plus the search engine in use |
-| Decks | Slides edited as fields; add slides by asking | A switch between fields and JSON | JSON by default, plus the Claude Code panel |
 | Context map | (not shown) | Shown | Shown |
 | Connections | (not shown) | "Connections" in plain words | "MCP servers", with env vars and the Claude Code command |
 | Admin | (not shown) | "People and access": people and folder access | The control plane: OAuth, credentials, audit, the MCP registry |
@@ -100,18 +99,6 @@ as the signed-in person, with approvals and memory exactly as in a chat. The pag
 waits up to 40 seconds. After that, `runStatusAction` polls every 3 seconds for
 up to 20 minutes. A run can only be read back by the person who started it; an
 admin is refused too, because a run id is not a bearer token.
-
-## Slides as fields
-
-`app/decks/[id]/SlideFields.tsx` edits any slide kind without JSON:
-
-- text becomes a field;
-- a list of text becomes one line per item;
-- numbers and booleans get their own inputs;
-- anything nested keeps a small JSON box of its own.
-
-It saves the same JSON the expert editor saves, so the server's checks do not
-change.
 
 ## Verifying
 

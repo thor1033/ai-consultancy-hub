@@ -28,4 +28,13 @@ drop table if exists assessments     cascade;
 -- and nulls this column, so by the time this runs it holds nothing.
 alter table agents drop column if exists knowledge_collection;
 
+-- Removed when the hub was cut down to the agent harness: decks (presentations)
+-- and the clock's record of knowledge-source syncs. Dropping decks DESTROYS
+-- every presentation built in the hub. Until it is dropped, a deck's content
+-- stays in the database where neither a person's export nor "find everything
+-- about a name" (packages/db/src/personalData.ts) looks any more — so run this
+-- before answering a data request, not after.
+drop table if exists decks        cascade;
+drop table if exists source_syncs cascade;
+
 commit;

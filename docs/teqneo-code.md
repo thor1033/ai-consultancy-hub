@@ -83,6 +83,16 @@ Layer 1 still applies to anyone using stock T3 Code.
 
 ## Work: meetings, tasks and the agent each is meant for
 
+> **Changed on the hub.** The hub no longer serves the board or the meetings:
+> `hub_team_board`, `hub_team_projects`, `hub_team_tasks` and
+> `hub_team_meetings` were removed when the hub was cut down to the agent
+> harness. The board is the PM tool's, so Teqneo Code has to read projects and
+> tasks from the PM tool itself (`pm_list_projects`, `pm_list_tasks`, directly
+> or through the hub's proxied connection), and the Secretary's proposals
+> through `hub_list_proposals`. Until Teqneo Code does, Work, and the Team tab
+> of the Hub page, have nothing to read. What follows describes them as built
+> against the removed tools.
+
 The flow: a meeting is transcribed, the Secretary proposes what it changed on
 the PM board ([secretary-agent.md](secretary-agent.md)), a person approves, and
 the team sees in Teqneo Code who picks up what. Teqneo Code opens on **Work**,
@@ -144,10 +154,19 @@ overview the hub's own pages give, as the person, from inside the code:
 | Team | each person's open PM work (late first), what waits on whom (admins), who owns which agents | |
 
 It reads the hub's team tools (`lib/mcp/teamTools.ts`: `hub_team_overview`,
-`hub_team_board`, `hub_schedule_create`, `hub_schedule_set_enabled`) plus
+`hub_schedule_create`, `hub_schedule_set_enabled`) plus
 `hub_list_proposals` and `hub_decide_proposal`, through one route on Teqneo
 Code's own server (`POST /api/teqneo/hub`) that adds the person's hub
 credential: `HUB_TOKEN`, which the setup script stores in
 `~/.claude/settings.json`. The browser never holds it, the route passes only
 those six tools, and the hub decides what the credential may see and do.
 Without a credential the page says to run the setup.
+
+Which work is the person's own is the hub's answer, not the page's: the PM tool
+names an owner by free text, so the hub may know someone as "Thor Simonsen"
+while the board says "Thor Bøje Simonsen". `hub_team_board` marks that person's
+row `yours`, and `hub_team_tasks` marks each of their tasks `yours`
+(`isMe` in `lib/teamView.ts`: the same name with or without middle names,
+ignoring case and accents, or the email's local part). A page that picks "your
+tasks" reads `yours` rather than comparing names itself. It is a label, never a
+permission.

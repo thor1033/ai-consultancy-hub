@@ -49,8 +49,8 @@ primary_region = "ams"
 
 [[vm]]
   size = "shared-cpu-1x"
-  # 512MB is not enough: a turn holds the Node server, one or more spawned MCP
-  # servers, and pptxgenjs buffering a deck in memory.
+  # 512MB is not enough: a turn holds the Node server and one or more spawned
+  # MCP servers.
   memory = "1gb"
 
 [checks.health]

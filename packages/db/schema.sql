@@ -513,44 +513,6 @@ create index if not exists proposals_status_idx on proposals (status, created_at
 create index if not exists proposals_run_idx on proposals (run_id);
 create index if not exists proposals_principal_idx on proposals (principal_id, status);
 
--- ---------------------------------------------------------------------------
--- Decks: presentations the hub renders and that change while they are shown
--- (docs/decks.md).
---
--- A deck is data, not a file. `slides` is an ordered array of structured
--- slides (a kind plus fields; validated in apps/web/src/lib/decks), each with
--- an id, a status and who made it:
---
---   live     part of the deck, shown in order
---   pending  in the presenter's tray: drafted by an agent (or asked for from
---            the question box) while the deck is being presented, never on
---            the audience's screen until a person puts it there
---
--- One row per deck, the slides as one array, so an ordering change and the
--- version bump are one atomic write. Every change bumps `version`; the views
--- poll it and redraw when it moves, and writers update conditionally on it,
--- so a presenter and an agent writing at the same second both land.
---
--- `collection` names the knowledge this deck is about. It is curation and a
--- fence at once: a deck about a restricted client collection is visible only
--- to people who may read that collection, and a slide drafted from the
--- question box retrieves from it.
--- ---------------------------------------------------------------------------
-create table if not exists decks (
-  id                 uuid primary key default gen_random_uuid(),
-  title              text not null,
-  owner_principal_id text references principals(id) on delete set null,
-  collection         text,
-  slides             jsonb not null default '[]'::jsonb,
-  -- The slide on screen while presenting (a slide id), so every view follows.
-  position           text,
-  presenting         boolean not null default false,
-  version            int not null default 0,
-  created_at         timestamptz not null default now(),
-  updated_at         timestamptz not null default now()
-);
-create index if not exists decks_updated_idx on decks (updated_at desc);
-
 -- What the code last set on each seeded agent, skill and memory
 -- (packages/db/src/seeds/apply.ts). Every release applies the seeds, and this
 -- is how it tells "nobody has touched this since the code set it" (take the
@@ -736,20 +698,3 @@ alter table principals add column if not exists access_reason text;
 alter table principals add column if not exists access_granted_by text;
 alter table principals add column if not exists access_granted_at timestamptz;
 
--- The last sync of each knowledge source that syncs on the clock
--- (packages/rag/src/sharepoint.ts, apps/web/src/lib/sourceSync.ts). One row per
--- source. It is two things at once:
---
---   a claim   every machine ticks, so a sync starts only where an update of
---             started_at wins (claimSourceSync); a crashed sync is reclaimed
---             once its interval has passed, so a dead machine cannot wedge it.
---   a record  /knowledge shows what the last sync did or why it failed — a sync
---             nobody watches must still say when it stopped working.
-create table if not exists source_syncs (
-  source_type  text primary key,
-  started_at   timestamptz,
-  finished_at  timestamptz,
-  ok           boolean,
-  summary      text not null default '',
-  error        text
-);

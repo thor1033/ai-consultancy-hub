@@ -106,7 +106,7 @@ already pays for". It holds standing **agents** (a name, instructions, tools,
 durable memory), a pgvector **knowledge base** with per-collection access, the
 **MCP servers** agents reach live systems through (the PM-tool, Microsoft 365,
 Teams, GitHub), **skills** (an agent's named, parameterised tasks), **schedules**,
-an **approval gate** for every write an agent attempts, and live **decks**. It is
+and an **approval gate** for every write an agent attempts. It is
 itself an MCP server, so everything built in it appears in Claude Code, Cursor,
 claude.ai and Copilot without per-client work.`,
   boundary: `The hub is not the PM-tool (Atlas) — that is a separate product with
@@ -442,7 +442,7 @@ export function productOwnerSkills(p: ProductDefinition): Omit<SkillInput, "agen
         },
         {
           name: "focus",
-          description: "One part of the product to go deep on, e.g. 'approvals' or 'decks'. Leave empty for the whole product.",
+          description: "One part of the product to go deep on, e.g. 'approvals' or 'schedules'. Leave empty for the whole product.",
           required: false,
           type: "string",
         },

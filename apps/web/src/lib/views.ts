@@ -123,7 +123,6 @@ export const NAV_SPEC: readonly NavSpec[] = [
   { href: "/agents", labels: { simple: "Agents", standard: "Agents", expert: "Agents" } },
   { href: "/approvals", labels: { simple: "Approvals", standard: "Approvals", expert: "Approvals" }, needs: "run" },
   { href: "/knowledge", labels: { simple: "Documents", standard: "Knowledge", expert: "Knowledge" } },
-  { href: "/decks", labels: { simple: "Decks", standard: "Decks", expert: "Decks" }, needs: "run" },
   { href: "/context", labels: { standard: "Context", expert: "Context" }, needs: "run" },
   { href: "/mcp", labels: { standard: "Connections", expert: "MCP servers" } },
   { href: "/admin", labels: { standard: "Admin", expert: "Control plane" }, needs: "admin" },

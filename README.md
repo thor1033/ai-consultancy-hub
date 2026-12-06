@@ -35,10 +35,8 @@ hub/
 - **Agents** (`/agents`) — a named worker with its own instructions, tool access and
   memory that survives between conversations.
 - **Knowledge** (`/knowledge`) — documents indexed into pgvector, retrievable by agents
-  and syncable from a source connector (the PM-tool, Teams meeting notes and GitHub
-  repository docs ship as three). The team's shared SharePoint folders sync on their
-  own every hour, each into its own collection — one restricted collection per
-  client ([docs/shared-folders.md](docs/shared-folders.md)).
+  and added by upload, paste or `POST /api/documents`. Two source connectors remain,
+  synced by hand: Teams meeting notes and GitHub repository docs.
 - **MCP servers** (`/mcp`) — what agents can reach. Remote servers are declared in
   `HUB_REMOTE_MCP_SERVERS`; the agent-scoped `memory` server is resolved in code.
   `microsoft365` gives the secretary agent read-only mail and calendar — it cannot
@@ -63,10 +61,6 @@ hub/
   time on chosen weekdays. Runs execute as the principal who owns the schedule,
   so an unattended run has exactly the reach of the person who asked for it.
   Off unless `HUB_SCHEDULER=1` ([docs/schedules.md](docs/schedules.md)).
-- **Decks** (`/decks`) — presentations drawn in the Teqneo design that change while you
-  present: a question from the room becomes a slide in the presenter's tray, and goes on
-  screen when they say so. Built here or from Claude Code (`hub_deck_*`), exported as PDF
-  ([docs/decks.md](docs/decks.md)).
 - **Approvals** (`/approvals`) — no agent writes unattended. A tool call that would
   change something is held, shown to a person with its exact arguments, and run only
   when they approve ([docs/approvals.md](docs/approvals.md)).

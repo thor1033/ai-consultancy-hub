@@ -22,8 +22,6 @@ export {
   listSources,
   syncSource,
   describeSync,
-  confluenceSource,
-  pmToolSource,
   teamsNotesSource,
   githubDocsSources,
   TEAMS_NOTES_COLLECTION,
@@ -37,7 +35,6 @@ export type {
   SourceInfo,
   SyncResult,
 } from "./sources";
-export { sharepointFolderSources, loadSharepointFolders, folderSlug, SHAREPOINT_SYNC_MINUTES_DEFAULT } from "./sharepoint";
 export { retrieveChunks, chunksToContext } from "./retrieve";
 export { accessPredicate, collectionReadable } from "./access";
 export type { RetrievedChunk, RetrieveOptions } from "./retrieve";

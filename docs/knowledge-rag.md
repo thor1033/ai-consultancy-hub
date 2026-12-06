@@ -81,7 +81,14 @@ A `/knowledge` page that answers "what does the RAG have, and when does it apply
   yet persist which chunks it used, so Phase 1's provenance promise is currently
   only half kept.
 
-### Phase 4 — The PM-tool connector  ✅ (the first real source)
+### Phase 4 — The PM-tool connector  (removed)
+
+> Removed, with the Confluence connector, the SharePoint folder sync and the
+> sync clock, when the hub was cut down to the agent harness. Documents come in
+> by upload, paste or `POST /api/documents` (`replace: true` makes a push
+> idempotent), so a system that owns documents pushes them. Documents these
+> connectors already indexed stay, and no longer update. What follows is the
+> record of how it worked.
 
 `pmToolSource()` in `packages/rag/src/sources.ts` indexes Atlas's project
 documents. It is the first connector against a live system rather than a stub,
@@ -111,7 +118,7 @@ at all instead of a page of blank labels that would embed as noise. External ids
 are `pm-tool:<projectId>:<section>` (and `…:note:<noteId>`), so a re-sync
 replaces through the Phase-3 upsert path instead of duplicating.
 
-Verify with `npm run verify:pm-tool -w @teqneo-hub/rag` — 15 shape checks against a
+It was verified by `verify:pm-tool` — 15 shape checks against a
 live endpoint plus, with a database, a full sync, a re-sync that must not
 duplicate, and a retrieval round-trip.
 

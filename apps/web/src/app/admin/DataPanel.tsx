@@ -163,7 +163,7 @@ function PersonData({ people }: { people: { id: string; email: string | null; na
   return (
     <Section
       title="A person's data"
-      subtitle="Download everything the hub holds about someone as a user — what they asked and were answered, their memories, schedules, decks and audit trail — or erase it. Erasing removes their conversations, their own memories and their access; shared knowledge they added stays, no longer linked to them."
+      subtitle="Download everything the hub holds about someone as a user — what they asked and were answered, their memories, schedules and audit trail — or erase it. Erasing removes their conversations, their own memories and their access; shared knowledge they added stays, no longer linked to them."
     >
       <div className="flex flex-wrap items-end gap-2">
         <label className="block min-w-64">
@@ -245,14 +245,13 @@ function FindSubject() {
         ["Memories", hits.memories.length, hits.memories.map((m) => `${m.agent ?? "?"} · ${m.key} · ${m.keptFor}`)],
         ["Documents", hits.documents.length, hits.documents.map((d) => `${d.title}${d.collection ? ` · ${d.collection}` : ""}`)],
         ["Proposed changes", hits.proposals.length, hits.proposals.map((p) => `${p.tool} · ${p.status}`)],
-        ["Decks", hits.decks.length, hits.decks.map((d) => d.title)],
         ["People", hits.people.length, hits.people.map((p) => p.displayName || p.email || p.id)],
       ]
     : [];
   return (
     <Section
       title="Find everything about a name"
-      subtitle="For a request about someone who may never have used the hub — a client's employee named in a meeting, say. Searches conversations, memories, documents, proposed changes and decks. Each search is on the audit trail."
+      subtitle="For a request about someone who may never have used the hub — a client's employee named in a meeting, say. Searches conversations, memories, documents and proposed changes. Each search is on the audit trail."
     >
       <form
         className="flex flex-wrap gap-2"

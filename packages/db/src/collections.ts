@@ -133,11 +133,11 @@ export async function upsertCollection(input: CollectionInput): Promise<Collecti
 /**
  * Make sure a collection has a row, without changing one that exists.
  *
- * For a sync that files into a collection it declares (a SharePoint folder):
+ * For a sync that files into a collection it declares:
  * the row is created before the first document lands, so a restricted folder's
  * files are never readable by everyone for the length of a sync. An existing
  * row is left exactly as it is — its visibility is a person's decision on
- * /admin, and a sync running every hour must not undo it. The caller is told
+ * /admin, and a sync must not undo it. The caller is told
  * what the row says, so it can report a declared-restricted folder that a
  * person has opened.
  */
