@@ -5,6 +5,7 @@
  *   hub_team_overview ....... the agents as an org chart: function, owner, where
  *                             each runs, who decides its writes, its skills and
  *                             schedules; and what is waiting on whom
+ *   hub_team_activity ....... what agents did lately, and what started each run
  *   hub_schedule_create ..... set an agent to run on a clock, owned by the caller
  *   hub_schedule_set_enabled  pause or resume one's own schedule (or any, as admin)
  *
@@ -12,7 +13,7 @@
  * what a meeting changed belong to the PM tool: a client reads them there, or
  * through the hub's proxied connection to it (lib/mcp/proxyTools.ts).
  *
- * Nothing here widens what a person may do. All three need agent:run, the same
+ * Nothing here widens what a person may do. All four need agent:run, the same
  * as the agent pages they mirror. Team-wide approval counts are an admin's
  * view; everyone else sees only what waits for them. Schedules obey the page's
  * rules (lib/scheduleRules.ts), which is the one copy of them.
@@ -20,10 +21,11 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { authorize, type Principal } from "@teqneo-hub/authz";
-import { getAgent, listAgents, listPrincipals, listProposals, listSchedules, listSkills, type PrincipalRow } from "@teqneo-hub/db";
+import { getAgent, listActivityRuns, listAgents, listPrincipals, listProposals, listSchedules, listSkills, type PrincipalRow } from "@teqneo-hub/db";
 import { mayDecide } from "@/lib/approvals";
 import { createScheduleFor, pauseOrResumeSchedule, scheduleChangeableBy } from "@/lib/scheduleRules";
-import { describeSchedule } from "@/lib/teamView";
+import { mayLeave } from "@/lib/sensitivity";
+import { describeSchedule, startedBy, type ScheduleLabel } from "@/lib/teamView";
 import { text } from "@/lib/mcp/memoryTools";
 
 const toolNameFor = (slug: string) => `hub_agent_${slug.replace(/-/g, "_")}`;
@@ -31,6 +33,14 @@ const toolNameFor = (slug: string) => `hub_agent_${slug.replace(/-/g, "_")}`;
 function nameOf(row: PrincipalRow | undefined, fallback: string): string {
   return row?.displayName?.trim() || row?.email || fallback;
 }
+
+/** Every schedule by id, as a run's origin names it. */
+export async function scheduleLabels(): Promise<Map<string, ScheduleLabel>> {
+  return new Map((await listSchedules()).map((s) => [s.id, { id: s.id, name: s.name, when: describeSchedule(s), enabled: s.enabled }]));
+}
+
+/** How much of a question a person typed is shown in the activity list. */
+const ASKED_MAX = 200;
 
 export function registerTeamTools(server: McpServer, principal: Principal): void {
   const may = (action: Parameters<typeof authorize>[1]) => authorize(principal, action);
@@ -109,6 +119,50 @@ export function registerTeamTools(server: McpServer, principal: Principal): void
             ? { waitingOn: [...waitingOn.entries()].map(([person, count]) => ({ person, count })).sort((a, b) => b.count - a.count) }
             : {}),
         },
+      });
+    },
+  );
+
+  server.registerTool(
+    "hub_team_activity",
+    {
+      description:
+        "What agents did lately, newest first: each run with its agent, what started it (a schedule, another agent's run, or a person), " +
+        "how it went, and how many writes it left waiting for approval. Yours: the runs that acted as you (every run, for an admin). " +
+        "Use it to see why approvals are arriving, and pause a schedule with hub_schedule_set_enabled.",
+      inputSchema: {
+        days: z.number().int().min(1).max(30).optional().describe("How far back to look. Default 2."),
+        limit: z.number().int().min(1).max(200).optional().describe("How many runs. Default 60."),
+      },
+    },
+    async ({ days, limit }) => {
+      if (!(await may("agent:run"))) return notAllowed();
+      const admin = await may("admin:manage");
+      const [runs, schedules] = await Promise.all([
+        listActivityRuns({ ...(admin ? {} : { principalId: principal.id }), days: days ?? 2, limit: limit ?? 60 }),
+        scheduleLabels(),
+      ]);
+      return text({
+        days: days ?? 2,
+        runs: runs.map((r) => {
+          const by = startedBy({ scheduleId: r.scheduleId, parentAgent: r.parentSessionId ? r.parentAgentName ?? "another agent" : null, askedBy: r.askedBy }, schedules);
+          // Only a question a person typed is quoted, and only outside labelled material: a skill's
+          // filled template and a hand-off carry what another run read (docs/sensitivity.md).
+          const quotable = by.kind === "person" && !r.skill && mayLeave(r.sensitivity);
+          return {
+            run: r.id,
+            agent: r.agentName ?? "an agent",
+            agentSlug: r.agentSlug,
+            skill: r.skill,
+            at: new Date(r.at).toISOString(),
+            status: r.status,
+            startedBy: by,
+            ...(quotable && r.prompt ? { asked: r.prompt.slice(0, ASKED_MAX) } : {}),
+            ...(r.status === "failed" ? { error: mayLeave(r.sensitivity) ? (r.error ?? "It did not finish.").slice(0, 300) : "It did not finish." } : {}),
+            proposed: r.proposed,
+            waiting: r.waiting,
+          };
+        }),
       });
     },
   );

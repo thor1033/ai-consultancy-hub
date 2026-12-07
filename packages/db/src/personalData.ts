@@ -83,7 +83,7 @@ export async function sweepRetention(policy: RetentionPolicy = retentionPolicy()
        and ${when} < now() - ${age(policy.transcriptsDays)}`;
   const proposals = await sql`
     update proposals
-       set args = '{}'::jsonb, result = null, reason = null, note = null, assign_note = null,
+       set args = '{}'::jsonb, original_args = null, result = null, reason = null, note = null, assign_note = null,
            content_expired_at = now()
      where content_expired_at is null and status in ('executed', 'failed', 'rejected')
        and coalesce(decided_at, created_at) < now() - ${age(policy.answersDays)}`;

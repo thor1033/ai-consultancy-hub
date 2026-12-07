@@ -349,6 +349,101 @@ export async function listMyRuns(agentId: string, principalId: string, limit = 2
   `;
 }
 
+/** One run in the list of what agents did (hub_team_activity). */
+export interface ActivityRun {
+  id: string;
+  at: string;
+  finishedAt: string | null;
+  status: string;
+  error: string | null;
+  prompt: string;
+  sensitivity: Sensitivity;
+  principalId: string | null;
+  askedBy: string | null;
+  agentName: string | null;
+  agentSlug: string | null;
+  skill: string | null;
+  /** The schedule that started it, when the clock did. */
+  scheduleId: string | null;
+  /** The run that started it (a hand-off or an ask), and that run's agent. */
+  parentSessionId: string | null;
+  parentAgentName: string | null;
+  /** Writes it wanted to make, and how many of them still wait for a person. */
+  proposed: number;
+  waiting: number;
+}
+
+/**
+ * What agents did lately, newest first, each with what started it and what
+ * it left waiting. `principalId` narrows it to the runs that acted as one
+ * person; without it, every run (an admin's view).
+ */
+export async function listActivityRuns(filter: { principalId?: string; days?: number; limit?: number } = {}): Promise<ActivityRun[]> {
+  const sql = getSql();
+  const days = Math.max(1, Math.min(Math.trunc(filter.days ?? 2), 30));
+  return sql<ActivityRun[]>`
+    select s.id, coalesce(s.started_at, s.created_at) as at, s.finished_at as "finishedAt", s.status, s.error, s.prompt,
+           s.sensitivity, s.principal_id as "principalId",
+           coalesce(nullif(pr.display_name, ''), pr.email, s.principal_id) as "askedBy",
+           a.name as "agentName", a.slug as "agentSlug", k.name as skill, s.schedule_id as "scheduleId",
+           s.parent_session_id as "parentSessionId", pa.name as "parentAgentName",
+           (select count(*)::int from proposals p where p.run_id = s.id) as proposed,
+           (select count(*)::int from proposals p where p.run_id = s.id and p.status = 'pending') as waiting
+      from agent_sessions s
+      left join agents a on a.id = s.agent_id
+      left join agent_skills k on k.id = s.agent_skill_id
+      left join principals pr on pr.id = s.principal_id
+      left join agent_sessions ps on ps.id = s.parent_session_id
+      left join agents pa on pa.id = ps.agent_id
+     where coalesce(s.started_at, s.created_at) >= now() - make_interval(days => ${days})
+       and ${filter.principalId ? sql`s.principal_id = ${filter.principalId}` : sql`true`}
+     order by coalesce(s.started_at, s.created_at) desc
+     limit ${Math.max(1, Math.min(Math.trunc(filter.limit ?? 60), 200))}
+  `;
+}
+
+/** One run on the way from a run back to what started it. `hop` 0 is the run asked about. */
+export interface RunStep {
+  start: string;
+  hop: number;
+  id: string;
+  at: string;
+  agentName: string | null;
+  skill: string | null;
+  scheduleId: string | null;
+  askedBy: string | null;
+}
+
+/**
+ * For each run, the runs that led to it: itself, the run that handed to it,
+ * and so on up to the one a person or the clock started. Bounded, though the
+ * chain already is (hand-offs and asks stop at a fixed depth).
+ */
+export async function listRunChains(runIds: string[]): Promise<RunStep[]> {
+  const ids = [...new Set(runIds.filter((id) => /^[0-9a-f-]{36}$/i.test(id)))];
+  if (!ids.length) return [];
+  const sql = getSql();
+  return sql<RunStep[]>`
+    with recursive chain as (
+      select s.id as start, s.id, s.parent_session_id, 0 as hop
+        from agent_sessions s where s.id = any(${ids}::uuid[])
+      union all
+      select c.start, p.id, p.parent_session_id, c.hop + 1
+        from chain c join agent_sessions p on p.id = c.parent_session_id
+       where c.hop < 6
+    )
+    select c.start, c.hop, s.id, coalesce(s.started_at, s.created_at) as at,
+           a.name as "agentName", k.name as skill, s.schedule_id as "scheduleId",
+           coalesce(nullif(pr.display_name, ''), pr.email, s.principal_id) as "askedBy"
+      from chain c
+      join agent_sessions s on s.id = c.id
+      left join agents a on a.id = s.agent_id
+      left join agent_skills k on k.id = s.agent_skill_id
+      left join principals pr on pr.id = s.principal_id
+     order by c.start, c.hop
+  `;
+}
+
 export async function listSessions(limit = 50): Promise<SessionSummary[]> {
   const sql = getSql();
   return sql<SessionSummary[]>`

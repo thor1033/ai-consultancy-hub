@@ -17,11 +17,14 @@ import {
   getRunStatus,
   runsOnHub,
   disabledMcpServerNames,
+  getProposal,
   listProposals,
+  listRunChains,
 } from "@teqneo-hub/db";
-import { approve, reject, resolvePeople, sendOn } from "@/lib/approvals";
+import { approve, edit, reject, resolvePeople, sendOn } from "@/lib/approvals";
 import { registerDesignTools } from "@/lib/mcp/designTools";
-import { registerTeamTools } from "@/lib/mcp/teamTools";
+import { registerTeamTools, scheduleLabels } from "@/lib/mcp/teamTools";
+import { originOf } from "@/lib/teamView";
 import { remoteServerConfig, remoteServerInfo } from "@teqneo-hub/mcp";
 import { registerMemoryTools, text } from "@/lib/mcp/memoryTools";
 import { registerProxiedTools } from "@/lib/mcp/proxyTools";
@@ -572,6 +575,12 @@ export async function buildHubMcpServer(
           limit: 50,
         });
         if (!rows.length) return text(`No ${status ?? "pending"} proposals.`);
+        // Where each came from: the runs that led to it, and what started the first.
+        const [chains, schedules] = await Promise.all([
+          listRunChains(rows.flatMap((p) => (p.runId ? [p.runId] : []))),
+          scheduleLabels(),
+        ]);
+        const origin = (runId: string | null) => (runId ? originOf(chains.filter((c) => c.start === runId), schedules) : null);
         return text(
           rows.map((p) => ({
             proposal: p.id,
@@ -583,6 +592,8 @@ export async function buildHubMcpServer(
             description: p.description,
             status: p.status,
             createdAt: p.createdAt,
+            ...(p.editedBy ? { editedBy: p.editedByName || p.editedBy, editedAt: p.editedAt } : {}),
+            ...(origin(p.runId) ? { origin: origin(p.runId) } : {}),
             ...(p.sentTo.length
               ? {
                   sentTo: p.sentTo.map((x) => (x.id === principal.id ? "you" : x.name)),
@@ -633,11 +644,39 @@ export async function buildHubMcpServer(
     );
 
     server.registerTool(
+      "hub_edit_proposal",
+      {
+        description:
+          "Correct the text of a held write before it is decided — a wrong name in a document, a title, a sentence. " +
+          "Only text fields the call already has can change; the tool and where it writes cannot. " +
+          "The proposal stays pending and shows who changed it; what the agent asked for is kept beside it. " +
+          "Approve it afterwards with hub_decide_proposal. Only a person may change one: do it on their word.",
+        inputSchema: {
+          proposal: z.string().min(1).describe("The proposal id."),
+          changes: z
+            .record(z.string(), z.string())
+            .describe("Field name to its new, whole text, e.g. { \"content\": \"...\" }. Fields left out stay as they are."),
+        },
+      },
+      async ({ proposal, changes }) => {
+        const before = await getProposal(proposal);
+        // Arguments from confidential material are not shown outside the hub, so they are not rewritten from outside either.
+        if (before && !mayLeave(before.runSensitivity)) {
+          return { ...text("This came from confidential material; change it on the hub's Approvals page."), isError: true };
+        }
+        const res = await edit(proposal, principal, changes);
+        if ("error" in res) return { ...text(res.error), isError: true };
+        const p = res.proposal;
+        return text({ proposal: p.id, tool: p.tool, status: p.status, editedBy: p.editedByName || p.editedBy, args: p.args });
+      },
+    );
+
+    server.registerTool(
       "hub_decide_proposal",
       {
         description:
-          "Approve or reject a held write. Approving runs the exact call that was held, " +
-          "with the arguments shown by hub_list_proposals, and returns what the tool said. " +
+          "Approve or reject a held write. Approving runs the call that was held, " +
+          "with the arguments hub_list_proposals shows now (a person may have corrected them with hub_edit_proposal), and returns what the tool said. " +
           "Only a person may decide: ask them before calling this on their behalf.",
         inputSchema: {
           proposal: z.string().min(1).describe("The proposal id."),

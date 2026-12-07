@@ -88,6 +88,7 @@ export {
   waitingOnCount,
   assignProposal,
   claimProposal,
+  editProposal,
   finishProposal,
   rejectProposal,
   findLiveProposal,
@@ -170,7 +171,8 @@ export {
 } from "./handoffs";
 export type { Handoff, HandoffInput, HandoffVars } from "./handoffs";
 export { ASK_SERVER, askedAgents } from "./asks";
-export { listChildRuns } from "./sessions";
+export { listChildRuns, listActivityRuns, listRunChains } from "./sessions";
+export type { ActivityRun, RunStep } from "./sessions";
 export { parseAgentFile, githubTarget, rawUrl, licenseFromText, skillTemplateFrom, HUB_RULES_ADDENDUM, SKILL_REQUEST_PARAMETER } from "./skillmd";
 export type { ParsedAgentFile, ImportSource, GithubTarget } from "./skillmd";
 export type { ChildRun } from "./sessions";

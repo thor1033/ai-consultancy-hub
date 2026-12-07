@@ -126,6 +126,18 @@ Claude Code already holds):
 | `hub_team_projects`, `hub_team_tasks` | the board, through the hub's read-only PM-tool connection, as `hub_team_board` reads it |
 | `hub_team_meetings` | the Secretary's held writes, grouped by run |
 | `hub_decide_proposal` | approve or reject one |
+| `hub_edit_proposal` | correct the words of one before it is decided |
+| `hub_team_activity` | what agents did lately, and what started each run |
+
+`hub_team_activity` lists runs, newest first: the agent, how it went, how many
+writes it left waiting, and what started it: a schedule (named, with when it
+runs and whether it is on), another agent's run, or a person. A person sees
+the runs that acted as them; an admin sees every run. It quotes a question
+only when a person typed it and the run is not labelled, never a skill's
+filled template or a hand-off. `hub_list_proposals` gives each held write the
+same trace as `origin`: what started the first run, then each run down to the
+one that asked. A run records its schedule from this change on
+(`agent_sessions.schedule_id`); older scheduled runs read as their owner's.
 
 `hub_team_meetings` shows a person what `hub_list_proposals` would: the
 writes they may decide, all of them for an admin. It never returns a run's

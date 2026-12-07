@@ -147,6 +147,23 @@ From Claude Code, `hub_list_proposals` (with who sent what to whom),
 `hub_decide_proposal` and `hub_send_proposal` do the same, and `hub_run_status`
 names the writes a run left waiting.
 
+## Correcting a held write
+
+Approve and reject are not the only answers. A document that is right but for
+a misheard name should not have to be rejected and proposed again, so whoever
+may decide a proposal may first correct its words (`edit` in
+`lib/approvals.ts`, `hub_edit_proposal` for a client; the Approvals page does
+not offer it yet).
+
+- Only text arguments the call already carries can change. The tool, the
+  server and the shape of the call stay the agent's.
+- An argument the hub set itself (its name starts with `__`, such as where a
+  memory is kept) cannot change: an approver corrects words, not reach.
+- The proposal stays pending. Approving is still its own act, and runs the
+  arguments as they stand then.
+- What the agent asked for is kept in `original_args` the first time, with who
+  changed it and when, and is removed by retention together with `args`.
+
 ## What approving does
 
 The hub executes the very call that was held: the same tool, the same arguments,
